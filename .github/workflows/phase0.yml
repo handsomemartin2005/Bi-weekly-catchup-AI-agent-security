@@ -20,4 +20,12 @@ jobs:
           version: '0.11.29'
       - run: uv python install
       - run: uv --cache-dir .uv-cache sync --frozen --all-groups
-      - run: uv --cache-dir .uv-cache run --frozen python scripts/run_workflow_gate.py
+      - run: uv --cache-dir .uv-cache run --frozen python scripts/run_workflow_gate.py --allow-dependency-downloads
+      - name: Show clean dependency installation log
+        if: failure()
+        shell: pwsh
+        run: |
+          $installLog = 'artifacts/workflow/clean_locked_install.log'
+          if (Test-Path -LiteralPath $installLog) {
+            Get-Content -LiteralPath $installLog
+          }

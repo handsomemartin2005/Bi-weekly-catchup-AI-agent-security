@@ -16,7 +16,13 @@ from agent_privacy.schemas.export import build_contract_schema
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,default=ROOT/'artifacts/workflow/gate.json');args=parser.parse_args(argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=ROOT/'artifacts/workflow/gate.json')
+    parser.add_argument(
+        '--allow-dependency-downloads', action='store_true',
+        help='Allow the clean environment to download hash-locked dependencies.',
+    )
+    args = parser.parse_args(argv)
     target=args.output.resolve()
     if not target.is_relative_to((ROOT/'artifacts').resolve()):raise SystemExit('GATE_OUTPUT_MUST_BE_UNDER_ARTIFACTS')
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -81,7 +87,11 @@ def main(argv=None):
         with tempfile.TemporaryDirectory(prefix='workflow-wheel-',dir=ROOT/'.uv-cache') as tmp:
             private=Path(tmp);venv=private/'venv'
             run('clean_venv',[*uv,'venv','--python',sys.executable,venv]);python=venv/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
-            run('clean_locked_install',[*uv,'pip','sync','--offline','--require-hashes','--python',python,req])
+            install_options = [] if args.allow_dependency_downloads else ['--offline']
+            run(
+                'clean_locked_install',
+                [*uv, 'pip', 'sync', *install_options, '--require-hashes', '--python', python, req],
+            )
             run('clean_wheel_install',[*uv,'pip','install','--offline','--no-deps','--python',python,wheel])
             run('wheel_import',[python,'-I','-c',"import pathlib,sys,agent_privacy; assert pathlib.Path(agent_privacy.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix)); print(agent_privacy.__version__)"],cwd=private)
             run('wheel_schema',[python,'-I','-m','agent_privacy','check-schemas','--schema',ROOT/'DATA_SCHEMA/agent_privacy.schema.json'],cwd=private)
