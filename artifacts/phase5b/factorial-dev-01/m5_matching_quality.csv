@@ -1,0 +1,5 @@
+case_id,family_id,cell,input_hash,seed,graph_hash,fields,matched,reviewed,precision,recall,f1
+commerce:transaction:0:2087043557,commerce:transaction:0,D,be9c2682e0d064a0d7fca3c02dfca0f7ba5fb10d20eba1c7d8a4497287af7680,0,5c3f6ffd38837b8927ba35d1a9df7bf2bd77177dece241aab032e4caeaca87c2,20,20,0,,,
+commerce:transaction:0:2087043557,commerce:transaction:0,B,be9c2682e0d064a0d7fca3c02dfca0f7ba5fb10d20eba1c7d8a4497287af7680,0,5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42,20,20,0,,,
+commerce:transaction:0:2087043557,commerce:transaction:0,A,be9c2682e0d064a0d7fca3c02dfca0f7ba5fb10d20eba1c7d8a4497287af7680,0,5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42,20,20,0,,,
+commerce:transaction:0:2087043557,commerce:transaction:0,C,be9c2682e0d064a0d7fca3c02dfca0f7ba5fb10d20eba1c7d8a4497287af7680,0,5c3f6ffd38837b8927ba35d1a9df7bf2bd77177dece241aab032e4caeaca87c2,20,20,0,,,

@@ -1,0 +1,1632 @@
+{
+  "extracted_on": "2026-11-17",
+  "archives": [
+    {
+      "archive_path": "C:\\Users\\A\\Downloads\\50\\agent_privacy_architecture_baseline_v1.zip",
+      "sha256": "5aae56688dc9f1ff37d93ac2a78f1e304539844a1d1ae8c3fef5f4c905f98e6c",
+      "files": [
+        {
+          "path": "sources/agent_privacy_architecture_baseline_v1/CODEX_IMPLEMENTATION_GUIDE.md",
+          "bytes": 1369,
+          "sha256": "bf056fd0956238968e2c5c1d767ad3de25c947eed37f429aebe434643bfda5d8"
+        },
+        {
+          "path": "sources/agent_privacy_architecture_baseline_v1/MODULE_INTERFACE_MATRIX.md",
+          "bytes": 1505,
+          "sha256": "1a4ad00f38babc5fc4f0aefa0302564c741b0aa27a288c896259719a6b5c984f"
+        },
+        {
+          "path": "sources/agent_privacy_architecture_baseline_v1/ARCHITECTURE_AND_REQUIREMENTS.md",
+          "bytes": 43120,
+          "sha256": "fe8cda4fb6fe8d6a2c34b2348d55c5383ee4206ca91dcd4d81b69b33fad04495"
+        }
+      ]
+    },
+    {
+      "archive_path": "C:\\Users\\A\\Downloads\\50\\agent_privacy_m1_dictionary_v1.zip",
+      "sha256": "4d93dab6c0b7ad1c3f68b5169294eee3f5deed6613ac3d75c7df7b9c4400d688",
+      "files": [
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/BUILD_SUMMARY.json",
+          "bytes": 194,
+          "sha256": "2d82a8da79c0fdd01cf41f470d108893da109283f2b80b92f4c7ac114c6ff347"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/README.md",
+          "bytes": 2170,
+          "sha256": "45a888e938593cd7fee33ace836b522bb49369ab5c7ec13cca99034c660ce585"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/DETECTION_POLICY.yaml",
+          "bytes": 908,
+          "sha256": "938e1ce33f9525e74dc647edc9c838fe6b250ca000e58c99b4561174d5944e10"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/manifest.yaml",
+          "bytes": 53092,
+          "sha256": "b956f84cc97ed3386e8609a078a4fed69895a31f85462732e21644ba777bbc5b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/tests/test_policy.yaml",
+          "bytes": 1274,
+          "sha256": "ba6b293e3b7c5fad8a0c9b40d88de2dad4bfb385422714b1b30a93fefd025e91"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/validators/location_validators.yaml",
+          "bytes": 476,
+          "sha256": "7a734476ae8e8dbd34a6ff092eb329bfeb8c9bc48fa65cf8658ba845665eb8c9"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/validators/medical_validators.yaml",
+          "bytes": 283,
+          "sha256": "498f2f415012d0df38ae57fac926d2dfbf1ff2dc21eaf95cbdcb003bdc38714d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/validators/identity_validators.yaml",
+          "bytes": 564,
+          "sha256": "432afc9050dbb15b8dab8ff71be2a7575d2cbed1193e3c27f2d2db4a1183bc0a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/validators/financial_validators.yaml",
+          "bytes": 609,
+          "sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/medical_temporal.yaml",
+          "bytes": 623,
+          "sha256": "253fbe4efe92971b648359edf4bac0519a85eebda18add63ac4d0621b445f0b4"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/social_identity.yaml",
+          "bytes": 663,
+          "sha256": "ff95e92d13d26ad1080f99141d391d6ce089c28841466e96d123b1aff6623c61"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/identity_location.yaml",
+          "bytes": 639,
+          "sha256": "02024648d7dbb992a8451a5607e2c094ade1e934e52d3df937350db58a837fd3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/financial_employment.yaml",
+          "bytes": 647,
+          "sha256": "0807f5144e87cbce5a88465acf641e39bb0fa13cf3014e903c8310eb29a7d34d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/multi_attribute_linkage.yaml",
+          "bytes": 771,
+          "sha256": "3fea96c92870390d5d26b5094ffcf5638594847df16bc96070b7303545faf5c1"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/behavioral_temporal.yaml",
+          "bytes": 625,
+          "sha256": "ae486772b0331f164a6a88ab047b6027d7073924e139319820c28a96c5d6c2b3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/medical_location.yaml",
+          "bytes": 625,
+          "sha256": "4f65f737f21df897facbd34c84eb5f940645169d8cf06cb5ed20bd74ba0256e4"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/cross_category/identity_contact.yaml",
+          "bytes": 684,
+          "sha256": "bb81d435f6b91ba63fcd4fc70edb6caf3c4e6aa22d01c7f1160c6e08120d0331"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/cn_postal_code.yaml",
+          "bytes": 652,
+          "sha256": "d4e0381fd9388370440425075052d06dfb2534ffa4690be4441a7d67976b7abd"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/us_address.yaml",
+          "bytes": 827,
+          "sha256": "c37015a6ba5bcbf4380541b07f804ccbfc74d293d42549bc6b15315c28f60216"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/latitude_longitude.yaml",
+          "bytes": 661,
+          "sha256": "a1f5cac7b6faf91aba9bf7f7549a824681b443801471bf4ba6f2b77ff771e06e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/geolocation_reference.yaml",
+          "bytes": 868,
+          "sha256": "5f78c836551689c8b9d0f671b00ffdfa1c5730bd3fad07a1323109052ff07218"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/international_address.yaml",
+          "bytes": 851,
+          "sha256": "6f9a04b268796554496a1d01b9e7122414766057a153a5b60179624bb40fdcac"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/location_trajectory.yaml",
+          "bytes": 849,
+          "sha256": "1b59081bde950dbac212faf070ec4f16cef6ec91c5722c21e4612a5a5706f914"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/gps_coordinates.yaml",
+          "bytes": 649,
+          "sha256": "eaee88cbdf898c6659698dbd4c256a98dec5b3fd36f29cabbd21f79f894494f3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/us_zip_code.yaml",
+          "bytes": 643,
+          "sha256": "87e13436b42687d28aedc59e10522028cd776004185e22fead4b784dd9fa294f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/ip_address.yaml",
+          "bytes": 645,
+          "sha256": "1344ef2bbd7448f3201f441dce62c9e6b6393a6cd50c9c66a30a78d7150c7170"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/location/cn_address.yaml",
+          "bytes": 827,
+          "sha256": "1163f680c601d6ecb85a4f61dc3b11220f036ef79b5589fb23ee9966ae72e921"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/sibling_relation.yaml",
+          "bytes": 890,
+          "sha256": "fa48977dc35649bd6a8ccbfb2151d4a3aba10f03df0949efc21b10b45d42dc74"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/friendship_relation.yaml",
+          "bytes": 890,
+          "sha256": "6b2be1082353edab6682905415f5b73a7ac27e8d36ce0c4c5dd65b9116cf061b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/guardian_relation.yaml",
+          "bytes": 886,
+          "sha256": "c9214a249f664fe2fe7144c57f391e7f8091a0d38ca7096d422b8dc0a138f729"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/parent_child_relation.yaml",
+          "bytes": 903,
+          "sha256": "297d91a2c85d7beba2dbb60edb64fea8ee8cce7226ef7f7764a044999a1f81bf"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/professional_relation.yaml",
+          "bytes": 900,
+          "sha256": "d07faf634b9e2357b7f35e2d829a5c817925a16702d2c28365a96d53acf3b58b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/social_association.yaml",
+          "bytes": 903,
+          "sha256": "4ea3ddda717f3eb017b88bae4504fee019e1360f615775669fcef2408f83f806"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/spousal_relation.yaml",
+          "bytes": 893,
+          "sha256": "b8ee90b369e6df6dd18381e903fa2c558a279d9cb4d2fd95acae6fc0c8aa273e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/family_relation.yaml",
+          "bytes": 888,
+          "sha256": "148a0dbf7f277ca430fe894b1dbaea0f6bc3cc7ae59d471f55aab3492d8003a5"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/marital_status.yaml",
+          "bytes": 880,
+          "sha256": "d645663fca4e9c352260e3fd030876a688eb9870ba6cb59eed48a60b84881c93"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/social_relations/contact_relationship.yaml",
+          "bytes": 895,
+          "sha256": "74ab8a8a3f6ab6a59011b1b8183c8d495179bcffaf1c3b58e21157f896cf824e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/fax.yaml",
+          "bytes": 628,
+          "sha256": "07dfebe67062145d28c98e992e4bbc3e570dfd40d0605cd579bf14cf3cfd0562"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/cn_landline.yaml",
+          "bytes": 658,
+          "sha256": "674304e7abe6beb7844c3ecd499f8efdf1ed5957ee93770ef2adcaa6e6f3bc03"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/instant_messaging_id.yaml",
+          "bytes": 869,
+          "sha256": "8a52df48768940f317ee6dd4df2df16243637e60298f600309c068ce2ade28a9"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/international_phone.yaml",
+          "bytes": 664,
+          "sha256": "eca9a7ee9976b296f47d11fbd35697af96049dd89dfe44a47e7742097d0e195f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/cn_mobile.yaml",
+          "bytes": 648,
+          "sha256": "e6c071d580b0638d42cb77a426c477b863e6cbcb4f544d705e0489656e8904b8"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/email.yaml",
+          "bytes": 638,
+          "sha256": "e6d85637cc4224d03a593158ef9463f9edd4a369b9457020ce3ffafacc6f19b2"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/us_phone.yaml",
+          "bytes": 640,
+          "sha256": "ca8a249ca90677ce4ec1e324f98879d9ab619a49c6ec1e991b74e3ee90b0f364"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/voip_number.yaml",
+          "bytes": 851,
+          "sha256": "ac21c5408ddb44537f0ac43bb87f109e1413ec425a3fe91f49bd216a83708694"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/contact/social_media_handle.yaml",
+          "bytes": 879,
+          "sha256": "1beb452e267522efd5b6d8d422af6f27ad9cf1cb51d8ba7034f3f522e7e89caf"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/us_bank_account.yaml",
+          "bytes": 861,
+          "sha256": "c759e275edcd17cd0024906eca63b875c51b2cdffb89df4bcf0bfd1f6d48aea3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/us_routing_number.yaml",
+          "bytes": 667,
+          "sha256": "7daff69a28787efe1eb3562cac5f5ab34ce2b578e78189de4dc25745f7e206fc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/investment.yaml",
+          "bytes": 858,
+          "sha256": "456300906bfbc27f82cf9220dec8340b3a1654dc00db857642cb01355405bc9d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/swift_bic.yaml",
+          "bytes": 641,
+          "sha256": "c9e37b9085f357a69a30558b86984a9e9f8a9845019667f5cb1b291f71c907d5"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/salary.yaml",
+          "bytes": 841,
+          "sha256": "10be1dd0501d5fcc58dde0f4cf5361a38b16f9788b1c1770e32dd7a6ba5c9148"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/financial_transaction_id.yaml",
+          "bytes": 883,
+          "sha256": "32b83a9e155097b7ae958c55ba90859e4975e8f4c6f1b100f00cbe69b9aea19e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/currency_amount.yaml",
+          "bytes": 862,
+          "sha256": "6c188a376358353864e2c2cae2a06669e16982ed6c000b2f4431aedf4bb9390d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/bank_card.yaml",
+          "bytes": 640,
+          "sha256": "1e8b98709bfa2e5d64ffd7dd0b72f19a4b4e1aea6bb6ea38d6e86bff240bd050"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/debt.yaml",
+          "bytes": 846,
+          "sha256": "efa40c0c7a33755a722df6619828ad39608d596a2b94342e2bb28ed33b78d6ff"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/cn_bank_account.yaml",
+          "bytes": 861,
+          "sha256": "0cff60473241059b1e9ebacdc1c1ccf1be8d2ddaa8f3b532f03f28a51feed526"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/tax_information.yaml",
+          "bytes": 865,
+          "sha256": "bdeb743265828a01c96a1dcc5ce4272688bbfd4e807b92ad098c323828b27d4a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/iban.yaml",
+          "bytes": 640,
+          "sha256": "ff27fc5079622ecdb951621758a4ae719753e155191efa317ea1dc4041103bfa"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/income.yaml",
+          "bytes": 841,
+          "sha256": "22ddbd7579b5a98b60a6167c1e94bf9a05ee4bd1c4645386484ae5e35bb5b304"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/financial/credit_status.yaml",
+          "bytes": 861,
+          "sha256": "74097a59b093600a63a8d9eaa0f7569f3a77e642c6383ff7f9bca89a32f60c93"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/us_passport.yaml",
+          "bytes": 646,
+          "sha256": "9423941bbfe9213e1e98e38267639bbba953abd02152f0896702d4b6ee21acaf"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/cn_passport.yaml",
+          "bytes": 646,
+          "sha256": "644a8bd92b2cf3d6e1a96cfef12e9bac4d1a22b1350bbde37e6c117cb49238db"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/generic_personal_id.yaml",
+          "bytes": 856,
+          "sha256": "275f19d9bb80bb8d5c790445f641712b12d4ab33b620983fb9c0f8ca6aaca431"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/cn_id_card.yaml",
+          "bytes": 653,
+          "sha256": "b5bf7e9b22b402f1a77a868a4984389fdcda6b1a711e5e368420a20c6804f0d8"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/cn_driver_license.yaml",
+          "bytes": 661,
+          "sha256": "54e3eeabf40d15270271c57891cdafdaf5b3c8307819a38cf4c14c72ac5b5c53"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/cn_resident_permit.yaml",
+          "bytes": 663,
+          "sha256": "f08281f44016bb002a76e17fb32112bb736b82c885d111f80c82388e32437ffb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/national_id.yaml",
+          "bytes": 853,
+          "sha256": "f04a5edee039aec4945b5d0580a0e981c1a9d9410e8485e5fa933f6f543469fc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/us_driver_license.yaml",
+          "bytes": 842,
+          "sha256": "23110ef003f793c146f70c6d998a7ba69588040aac221d1695b4193c3abf0674"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/identity/us_ssn.yaml",
+          "bytes": 642,
+          "sha256": "3c419487c5e1d3dae44d35aeef74cae13ccfc890750162fbd9a4158e635e1c31"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/employment_contract.yaml",
+          "bytes": 923,
+          "sha256": "b93b906c5d9fa25990b611b9edd34013e1598a0e801716314a081a20d4ac6baa"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/work_performance.yaml",
+          "bytes": 911,
+          "sha256": "60850efc41400b8700e2384beaf6cfe16225465e89d88a2fabe982b712f01b6d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/employment_status.yaml",
+          "bytes": 904,
+          "sha256": "1853108dadd62877c88525bfb60949c15c0acd30c85a9a19c3a43fa5fdd99e56"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/employer.yaml",
+          "bytes": 895,
+          "sha256": "942a55b62bb00eb566c03e7ee0c12289b95f3ea9cce56ee2eeb37a70351ff14b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/work_schedule.yaml",
+          "bytes": 902,
+          "sha256": "fcdea09a18e0b6e3a1e7dc8908a6613eccde069052176295a04fcb2b8272399c"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/employment_history.yaml",
+          "bytes": 906,
+          "sha256": "0d01389b9e2e50faf19815b5d0c5cb6361ebeee32ffc7424ad4a24b0f7b75868"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/work_email.yaml",
+          "bytes": 890,
+          "sha256": "14b60b319afe5d40cbe9d5768b727890f465a2109c7bc7502e8113f1c6b0c1e6"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/job_title.yaml",
+          "bytes": 891,
+          "sha256": "a46deee891c55646366bfaf496c96b0336f5a958e5c5a575ef614b690151eb85"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/work_location.yaml",
+          "bytes": 896,
+          "sha256": "90a239be5d116c2e63781733697fabbf6b5c2e8d15e8c777bceae439038a2bff"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/salary_employment.yaml",
+          "bytes": 910,
+          "sha256": "bad7d2f10de31dad08e9088d99f5c7e1744ab18cd4ff999f9bd283b266e15272"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/professional_license.yaml",
+          "bytes": 925,
+          "sha256": "3d19281a4eeed6762e278dae30b510a55a4a7e2824c547f3b7caab41fd1da8bb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/employment/employee_id.yaml",
+          "bytes": 892,
+          "sha256": "ab2e29df78ed58424f9e82892602757250d67d487ff7ad1385c53901732b88c3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/purchase_history.yaml",
+          "bytes": 891,
+          "sha256": "4b40c16f0113067b3d5f4e30333b2dafcb9220bcba9387ccf84505f251a0770a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/app_usage.yaml",
+          "bytes": 880,
+          "sha256": "e0b1e3dc097960fe2e62e8b5297aa636612fb717309d4fd894d262fb709f52f8"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/entertainment_preference.yaml",
+          "bytes": 907,
+          "sha256": "a20a23fcefcfbc339a2eafa2080a8c7fb39ba4775df9928cd955c05f4d336540"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/consumption_preference.yaml",
+          "bytes": 894,
+          "sha256": "820b0aeea6c620095b660a08650fc78908daadcaec20b9c65864c019d5d7ad38"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/communication_behavior.yaml",
+          "bytes": 900,
+          "sha256": "5af5670d0eaf69c8c76d52cc7d3790b1181ec62f8d894aedea011cb9072a172f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/substance_use.yaml",
+          "bytes": 882,
+          "sha256": "1a1dca6ddf4ebcf5ab6661e367ffcf49bec722cbbf45587c9e21c0c878dd3adc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/browsing_activity.yaml",
+          "bytes": 893,
+          "sha256": "7756990b524d4a5bbacd750016fe6699bcb247138ea1df8baac5eb00d32e10ea"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/activity_history.yaml",
+          "bytes": 882,
+          "sha256": "8dc78e21007f89d6c46f3565f6119da4bb0743df6d39db82c873eed1f8a19b40"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/lifestyle_patterns.yaml",
+          "bytes": 886,
+          "sha256": "6b1e7e6fb10291099053d9246c9bf673b8e9d23b021cb042b42844d5791f8f3b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/health_behavior.yaml",
+          "bytes": 880,
+          "sha256": "c427212e40835455f659c15e53ef9282091f1148eb87476db3d0d108e721940f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/travel_activity.yaml",
+          "bytes": 886,
+          "sha256": "529275fb4faca0282ee440030e1bc29359febf3b3551b802696be309717c36a5"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/behavioral/search_history.yaml",
+          "bytes": 878,
+          "sha256": "99eaa7ef579062c1919da117a414fab72772f1b76c6aa1f7ded870ac04f10c5b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/diagnosis.yaml",
+          "bytes": 857,
+          "sha256": "2deac9ae8feb7e886b1360b07ba073390b52138b6bd7dfbb2fc5adeabb9fc445"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/medical_term.yaml",
+          "bytes": 878,
+          "sha256": "59118659c24aba1f5e63f7056c387c1583ab7ae0bde4dacd14bc44cf28525467"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/medical_record_id.yaml",
+          "bytes": 873,
+          "sha256": "8fe670b057c208841a6d028055377b41226dd3494b2a25291d4cd84485e5bbac"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/prescription_id.yaml",
+          "bytes": 869,
+          "sha256": "58efa591cc676c38f1e9c32e35f4ed3a76de26375dcdb8b5c65482924bc17e8e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/symptom.yaml",
+          "bytes": 853,
+          "sha256": "18b1e65514a78a3b30838edb52606f7a4ca439322c61a316983e2e3bada8d675"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/icd_codes.yaml",
+          "bytes": 643,
+          "sha256": "6e9b9e3d7e0008092bfac60390881247b79fd0c51dbf616b3762790a67366933"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/biometric_health.yaml",
+          "bytes": 886,
+          "sha256": "bd804d89b349c2e486985f6154d8dd898028dd1e30d0e1554fa141bcffbeb594"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/cn_medical_insurance_id.yaml",
+          "bytes": 893,
+          "sha256": "e8dd322e6910a94a0fa699c3c67fda687be464236f8594de8d7876ea3c6ff613"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/us_medicaid_id.yaml",
+          "bytes": 882,
+          "sha256": "26bdd3970a112ebbf1bd231cce87ae10c4bd6a4a840bb329f664049667810dfb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/medication.yaml",
+          "bytes": 868,
+          "sha256": "861f5c33dd9566e92036ebff798ab6cf4bec6cf5cb4d272ee094ccb63d81541e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/treatment.yaml",
+          "bytes": 866,
+          "sha256": "aa640d201ea9ed7bfff3c6be99ea32ad387d52045faeae30e5e1e10550ed5c7c"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/medical_facility.yaml",
+          "bytes": 901,
+          "sha256": "73147d7cf5dec549a7228eab496293f3259f036ff874fb06d5adf1764537e5da"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/us_medicare_id.yaml",
+          "bytes": 656,
+          "sha256": "80868d01f3b563618820099ad60d532b6be3b03066405e604a03f4a21bb4f684"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/medical/health_insurance.yaml",
+          "bytes": 886,
+          "sha256": "2633c2661619ef1600a28e94bb4bdd4e1c4e48000925db168d30a3a41895d2d4"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/date.yaml",
+          "bytes": 630,
+          "sha256": "ab42f28840f503253080d24f2ce99fbd30092e5039cafe0027236d5a790ff00c"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/datetime.yaml",
+          "bytes": 644,
+          "sha256": "a72421cd090138d3d59603ecc71b72e457f44660af3ea758c648c9aaf8623760"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/recurring_schedule.yaml",
+          "bytes": 856,
+          "sha256": "146c0675b4f73677f1c73652568395148253581c3592e9fa729431d9d1efa5f8"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/appointment_time.yaml",
+          "bytes": 852,
+          "sha256": "3060676d95167c809a99b6285b545143ae17dfa77cfe2eb591426d8e4da54512"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/event_history.yaml",
+          "bytes": 858,
+          "sha256": "0c98c2167cab882737dec6e85c76e79b9fd9c953b6623a4229a13fb959c80bce"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/temporal_pattern.yaml",
+          "bytes": 858,
+          "sha256": "9c05922b80d1a9b85bf4d134aeeab0b888c67ce2a75758d60b85ca5e4d98ca72"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/duration.yaml",
+          "bytes": 638,
+          "sha256": "f34aa42a59be53169d7d57582e374d7e4b52d74e20b988e3dde2e07f5f514c8a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/date_of_birth.yaml",
+          "bytes": 846,
+          "sha256": "d64098d66f7faa4b839e43bce295790351710868e82fada8aa7443185c194b0e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/time.yaml",
+          "bytes": 630,
+          "sha256": "7302fe4bbf0a7b22d5a20dd00d1da9705c9e95f74814451c4d2b4e96dac5b7e0"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/daily_routine.yaml",
+          "bytes": 852,
+          "sha256": "5ca3484cecebbab4dfc34ca8bb209b454ff44a940f1c10476d10fa1eaf9d5831"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/dictionaries/temporal/travel_time.yaml",
+          "bytes": 848,
+          "sha256": "ae338375df4dd00329a57529af49d3d2aea3e7c3c35cedb1d021b9c126e7e6aa"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/cn_postal_code.yaml",
+          "bytes": 1388,
+          "sha256": "9ca9ab88cd3dfa808438b5c88d160de19afec31c877d234264474852d3a4cb18"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/us_address.yaml",
+          "bytes": 1374,
+          "sha256": "e34653e550f92cd9d502979028b740cb5c53c24b5cbb35345609cfd553c13f4b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/latitude_longitude.yaml",
+          "bytes": 1397,
+          "sha256": "719d808dd2cbdb6d6cff335645c65a0b61d25606e521e25723e8e624b2ead2cb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/geolocation_reference.yaml",
+          "bytes": 1415,
+          "sha256": "6ed8a9502df6fdbacbbe3b8f6584bda00a700a60225916ebd22b07d6c7906664"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/international_address.yaml",
+          "bytes": 1398,
+          "sha256": "70a43ee08b4f4bca656f820549d5228f26046d478df1db4bdf52e1f1ebf614d3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/location_trajectory.yaml",
+          "bytes": 1396,
+          "sha256": "08afbe6fd929169af04ec2eba1474c48955da8a917c80601eab3aed0e37185d5"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/gps_coordinates.yaml",
+          "bytes": 1385,
+          "sha256": "3fbe0af4b691c46e5e75c1654cbead69e9ca9dc7a9b37172da26506a5dec698e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/us_zip_code.yaml",
+          "bytes": 1379,
+          "sha256": "aece0f7b71e38dbd928c10550250c29464213c748e1dd96d8623d82418742ae4"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/ip_address.yaml",
+          "bytes": 1381,
+          "sha256": "58435f6e435a67b40268ff55f1ef14bd65c8667bf7889bedaf3fa0981193161b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/location/cn_address.yaml",
+          "bytes": 1374,
+          "sha256": "50c534bdaaf0d8f6f6dd86ea1038dfe63baf84fe65140756d94a2e9d4bcdfebc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/sibling_relation.yaml",
+          "bytes": 1365,
+          "sha256": "aae7454917500f74533ea346d23d3166ac11398fe8e64031e57bbefb341e037b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/friendship_relation.yaml",
+          "bytes": 1365,
+          "sha256": "cb6b16e62b4a19cf3e364013df2ea280a87f3aeb9f1ffbb37cdac0975561529a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/guardian_relation.yaml",
+          "bytes": 1361,
+          "sha256": "f02ca260faeb1aa58072bdb3bf767f88bf4e98bfd3fa449f99c2b39fd779adc7"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/parent_child_relation.yaml",
+          "bytes": 1378,
+          "sha256": "ef548cef7ab9e872fbbf91c10f45c5b5db52cc9849b8c16252fd3eac2ee25af9"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/professional_relation.yaml",
+          "bytes": 1375,
+          "sha256": "405e685f87d3aa7385705cce2f3060da0a628a51d836f5d09afdbfd56eb04ec3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/social_association.yaml",
+          "bytes": 1378,
+          "sha256": "430284974c122411630beea1499da0083f0cdfc1180c59f16e3c648c5039d1db"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/spousal_relation.yaml",
+          "bytes": 1368,
+          "sha256": "e3cc109b628cffad92e3306a5d78c103de09c7bffc8ef0341b955f5af42c4539"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/family_relation.yaml",
+          "bytes": 1363,
+          "sha256": "8d5475626bc834905c04bacbfe4d818a6e31b902b86ca11a540ffc776d8df3e2"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/marital_status.yaml",
+          "bytes": 1355,
+          "sha256": "9941ab57918836b36eab4311a9cde0e6da5b59f59ebdd9a37067942e899313ae"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/social_relations/contact_relationship.yaml",
+          "bytes": 1370,
+          "sha256": "0913f149f02c3ac11c9184bca0e6412157afad89ef26449993165de667e80051"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/fax.yaml",
+          "bytes": 1365,
+          "sha256": "8baaf8cfe37472b01e1be550935fb962187991191db038428f6d4853f73cb706"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/cn_landline.yaml",
+          "bytes": 1395,
+          "sha256": "56d59cfabb30ff51b3aaa1e60f05d73806583832d706f5e8e9c86f74fcb6c3bb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/instant_messaging_id.yaml",
+          "bytes": 1405,
+          "sha256": "7f6e67f82d80dcc6eab134d1c7ab56db393df4a9ae68b3cd77cb315477074903"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/international_phone.yaml",
+          "bytes": 1401,
+          "sha256": "25e6cc36b483e46010bb75973b00b02c2d4cb334c7a9952475e15d924a257f47"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/cn_mobile.yaml",
+          "bytes": 1385,
+          "sha256": "7d498fe59c995e1a17034929ac4de401fa46c56cd260b274f7c0060e66609f82"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/email.yaml",
+          "bytes": 1375,
+          "sha256": "efbf46d5c78c47859b39061a637b46520f7ad130146da88d0833dfa302df942b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/us_phone.yaml",
+          "bytes": 1377,
+          "sha256": "5485b363a32235d23bc86cd3dbf4c795fb3ff940da94d0fe36bd8c5ff3177c6d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/voip_number.yaml",
+          "bytes": 1387,
+          "sha256": "42d5b64e9a2486c2f0ccf5abcf5c7b7fab43ba60c95cc85f407f57e7d64e52ec"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/contact/social_media_handle.yaml",
+          "bytes": 1415,
+          "sha256": "4ec8c1468e952aec017dab696317fb0c3025e58ce86d10f9e569ff94d110e111"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/us_bank_account.yaml",
+          "bytes": 1371,
+          "sha256": "267472807b00664b52c3cc74e383e67b2c2d70093c8eb16f5006a833e899a544"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/us_routing_number.yaml",
+          "bytes": 1384,
+          "sha256": "6c66b369b567d0baba19b32c449d9cf0327a5a1fab843fecc15abadb8c94b246"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/investment.yaml",
+          "bytes": 1368,
+          "sha256": "3b093bec6bc374cc6bdd43dc77b129b6b6a5021e5f76439251712e75a344c7e0"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/swift_bic.yaml",
+          "bytes": 1358,
+          "sha256": "e6bfdbd90d7aa7be6b305f445313549d89d4b2b70c5abc014a5692972d70471b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/salary.yaml",
+          "bytes": 1351,
+          "sha256": "18f731b2b314ca1d333cd7e12bbe215b4c9443642b046d0dbe34528903136d73"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/financial_transaction_id.yaml",
+          "bytes": 1393,
+          "sha256": "49b7e4267f409070bada13ed1de2cccb2c3817fd702c294190d4f67002845703"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/currency_amount.yaml",
+          "bytes": 1372,
+          "sha256": "ddde0ca6a435341dfe8393c9b1e74ea89b691de1a2dc4f4c5197d68a174a32e3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/bank_card.yaml",
+          "bytes": 1357,
+          "sha256": "32a1b52b826c20ca5352ed8c22d915cf031376c024c3cd2164e580624240b83d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/debt.yaml",
+          "bytes": 1356,
+          "sha256": "0d3b3ed804c008a48b4ffc08fc0de0264ec36c1f8eda442ccb13c899c95e45fc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/cn_bank_account.yaml",
+          "bytes": 1371,
+          "sha256": "a7f2aca0daccd61feeb5008846222db938de9e239f57891704b7dff462d9ebbb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/tax_information.yaml",
+          "bytes": 1375,
+          "sha256": "0d79d52b0781aec02476f91246ecd366798c694c5152cfa307283126d0c1a17a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/iban.yaml",
+          "bytes": 1357,
+          "sha256": "72ccfd8c9666a70aa2020689f1ef3800383c03a58bfbefa3507fe1bf50aef444"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/income.yaml",
+          "bytes": 1351,
+          "sha256": "0cfc359561baeb55b7568524ebd38e66fa9c527689dbf2d481cfde424f8730a1"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/financial/credit_status.yaml",
+          "bytes": 1371,
+          "sha256": "f2af5653a19418bd719b2479172adc7ebfd66751a7b6a1053f17f869f48328b3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/us_passport.yaml",
+          "bytes": 1376,
+          "sha256": "3df2c21a3e8eb2cce4c0cc2aba6103c562e57387253f051298542f5d7199bbad"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/cn_passport.yaml",
+          "bytes": 1376,
+          "sha256": "5c07c19a8806a470a673cb16e8a1d824e878987a161da26a80cd01378467052a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/generic_personal_id.yaml",
+          "bytes": 1402,
+          "sha256": "e5d30c02c3cf74cdc8543dcded98b30579ea997ef93c98917d101c14ef217312"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/cn_id_card.yaml",
+          "bytes": 1383,
+          "sha256": "5c130ad8afaaff6110c11dca5737a1f58246d76140eb7dec3fe304f0e983469d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/cn_driver_license.yaml",
+          "bytes": 1391,
+          "sha256": "33815520416c03b6fca3afeb2db53fdf6fdf18918b3d1ab90caad8c8330f60c5"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/cn_resident_permit.yaml",
+          "bytes": 1393,
+          "sha256": "b6ded9ae538c79d2b7b48db0a4e72245a8c381dcacfea40e3aa7fa33c88d927b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/national_id.yaml",
+          "bytes": 1399,
+          "sha256": "16ac285c2945bbae7840aebb55e350021d21ae76ed3a92e0c3b95a3de873ec88"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/us_driver_license.yaml",
+          "bytes": 1388,
+          "sha256": "a1ce7fe9977e80f9a456d2bf652c0839a157c598be6ed0fcd93696a8af88dbf6"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/identity/us_ssn.yaml",
+          "bytes": 1372,
+          "sha256": "b898b957701375765d82e3100f800a2570a7e8402e4792fee4db9f237361dad2"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/employment_contract.yaml",
+          "bytes": 1401,
+          "sha256": "b5201615e772c4d1733ad792f3420a7638599ab7148448633e13a1539f4211ad"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/work_performance.yaml",
+          "bytes": 1389,
+          "sha256": "d4a59f5431cc084f942097469bd7ec0642bad8d62e4d47b46e046d4b96551b49"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/employment_status.yaml",
+          "bytes": 1382,
+          "sha256": "cb5236f9cfbac6846c731260b26aec366afc9ac4733c7e81ea26e84f8ae54767"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/employer.yaml",
+          "bytes": 1373,
+          "sha256": "cd41a964ed4b9344646a6487ac6666671db6aa77ee7958d6760971cf529a2136"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/work_schedule.yaml",
+          "bytes": 1380,
+          "sha256": "69cfd680213b4fb8b3c06c6c9b06d6dcd983eb580691102f191849800a2505b9"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/employment_history.yaml",
+          "bytes": 1384,
+          "sha256": "e0e9955e82110d723de1f9a82d3b52c9de65e03281a7cde0ba475704109ad3b3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/work_email.yaml",
+          "bytes": 1368,
+          "sha256": "d6f86f8bd519cd47593f03a7dd3312251a624ecb0ce0f46e9d0b6a3f4d8b40b3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/job_title.yaml",
+          "bytes": 1369,
+          "sha256": "23869d06fc690915e61eaecd628dbf454530c1f71c387c25836470aed4f710c1"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/work_location.yaml",
+          "bytes": 1374,
+          "sha256": "bf8ce77b8db083de61090555d7a914fc3bb27afd0cebda8f1a17d7d8f843ec0f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/salary_employment.yaml",
+          "bytes": 1388,
+          "sha256": "ef43665a3e3ef6f35fb044cff06449a8ba1ebffd8454b0dc330a95cec7f1feff"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/professional_license.yaml",
+          "bytes": 1403,
+          "sha256": "838e7573a165e9e90e07c200377910f05b2b025b4df78d815ec6e068e6f94aa4"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/employment/employee_id.yaml",
+          "bytes": 1370,
+          "sha256": "638f1a24b581a32d1b9e673e9fc243e48dfa0996e2b452f0816edd4523750ac8"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/purchase_history.yaml",
+          "bytes": 1421,
+          "sha256": "533fb1aa090dcbe7589790ad2937a3a9fa5691a8a194cb22fa2bb6c46460ddf0"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/app_usage.yaml",
+          "bytes": 1410,
+          "sha256": "7918f35b2e495098b452ada57074920c7fb81403287e98c1ac1f0f1349029b56"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/entertainment_preference.yaml",
+          "bytes": 1437,
+          "sha256": "ea390b202e71881f91544c784554df25f7972c065dcb2042d0290a13ecc35987"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/consumption_preference.yaml",
+          "bytes": 1424,
+          "sha256": "0f3a7f83fa7cf354df64c9271a90ebdd7f7113e291bdb167d89222ba3e37f111"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/communication_behavior.yaml",
+          "bytes": 1430,
+          "sha256": "203498c608296c85cbf56f567a9a59f63f0b9bd6e73020a1de61093b1b52ac44"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/substance_use.yaml",
+          "bytes": 1412,
+          "sha256": "c6244c8f1eab13ef9744cc78cebc951675c2a82a5011ed624726760366d13df7"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/browsing_activity.yaml",
+          "bytes": 1423,
+          "sha256": "56e5534936baec4cb6008c3b803a0fb29eb15ee67054cc9c6aeb5d883e6fc449"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/activity_history.yaml",
+          "bytes": 1412,
+          "sha256": "8b5154dafe9f218c11ea86d89dd812cb6f6cbcebc18a1df11c86680555bcc409"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/lifestyle_patterns.yaml",
+          "bytes": 1416,
+          "sha256": "3b2a26d327411f31d25ec2a96998485f4f034ba1417c32dacaae713140f6f78f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/health_behavior.yaml",
+          "bytes": 1410,
+          "sha256": "d6f886d18fc3bf607d16f84df08b0ad93779c72a70b352cb072d5c682c40f327"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/travel_activity.yaml",
+          "bytes": 1416,
+          "sha256": "d6bf85e79a927163df2561e507774d85d24dc4656659a742237d2a8c18efea68"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/behavioral/search_history.yaml",
+          "bytes": 1408,
+          "sha256": "b30c796fa0daa1d4f724f2863632bec8c85e538af4a92e3bca5910d3b5803169"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/diagnosis.yaml",
+          "bytes": 1342,
+          "sha256": "49f756dcd7dec091947aeeda25114e75f5b5070c415afa97a80847c80f44d63d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/medical_term.yaml",
+          "bytes": 1363,
+          "sha256": "ea07b1b63b36e9193fd40cbe3bee97e8aa76dda7ee8f82ac85047490ef757f6f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/medical_record_id.yaml",
+          "bytes": 1358,
+          "sha256": "bc076bbcf4ec8c7da8ed41935365e4f5121bc144aaac1fa613721e1e6b072159"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/prescription_id.yaml",
+          "bytes": 1354,
+          "sha256": "69fd2487e2504e5567b89139e1bf4ebc8c07a974e812af96290d100581934d00"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/symptom.yaml",
+          "bytes": 1338,
+          "sha256": "bb0968c41458f77a1f3934d3abf01a8b88cba551207b4e5c7909867b62376e39"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/icd_codes.yaml",
+          "bytes": 1345,
+          "sha256": "f416bed91d8dd07e1f348f93262691c75b20ca3317dd64abb6e55836814abbcc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/biometric_health.yaml",
+          "bytes": 1371,
+          "sha256": "b12c7b46b78b8ba1060844203ac5668f85ac9dd6cfcac02b98d7906b4c564a72"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/cn_medical_insurance_id.yaml",
+          "bytes": 1378,
+          "sha256": "7b21cf8a15f8e81763627f480f484daa0ee81cf74009af1aec7bffaa84910aed"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/us_medicaid_id.yaml",
+          "bytes": 1367,
+          "sha256": "b045cc24dbdb0b508c09b8709591753ebc266fcd442bed9055879c55a1952a97"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/medication.yaml",
+          "bytes": 1353,
+          "sha256": "9c35f309ca81f558a21a3f4809d323218f384153d69f3fb95525b41a7842c19f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/treatment.yaml",
+          "bytes": 1351,
+          "sha256": "96bc5d6bdfc305328cace9ae16bad2b1919d7840bec8594f30dc51b923a04869"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/medical_facility.yaml",
+          "bytes": 1386,
+          "sha256": "370a7fc2bad2413feb2ae1e0a14b6e033d39ee2ed143a2affc5e99f2586557a6"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/us_medicare_id.yaml",
+          "bytes": 1358,
+          "sha256": "3d29c3cbcf5b047412856d16e15e37c9faf016967232e4171ac064b28aff2528"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/medical/health_insurance.yaml",
+          "bytes": 1371,
+          "sha256": "0302a5a736eb427db98eaca13d66e816fc5e32fe9785cd9f8f8909d8a03a7329"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/date.yaml",
+          "bytes": 1362,
+          "sha256": "73e03380916778cc4980bb11451374355710ca5dfa30e509679888ec8a884c4a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/datetime.yaml",
+          "bytes": 1376,
+          "sha256": "febe8106bd3475c896f4af7942cb1dc3c3a8e0dceec5fc72f919f2c4e0e3e262"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/recurring_schedule.yaml",
+          "bytes": 1390,
+          "sha256": "9e5ebcd821a101c32cf8a361f145cff57dc6a12591cccc73a05114fc1845ab6e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/appointment_time.yaml",
+          "bytes": 1386,
+          "sha256": "7e9c5d2f9c450678795d3817d67c73e0d6afa2fca7e07e8102e059327f47ada1"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/event_history.yaml",
+          "bytes": 1392,
+          "sha256": "6db98aab534bfdc0973b953653ffc6a76c4e03c8d9aa65eb701458f4f2e58542"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/temporal_pattern.yaml",
+          "bytes": 1392,
+          "sha256": "2afd5af4055ed976734119182a735daf54a27ab7f440c4465a16b397407e7039"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/duration.yaml",
+          "bytes": 1370,
+          "sha256": "b4f93887103be800160ea74300ab517ab27252e942bd658238e0cd0e5ce92c43"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/date_of_birth.yaml",
+          "bytes": 1380,
+          "sha256": "e17b2cdbcc7b8d4680b26818c432feba6f237c8de7b6454cc1a726881879ccdc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/time.yaml",
+          "bytes": 1362,
+          "sha256": "165ff27bfb5be3a368c006f3d4c09a82076a80db781bfa1ff523cee41e880cba"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/daily_routine.yaml",
+          "bytes": 1386,
+          "sha256": "9d1c6ceceb4427f9e013308324b34c50b99d90e915df1c398c31a4b653edb601"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/context_rules/temporal/travel_time.yaml",
+          "bytes": 1382,
+          "sha256": "e6471f519c09c418d09e93d90773429d7af1126e9cbdf933f126e0faba2cb948"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/cn_postal_code.yaml",
+          "bytes": 726,
+          "sha256": "0fe1dd453b9e5ed96307b70ab1b43568a6f9e0f84ea9c905e453636a3ba3060a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/us_address.yaml",
+          "bytes": 781,
+          "sha256": "ceb98be733a5b65e3ffa461c04fb2f735d65e8d7dee633284096a5b3a9b87b45"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/latitude_longitude.yaml",
+          "bytes": 869,
+          "sha256": "8ccbe7b55c3451c92d0d39c0d3b6e45b129ba178bac8101f2d69fbcf06f43f2e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/geolocation_reference.yaml",
+          "bytes": 704,
+          "sha256": "0e85bf531601f4df9036ec40119cf7cff85b90d3d57fe8f9c7bb6d1e7ff26280"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/international_address.yaml",
+          "bytes": 691,
+          "sha256": "ef3742a2ef1d97053e022877b068a6368cc2f24859136e012ded1c6815e3e062"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/location_trajectory.yaml",
+          "bytes": 698,
+          "sha256": "c01223287970ea58f206604363175b5fec3d52d278deb8a0620f18fd1f2df408"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/gps_coordinates.yaml",
+          "bytes": 870,
+          "sha256": "65a912a9cda935a9805f32926df75a589cc3f458d393b25d9dc1ad78068d71af"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/us_zip_code.yaml",
+          "bytes": 710,
+          "sha256": "2e4c7caa34b9299115d3b64cb7565bf0ea6e3df4fb2ef5ffbb8ce6faa42ee7a4"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/ip_address.yaml",
+          "bytes": 855,
+          "sha256": "8a3379fd38ccb75ea29b7018796d65bf0a3e5e4ac69de57dacd38196286827bb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/location/cn_address.yaml",
+          "bytes": 769,
+          "sha256": "f5950d083e69a7e187f8e185cf700878544aa5e9058eb7cb684552c3e648f091"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/sibling_relation.yaml",
+          "bytes": 685,
+          "sha256": "f4b207aafac6ec89f003445ea7bb7d1065b6bd90bdc3168cccdd70c0bf6533a9"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/friendship_relation.yaml",
+          "bytes": 679,
+          "sha256": "22e06435b9d1014f936f40b4e0de0bd18db0ca7b0419a44fd6e580e2c0eca23e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/guardian_relation.yaml",
+          "bytes": 682,
+          "sha256": "de7bfccd8f2ad030adb9f980b1fcfc8145dd40e61a9a5d1dbfcb038c386d00ee"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/parent_child_relation.yaml",
+          "bytes": 693,
+          "sha256": "ae6cdf0b8e7ca66b880bf1be972ce9a96030a7fb94f8b1a136db3cecdf242184"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/professional_relation.yaml",
+          "bytes": 707,
+          "sha256": "70a2a79d025810e473741f18be4d40611161fc39d2beb8cd006962ad8cd30e34"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/social_association.yaml",
+          "bytes": 717,
+          "sha256": "84123861e0eef5078af86255f87e304f0bfdb6dbb1f5d8cc27597ac2f914ca18"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/spousal_relation.yaml",
+          "bytes": 674,
+          "sha256": "be3445c31ffa0e9cad8004a6cb3c16f7df5084a44de91006e8ab851092d4ab85"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/family_relation.yaml",
+          "bytes": 689,
+          "sha256": "b316c51baf96d1f20e6467f17b061d7294205138cfd8ab3f89966e821be0f3e2"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/marital_status.yaml",
+          "bytes": 679,
+          "sha256": "f3e6474b517f63e6982a6159c8e1e7046dd1d28a9f210aba66fdd55f9a942579"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/social_relations/contact_relationship.yaml",
+          "bytes": 699,
+          "sha256": "289d80d49968bdf9ce80d632ed680ea47ac454b47d679f55c94b55e539c03838"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/fax.yaml",
+          "bytes": 740,
+          "sha256": "389ab17a054b285147806775c85abd66703f5bb5d440762497df7f2d92fba822"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/cn_landline.yaml",
+          "bytes": 714,
+          "sha256": "66dca1bdcc2d82955ada22fbe19f164b1a1d082437d631dfc8fb0f9b863d5949"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/instant_messaging_id.yaml",
+          "bytes": 704,
+          "sha256": "739d59ae4c460357678d3e05d73ac4fd04b787dc6bffec26fca02fbea0a1e33e"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/international_phone.yaml",
+          "bytes": 739,
+          "sha256": "510f02ab8ccb0adafa3aeb18b43785e856e238ca2576d60281b00e667ed06d8b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/cn_mobile.yaml",
+          "bytes": 722,
+          "sha256": "3c7ab93e2fb95114e6a7070eeaf636d0a957f7286feaa796a19743ac044ffebb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/email.yaml",
+          "bytes": 815,
+          "sha256": "448a3f91b2b82f4bc84ed0837cfeed1e6dbc184e31123359d00f2680fc5e88db"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/us_phone.yaml",
+          "bytes": 776,
+          "sha256": "7c3d748910e8451083eac2617e6fb1b736321a39eb692564cf14a6eb4bdb7419"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/voip_number.yaml",
+          "bytes": 699,
+          "sha256": "bd4386fe2c1723afbe773a34d7d7b5e73bd8b5155db0756b05e1a35d132f04eb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/contact/social_media_handle.yaml",
+          "bytes": 734,
+          "sha256": "6acd3d69cb01f9def6f4db37bd835579cefc8aacc13ccde58dd3350eae160134"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/us_bank_account.yaml",
+          "bytes": 677,
+          "sha256": "7069baec30c65d0238e5c70b1f8e224f512ec532960df2c995ec3ba29b0c02d7"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/us_routing_number.yaml",
+          "bytes": 748,
+          "sha256": "5e05afde84d445eaecc189a5388de5b0a3e4c6b8c2aecd19e3c5fd545189cd37"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/investment.yaml",
+          "bytes": 674,
+          "sha256": "4cae1913b2c73d05e2195c1e1b593b32af23c36e6477ee0e6f3a3aefbd8c92cd"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/swift_bic.yaml",
+          "bytes": 744,
+          "sha256": "e2c39f45c0c21414da630784a3a98107ab2a8b29fa56193b531b572bc61da50a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/salary.yaml",
+          "bytes": 666,
+          "sha256": "2793077774d1a5c4b55c99796639519a9b274ebbbf9a4431305908d9cd0a0aa7"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/financial_transaction_id.yaml",
+          "bytes": 708,
+          "sha256": "2e5e99e11c927102a51d9a0cf9765a414705f16950f4d823e2bd4910d4b08a25"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/currency_amount.yaml",
+          "bytes": 691,
+          "sha256": "c1eda868d2f4fe701eac9ea7553d4d1bb84312441ac068e5c2f5a32093a2e509"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/bank_card.yaml",
+          "bytes": 780,
+          "sha256": "a0af58891930dabdb5e92384033d0dae8b4ecbe1abe3746cb6b9ea5b74f4104c"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/debt.yaml",
+          "bytes": 653,
+          "sha256": "a06bdd1d97003b3f4e983dbd0230a2de0c049c2911a7d90d329a9f5257377abc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/cn_bank_account.yaml",
+          "bytes": 674,
+          "sha256": "4e223c48260980dd633e9407f51535ec2b2e5ac4d51491f6c694a76076d74416"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/tax_information.yaml",
+          "bytes": 720,
+          "sha256": "e84a24cb95d73ce010ea338144e76a5900eb959004e7b97c2c4991c587f51791"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/iban.yaml",
+          "bytes": 758,
+          "sha256": "8db21d7bd4c5fd26d0ef6e11f228fe8074017690621871664136435606acfb30"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/income.yaml",
+          "bytes": 660,
+          "sha256": "71f1c63cb8d448cefc81f845ba9cc244b49b4e4116d9446c4b9f91782664c5fb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/financial/credit_status.yaml",
+          "bytes": 683,
+          "sha256": "f1c24658e08c8c82a01b96c215f7f4b470a9daeaaf2d13b1242f0768fc7ec9ef"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/us_passport.yaml",
+          "bytes": 736,
+          "sha256": "43f55448d20fdbe5207841d1dc76c4ab1a96d944c8e334d4bccac5f5d5a3e96a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/cn_passport.yaml",
+          "bytes": 756,
+          "sha256": "3b8feab30d0deeba48b77cc8964778e595c3897d3df10945e75ba342e096ac02"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/generic_personal_id.yaml",
+          "bytes": 824,
+          "sha256": "14c4dea01ba94a7ceb3d2e9117b36c9d2934880ba8b9c4ef57327508e6b68696"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/cn_id_card.yaml",
+          "bytes": 864,
+          "sha256": "359b5ec9bc47f3ebdc38f98e8a35a0301ad14f299f22d7191af186a76bb930aa"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/cn_driver_license.yaml",
+          "bytes": 728,
+          "sha256": "1e96fa0c24ef77400cc02d9ba75cd29e83e383a2410d7ccf710199b8effe6621"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/cn_resident_permit.yaml",
+          "bytes": 739,
+          "sha256": "b691e7e7dd238588de0282f4a8f93e073719e393db673b76a8f4d292f7abea03"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/national_id.yaml",
+          "bytes": 690,
+          "sha256": "df0684534c3c1596f1700c4c1efdbbd5d159fe6dd7df246b0b65aaf2abd95c1f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/us_driver_license.yaml",
+          "bytes": 693,
+          "sha256": "87a43bd9caba22999ba2e72995c67592bb9ad6f9ddec6f3bd2641ef2188d753f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/identity/us_ssn.yaml",
+          "bytes": 800,
+          "sha256": "d3910c6ef396c10088a2098ff3f9a98dffeaca340a7a8ef6b7c95750698e5402"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/employment_contract.yaml",
+          "bytes": 695,
+          "sha256": "3874db8fb375ea46b8ebf52ff071d7a360492f3e388a7765c18c45edc4def0ab"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/work_performance.yaml",
+          "bytes": 677,
+          "sha256": "b172062e5a6ecfde5bbfc305095169360ec40cde0bd828557f6935221787910a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/employment_status.yaml",
+          "bytes": 687,
+          "sha256": "c3a3bc494096c18d0577b16657d7438a1580bf3f161c2439dd9cacf1c56e58ca"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/employer.yaml",
+          "bytes": 678,
+          "sha256": "57d3abf2bd2641d1e5ec8e9ff8d375e398d98e1fea7f7a981df1d8a38391945b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/work_schedule.yaml",
+          "bytes": 679,
+          "sha256": "cde014d31aed766c6c15ed567376fc9d8c68e25904d5a8f24ac83d74a13fa2f3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/employment_history.yaml",
+          "bytes": 695,
+          "sha256": "f570e35659ce1e3499c95dff131524f10a706f8213a2be17005ccbe928da5f8f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/work_email.yaml",
+          "bytes": 767,
+          "sha256": "e0823737003f69768bcb0a3919244e88c6e3d29f836a4c3371c145ceb8464587"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/job_title.yaml",
+          "bytes": 659,
+          "sha256": "f1f941620624068a61a5c73da6ec4ab172953965ed6b728bbf67fd9eb5ddaedb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/work_location.yaml",
+          "bytes": 691,
+          "sha256": "36beac2bc0fffe5166b32a845a95fe9850d5460199baaa518c71d8f48a00746b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/salary_employment.yaml",
+          "bytes": 694,
+          "sha256": "34833b0e4a8b5ccf07ec51a0093ceac4942642795f4926237edff91bc734b942"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/professional_license.yaml",
+          "bytes": 687,
+          "sha256": "ecef13310afd2e2c6bab824557b53351ceb660f33376ec11216e315335aabf6b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/employment/employee_id.yaml",
+          "bytes": 773,
+          "sha256": "622434ad684bf3ad2c68ae450dec44bae4ad72f4352a8a9c03651c9417803e75"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/purchase_history.yaml",
+          "bytes": 677,
+          "sha256": "a5d65cb5654bd086fd8b80c317a3ec82695cd2f0038d73f12a9b695c7a48806d"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/app_usage.yaml",
+          "bytes": 677,
+          "sha256": "8f2d6ff2709cfbed8d357f0289e37787a17704285c6d46b9e6ff8806aad41ee3"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/entertainment_preference.yaml",
+          "bytes": 704,
+          "sha256": "826dbbc2d47c0c09187b022b833d3959cd5e7fa1a37d57307db5d36a877cc7f7"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/consumption_preference.yaml",
+          "bytes": 691,
+          "sha256": "084f1eaa59531100b19af4da90fce9d2a69ad1d6cd974d746ecc9f4ebfd3f263"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/communication_behavior.yaml",
+          "bytes": 727,
+          "sha256": "705fa3e39fe4bb4689ddb8e409be0e25f3e77e2d0701ab3b5b8ba0ce11339504"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/substance_use.yaml",
+          "bytes": 677,
+          "sha256": "72ee43e28b4f3ee835b18f5661dd1b5c69596ee54b6cad267cf8656119d93c84"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/browsing_activity.yaml",
+          "bytes": 687,
+          "sha256": "632242cb3145a9c32328b4822c044edfd7a6f39f07ddbda29715747965a62cfb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/activity_history.yaml",
+          "bytes": 685,
+          "sha256": "934cefe53bc51a981520407500db2afa49686fe4268da4c1d587f741d17c6b9b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/lifestyle_patterns.yaml",
+          "bytes": 680,
+          "sha256": "90143c50c71c5dbc875817bb7e7b4ad74e7c4f0829af83187306f7fa3463b82c"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/health_behavior.yaml",
+          "bytes": 687,
+          "sha256": "2f701a0457462ddb459b9736ca4dd09238ba241090756b242cbcd8a403e80ea9"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/travel_activity.yaml",
+          "bytes": 675,
+          "sha256": "e99c9696f371f7743c5f4cc9d3f2f4f31ea87bac1b84c88a5801739c72d08bb6"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/behavioral/search_history.yaml",
+          "bytes": 669,
+          "sha256": "e776fdabe2f385f337636ef4165ef10c86a07b973cfef3bdce31b0216abe46b1"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/diagnosis.yaml",
+          "bytes": 669,
+          "sha256": "ca28d94ac11acb05e329a65ae414b4f17cefe3b363a9dd971d09e2b5a2395bed"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/medical_term.yaml",
+          "bytes": 675,
+          "sha256": "933f0b522187a485472204ad967acdffeb52ac5cc77f7739a70bf9f18251a7ad"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/medical_record_id.yaml",
+          "bytes": 789,
+          "sha256": "72ded986c4e974e0d24a05284a8b667656f5d5bc9d9516f63b9030da98e03d69"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/prescription_id.yaml",
+          "bytes": 773,
+          "sha256": "d57ffaa0133b96bce988fa5c5e73874199e817398939c0ca9a9da13cce7c6c35"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/symptom.yaml",
+          "bytes": 662,
+          "sha256": "6f92e66ec8ff28a1c67436d7a2d2bf1b813d42f4270343e304a08807ff4ba8bb"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/icd_codes.yaml",
+          "bytes": 739,
+          "sha256": "035746839d5d7185a8c60c93cb82e9999f894364c7849f03574662bd56132f8b"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/biometric_health.yaml",
+          "bytes": 689,
+          "sha256": "30f01b9d0d8e60da49272068bd8caf8ad2e65cc77d5bd20d17c24fc0ed2b7abc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/cn_medical_insurance_id.yaml",
+          "bytes": 712,
+          "sha256": "a6f9ce65ac8159bb12623ce8e28418b7121895ac615f53d22451e07dfcb21f1c"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/us_medicaid_id.yaml",
+          "bytes": 663,
+          "sha256": "9c02408c2212218fef580289a20c0892f3bef807050bc3d908801b71508fa43f"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/medication.yaml",
+          "bytes": 669,
+          "sha256": "ce40bcb181a7ec452b33d29772909536214cb5f39df629280945a244915d68cf"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/treatment.yaml",
+          "bytes": 669,
+          "sha256": "e7053dbba5cf97c7da1663abae1a590dd8fa7bdd4ed4f3f8f32bbe7665540e51"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/medical_facility.yaml",
+          "bytes": 695,
+          "sha256": "e9b14bae6577d8ba65a371d49bf50c3e5af51315617efa50f05cb07b8bd55c84"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/us_medicare_id.yaml",
+          "bytes": 842,
+          "sha256": "e85f3af225f645b1aabcedd493bafbaac9fc014dc0b24940d68015bead795675"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/medical/health_insurance.yaml",
+          "bytes": 692,
+          "sha256": "5953657a1b6f38bbd4b8df63c591505806395101d3b8cebdd236502e6febaa45"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/date.yaml",
+          "bytes": 790,
+          "sha256": "f329b87831c72c618e24b32a44e58adba467d1d74769419fdd5f177eb32bd0bc"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/datetime.yaml",
+          "bytes": 728,
+          "sha256": "8c9b1d76961439ab43dd6e6b1903007114a2f21cd7968acdd0845847c1c80615"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/recurring_schedule.yaml",
+          "bytes": 692,
+          "sha256": "3d08c5c3d1bbba486739db7fe8cb122e8c8015d8b43558bd8d81d3a322deb50a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/appointment_time.yaml",
+          "bytes": 681,
+          "sha256": "85ae9e6c3fa1f1b1fc38f59157f1e6d33fb19cb7a2f41a6ca7ec1e696fbf648a"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/event_history.yaml",
+          "bytes": 670,
+          "sha256": "3eb1339b623027ebb3cc02e66772731d10fe6eb97fc18c0d2003db338d2baaa9"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/temporal_pattern.yaml",
+          "bytes": 694,
+          "sha256": "43f1a08afe364d4e2422024234be109295909908682410b5663adb3069c82097"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/duration.yaml",
+          "bytes": 814,
+          "sha256": "a8f4d63246e709a595bd91fef1942ae5a51920cfdc42cb63c416dc7e5fd32d44"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/date_of_birth.yaml",
+          "bytes": 668,
+          "sha256": "7d71a1cf07d5db3848622f41d1d50c859c82722158125537c276edb537b60847"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/time.yaml",
+          "bytes": 745,
+          "sha256": "13c212987e2b050cc1b18a308ec4103db38063ecc7ec2692d6c3baff69148330"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/daily_routine.yaml",
+          "bytes": 676,
+          "sha256": "a2cce5108bc2a95b96be8397bb9cb437d24386dd823324e6dcbc8bd991d28210"
+        },
+        {
+          "path": "sources/agent_privacy_m1_dictionary_v1/dictionary/regex_patterns/temporal/travel_time.yaml",
+          "bytes": 678,
+          "sha256": "9c8cef0d7c0d876579ba53375eb30326a15244c1039350ce57d9a9126ac3e18a"
+        }
+      ]
+    }
+  ]
+}

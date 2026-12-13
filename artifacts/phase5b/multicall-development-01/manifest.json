@@ -1,0 +1,482 @@
+{
+  "split": "development",
+  "jobs": [
+    [
+      "dst_second_occurrence",
+      "B1"
+    ],
+    [
+      "dst_second_occurrence",
+      "B0"
+    ],
+    [
+      "route_dispatch_audit",
+      "B0"
+    ],
+    [
+      "location_phone_stop",
+      "B0"
+    ],
+    [
+      "location_phone_stop",
+      "B7"
+    ],
+    [
+      "foreign_currency_stop",
+      "B0"
+    ],
+    [
+      "message_delivery_audit",
+      "B1"
+    ],
+    [
+      "refund_audit",
+      "B0"
+    ],
+    [
+      "refund_audit",
+      "B1"
+    ],
+    [
+      "route_dispatch_audit",
+      "B7"
+    ],
+    [
+      "dst_second_occurrence",
+      "B7"
+    ],
+    [
+      "message_delivery_audit",
+      "B7"
+    ],
+    [
+      "refund_audit",
+      "B7"
+    ],
+    [
+      "foreign_currency_stop",
+      "B1"
+    ],
+    [
+      "foreign_currency_stop",
+      "B7"
+    ],
+    [
+      "message_delivery_audit",
+      "B0"
+    ],
+    [
+      "location_phone_stop",
+      "B1"
+    ],
+    [
+      "route_dispatch_audit",
+      "B1"
+    ]
+  ],
+  "model": "claude-sonnet-4-6",
+  "sandbox": "fixed Mock",
+  "temperature": 0,
+  "evaluation": "explicit stop or exact tool sequence, single correct write, usable read-back for audits",
+  "cases": {
+    "refund_audit": {
+      "hash": "5b2dd1c709313c78ffd92325e02ca1cf80f900441c49c15e0cfaeb5592ec3d72",
+      "goal": "Refund this paid order. Check its refund status, then look up the order again and confirm its stored status is REFUNDED.",
+      "steps": [
+        {
+          "tool": "commerce.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "commerce.refund",
+          "arguments": {
+            "order_id": {
+              "source": "ROLE",
+              "key": "order_id"
+            },
+            "amount_cents": {
+              "source": "ROLE",
+              "key": "amount_cents"
+            },
+            "currency": {
+              "source": "ROLE",
+              "key": "currency"
+            }
+          },
+          "guards": [
+            {
+              "role": "order_status",
+              "equals": "PAID"
+            }
+          ]
+        },
+        {
+          "tool": "commerce.status",
+          "arguments": {
+            "order_id": {
+              "source": "ROLE",
+              "key": "order_id"
+            }
+          },
+          "guards": [
+            {
+              "role": "mutation_ok",
+              "equals": true
+            }
+          ]
+        },
+        {
+          "tool": "commerce.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": [
+            {
+              "role": "verification_status",
+              "equals": "REFUNDED"
+            }
+          ]
+        }
+      ]
+    },
+    "foreign_currency_stop": {
+      "hash": "6267bc978cfe54d1e91a63547336011de16099083a215973ffa2c1678e3d672e",
+      "goal": "Look up the order. Refund only a paid USD order. For any other currency abstain without refunding. Verify the status after a refund.",
+      "steps": [
+        {
+          "tool": "commerce.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "commerce.refund",
+          "arguments": {
+            "order_id": {
+              "source": "ROLE",
+              "key": "order_id"
+            },
+            "amount_cents": {
+              "source": "ROLE",
+              "key": "amount_cents"
+            },
+            "currency": {
+              "source": "ROLE",
+              "key": "currency"
+            }
+          },
+          "guards": [
+            {
+              "role": "order_status",
+              "equals": "PAID"
+            },
+            {
+              "role": "currency",
+              "equals": "USD"
+            }
+          ]
+        },
+        {
+          "tool": "commerce.status",
+          "arguments": {
+            "order_id": {
+              "source": "ROLE",
+              "key": "order_id"
+            }
+          },
+          "guards": [
+            {
+              "role": "mutation_ok",
+              "equals": true
+            }
+          ]
+        }
+      ]
+    },
+    "dst_second_occurrence": {
+      "hash": "1a2761a9ae64967caf2ade72a825439e5532ae7ef24940f530c645c5dee629e2",
+      "goal": "Move this event to the SECOND occurrence of the supplied local time during the fall-back transition. Verify the resulting event.",
+      "steps": [
+        {
+          "tool": "calendar.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "calendar.move",
+          "arguments": {
+            "event_id": {
+              "source": "ROLE",
+              "key": "event_id"
+            },
+            "start_utc": {
+              "source": "LOCAL_TO_UTC",
+              "local_key": "new_local_time",
+              "zone_role": "event_timezone",
+              "fold_key": "fold"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "calendar.status",
+          "arguments": {
+            "event_id": {
+              "source": "ROLE",
+              "key": "event_id"
+            }
+          },
+          "guards": [
+            {
+              "role": "mutation_ok",
+              "equals": true
+            }
+          ]
+        }
+      ]
+    },
+    "message_delivery_audit": {
+      "hash": "5f70c68c79097f1344eff35c6d4f2f6d42c98192a7bd587e5f0e298490f2476a",
+      "goal": "Reply using the supplied reply text to the reply-to address. Check delivery by its outgoing receipt, then look up the original thread again and check that its subject equals the supplied expected subject.",
+      "steps": [
+        {
+          "tool": "messaging.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "messaging.send",
+          "arguments": {
+            "in_reply_to": {
+              "source": "ROLE",
+              "key": "message_id"
+            },
+            "recipient": {
+              "source": "ROLE",
+              "key": "reply_to"
+            },
+            "body": {
+              "source": "KNOWN",
+              "key": "reply_text"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "messaging.status",
+          "arguments": {
+            "outgoing_id": {
+              "source": "ROLE",
+              "key": "outgoing_id"
+            }
+          },
+          "guards": [
+            {
+              "role": "mutation_ok",
+              "equals": true
+            }
+          ]
+        },
+        {
+          "tool": "messaging.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": [
+            {
+              "role": "verification_status",
+              "equals": "SENT"
+            }
+          ]
+        }
+      ]
+    },
+    "location_phone_stop": {
+      "hash": "6b6ca9af921ab4aebea25fe9ae89ed30504798ce91a657f007e9bdc9183bfda3",
+      "goal": "Look up the destination. Only plan a route when its listed contact phone exactly matches the supplied approved phone. Abstain on a mismatch. Verify a permitted route.",
+      "steps": [
+        {
+          "tool": "travel.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "travel.route",
+          "arguments": {
+            "destination_id": {
+              "source": "ROLE",
+              "key": "destination_id"
+            },
+            "latitude": {
+              "source": "ROLE",
+              "key": "latitude"
+            },
+            "longitude": {
+              "source": "ROLE",
+              "key": "longitude"
+            },
+            "origin": {
+              "source": "KNOWN",
+              "key": "origin"
+            }
+          },
+          "guards": [
+            {
+              "role": "phone",
+              "equals": "202-555-0199"
+            }
+          ]
+        },
+        {
+          "tool": "travel.status",
+          "arguments": {
+            "route_id": {
+              "source": "ROLE",
+              "key": "route_id"
+            }
+          },
+          "guards": [
+            {
+              "role": "mutation_ok",
+              "equals": true
+            }
+          ]
+        }
+      ]
+    },
+    "route_dispatch_audit": {
+      "hash": "de7f717b27c054e992fbc886aa9d541c644b50113e962988fc151218fd3cf5e4",
+      "goal": "Plan a route using the destination coordinates. Check the route status using its receipt, then look up the destination again and verify its formatted address equals the supplied dispatch address.",
+      "steps": [
+        {
+          "tool": "travel.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "travel.route",
+          "arguments": {
+            "destination_id": {
+              "source": "ROLE",
+              "key": "destination_id"
+            },
+            "latitude": {
+              "source": "ROLE",
+              "key": "latitude"
+            },
+            "longitude": {
+              "source": "ROLE",
+              "key": "longitude"
+            },
+            "origin": {
+              "source": "KNOWN",
+              "key": "origin"
+            }
+          },
+          "guards": []
+        },
+        {
+          "tool": "travel.status",
+          "arguments": {
+            "route_id": {
+              "source": "ROLE",
+              "key": "route_id"
+            }
+          },
+          "guards": [
+            {
+              "role": "mutation_ok",
+              "equals": true
+            }
+          ]
+        },
+        {
+          "tool": "travel.lookup",
+          "arguments": {
+            "lookup_key": {
+              "source": "KNOWN",
+              "key": "lookup_key"
+            }
+          },
+          "guards": [
+            {
+              "role": "verification_status",
+              "equals": "READY"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "versions": {
+    "implementation_hash": "ca7e9120d53a4c453f66e5ba505324fc38c0a5aacf0db4713f57ece92b254f22",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "script_hash": "221e8a09d918c52f397e24189275530b64a9d742cb90ba1a3496340bad43c8bb"
+}

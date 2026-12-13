@@ -1,0 +1,26 @@
+{
+  "rule_id": "TAX_INFORMATION_REGEX_001",
+  "category": "C4",
+  "subcategory": "TAX_INFORMATION",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "个人报税、税额、退税、税务记录；税号另行按身份规则",
+  "detection_mode": "candidate_match",
+  "patterns": [],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

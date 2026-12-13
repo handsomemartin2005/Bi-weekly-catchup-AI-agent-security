@@ -1,0 +1,3 @@
+warning: The cache directory `.uv-cache` is inside the build source directory `.` and may be included in distributions
+Building wheel...
+Successfully built artifacts\phase0\wheels\agent_privacy-0.1.0-py3-none-any.whl

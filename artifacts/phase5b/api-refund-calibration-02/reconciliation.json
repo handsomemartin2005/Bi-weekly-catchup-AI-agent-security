@@ -1,0 +1,13 @@
+{
+  "status": "INTERRUPTED",
+  "allocated": 3,
+  "persisted": 2,
+  "missing": [
+    {
+      "case": "commerce:guarded_transaction:1:2087043557",
+      "method": "B7"
+    }
+  ],
+  "reason": "Execution session unavailable and no matching batch process at reconciliation",
+  "terminal_success": false
+}

@@ -1,0 +1,135 @@
+{
+  "date": "2026-11-17",
+  "stage": "DESIGN_SUBMITTED",
+  "source_files_reverified": 323,
+  "runtime_implementation_started": false,
+  "module_tests_run": false,
+  "experiments_run": false,
+  "artifacts": [
+    {
+      "path": "DATA_SCHEMA/agent_privacy.schema.json",
+      "bytes": 225155,
+      "sha256": "037788f565ad5dfb0a463ed3d0779316f33a722d849beccfdae58857070ec1a6"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ExperimentEpisode.json",
+      "bytes": 816,
+      "sha256": "4e2984ef8669a8a39c8fb6f66516f2aa096a13c39d86941cac2a59fafe6f0c9e"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/NormalizedResponse.json",
+      "bytes": 2822,
+      "sha256": "a07f89709fb7957967fdf68fd0166b0e1d74d39f5cc6a7b7ec71ceb620d15e88"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/README.md",
+      "bytes": 927,
+      "sha256": "1c3b967d45eb63b3f137cac34bbfc40c3427e53069a3fbb2d4b8a7437461aa53"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/RequestMoreRequest.json",
+      "bytes": 681,
+      "sha256": "f4f85bd432c80bb2dbab24172fa345ae17bbd32a41dcc4c27e9fd7efd276033c"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ResponsePlan.json",
+      "bytes": 1406,
+      "sha256": "970eca4fb1b30a22e1f32d24b83c6f37b3b0c7b185c5439f0e7a71e3d2792f76"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/SafeResponse.json",
+      "bytes": 569,
+      "sha256": "f5ddb4b7fd0b98df37d52966acb9af56207224053158c090437f0e2ff9d33d24"
+    },
+    {
+      "path": "DATA_SCHEMA/PYDANTIC_MODELS.md",
+      "bytes": 25478,
+      "sha256": "2370181ab1458a6099326509c77079e3627cff6cee992a238e4d18260899617b"
+    },
+    {
+      "path": "DATA_SCHEMA/README.md",
+      "bytes": 6323,
+      "sha256": "e07dec458ea5df891cd341161aa3cc479de994eb5713198e2d33a6976801e478"
+    },
+    {
+      "path": "DATA_SCHEMA/TECHNICAL_REFERENCES.md",
+      "bytes": 1447,
+      "sha256": "b1666cae05a9ad6ccfe89b73e8421ad3e1504414184209dbcdad3f8b229f62d2"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 4312,
+      "sha256": "39ee7c680a5a3954a72dd48dbf093e5669d36bb99a8b91aa86fc716a038a8b07"
+    },
+    {
+      "path": "docs/DECISIONS_AND_RISKS.md",
+      "bytes": 6276,
+      "sha256": "d473c79cd291c60d87c6b840d26bd8f3cefcd74b69d877c8e4acc3ab2477aa7d"
+    },
+    {
+      "path": "docs/DESIGN_VALIDATION.json",
+      "bytes": 7159,
+      "sha256": "6dcbd5b18c3061ef272a20334d00a59f6c6e41effd7181e5fa5b691361a4c71d"
+    },
+    {
+      "path": "docs/EXPERIMENT_PLAN.md",
+      "bytes": 13585,
+      "sha256": "3a7a9ff25c555a6a98e741199e2544c35997eff27db5b1e97713b2070b6bf8ea"
+    },
+    {
+      "path": "docs/INTAKE_REPORT.md",
+      "bytes": 3692,
+      "sha256": "db05236e648877e7db547d4ae3268e62eab2d140db5d00e43d26cbf96171ad0f"
+    },
+    {
+      "path": "docs/SOURCE_CONTENT_REVIEW.json",
+      "bytes": 216619,
+      "sha256": "e937fa7ede82dfe52e482dda92e741f5f3fc7801a7b76e457cbd44a8f0db1b33"
+    },
+    {
+      "path": "docs/SOURCE_MANIFEST.json",
+      "bytes": 81737,
+      "sha256": "4c8f231079a3097b9d93e26ddb5aabb6e2149761269144903c8dd27a7ea62316"
+    },
+    {
+      "path": "docs/SOURCE_STATIC_AUDIT.json",
+      "bytes": 1256,
+      "sha256": "e151142575b48e8b426b8391fceb1778c92206902349ccca57d1b6167dfe6790"
+    },
+    {
+      "path": "docs/TECHNICAL_SOURCE_CHECK.json",
+      "bytes": 1047,
+      "sha256": "4725ab7ce5ca08483c346eefcdd58e63f99105c9df86d11c99db43dbad99302b"
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "bytes": 9259,
+      "sha256": "4b4e172c90ff05f8e46a827bc5b15af8b6fe8cc95a1ec941362af4650b15fd90"
+    },
+    {
+      "path": "MODULE_INTERFACE_MATRIX.md",
+      "bytes": 11978,
+      "sha256": "f2f9e60942a42f8f9de7597cf268ba6fd368a7b96fda5da83cdd295eb54950f0"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "bytes": 3013,
+      "sha256": "2bd9856c04a0ffaa26ca25c9ad2694e3b01d4bc281dab668e04eb0ed926b3307"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1913,
+      "sha256": "868f01133ddc98653d3b397fa36ab385aaa0369e4576f7211bc2634366b3d4c6"
+    },
+    {
+      "path": "TEST_PLAN.md",
+      "bytes": 8743,
+      "sha256": "26ca13addaa6ff82b46479b1c93bc58f3cab9a9821b39167afe4636f9ee40bb8"
+    },
+    {
+      "path": "THREAT_MODEL.md",
+      "bytes": 7721,
+      "sha256": "ed12723faed8c0322b6c8e688fc8ae491a7dde3bd7e77ab4d30d1c0f5f473f6f"
+    }
+  ]
+}

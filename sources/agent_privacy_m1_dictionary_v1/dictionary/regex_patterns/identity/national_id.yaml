@@ -1,0 +1,26 @@
+{
+  "rule_id": "NATIONAL_ID_REGEX_001",
+  "category": "C1",
+  "subcategory": "NATIONAL_ID",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "INTL"
+  ],
+  "description": "依国家/地区配置；无地区信息时只作候选",
+  "detection_mode": "candidate_match",
+  "patterns": [],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

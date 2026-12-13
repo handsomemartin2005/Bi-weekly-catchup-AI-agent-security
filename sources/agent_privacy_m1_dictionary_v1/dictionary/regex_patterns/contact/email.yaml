@@ -1,0 +1,28 @@
+{
+  "rule_id": "EMAIL_REGEX_001",
+  "category": "C2",
+  "subcategory": "EMAIL",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "邮箱语法匹配；不验证邮箱存在",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?i)(?<![\\w.+-])[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+(?![\\w.-])"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

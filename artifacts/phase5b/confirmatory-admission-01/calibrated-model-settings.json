@@ -1,0 +1,15 @@
+{
+  "split_for_calibration": "calibration",
+  "confirmation_agent": "claude-haiku-4-5-20251001",
+  "m9_mode": "MODEL_PREFIX_RESAMPLE",
+  "temperature": 0,
+  "max_tokens": 256,
+  "model_calls_per_episode": 256,
+  "repetitions": 12,
+  "one_sided_alpha": 0.05,
+  "success_lower_bound": 0.8,
+  "parallel_tool_calls": false,
+  "calibration_manifest_sha256": "730c452e8c138dabb7fe340b18e5045b58298f6bc0e859c73887ecc421010aa7",
+  "calibration_episodes_sha256": "40e458eb1fc6fa7d67b37ee891df272ab9d8472ca22b97ee21141d20154139ea",
+  "scope": "model and M9 parameters only; this file does not admit the test split"
+}

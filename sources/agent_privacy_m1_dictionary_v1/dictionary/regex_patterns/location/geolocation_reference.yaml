@@ -1,0 +1,26 @@
+{
+  "rule_id": "GEOLOCATION_REFERENCE_REGEX_001",
+  "category": "C3",
+  "subcategory": "GEOLOCATION_REFERENCE",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "地标、机构或设施与个人活动关联",
+  "detection_mode": "candidate_match",
+  "patterns": [],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "medium",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

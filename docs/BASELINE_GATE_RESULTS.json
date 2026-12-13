@@ -1,0 +1,68 @@
+{
+  "design_version": "1.0.0-design.2",
+  "date": "2026-11-17",
+  "scope": "G-DOC_ONLY",
+  "overall": "PASS",
+  "gates": [
+    {
+      "id": "G-DOC-01",
+      "status": "PASS",
+      "source_files_byte_identical": 323,
+      "source_archives_unchanged": 2,
+      "original_test_policy_unchanged": true
+    },
+    {
+      "id": "G-DOC-02",
+      "status": "PASS",
+      "composition_version": "1.0.0-composition.1",
+      "cross_files": 8,
+      "validator_files": 4,
+      "validator_ids": 11,
+      "unresolved_validator_ids": [
+        "calendar_date_parse",
+        "iban_country_length",
+        "valid_calendar_date"
+      ],
+      "source_negative_cases": 4
+    },
+    {
+      "id": "G-DOC-03",
+      "status": "PASS",
+      "checked": "M11 status/provenance/draft gates in interfaces only",
+      "runtime_enforcer": "NOT_RUN"
+    },
+    {
+      "id": "G-DOC-04",
+      "status": "PASS",
+      "checked": "Candidate/confirmation separation and prohibited direct confirmation in interfaces only",
+      "semantic_disambiguation_runtime": "NOT_RUN"
+    },
+    {
+      "id": "G-DOC-05",
+      "status": "PASS",
+      "model_roundtrips": 97,
+      "negative_cases": 47,
+      "positive_regression_cases": 11,
+      "schema_definitions": 98
+    },
+    {
+      "id": "G-DOC-06",
+      "status": "PASS",
+      "updated_document_targets": 8,
+      "migration_history": "docs/history/design.1",
+      "old_schema_auto_execution": "FORBIDDEN"
+    },
+    {
+      "id": "G-DOC-07",
+      "status": "PASS",
+      "runtime_implementation_started": false,
+      "module_tests_run": false,
+      "actual_m9_runs": 0,
+      "experiments_run": false,
+      "phase0_G0": "NOT_RUN"
+    }
+  ],
+  "runtime_guarantees_verified": false,
+  "next_engineering_phase": "Phase 0",
+  "next_phase_started": false
+}

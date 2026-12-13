@@ -1,0 +1,31 @@
+{
+  "rule_id": "IBAN_REGEX_001",
+  "category": "C4",
+  "subcategory": "IBAN",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "INTL"
+  ],
+  "description": "国家长度规则与 MOD-97 校验",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?i)\\b[A-Z]{2}\\d{2}[A-Z0-9]{11,30}\\b"
+  ],
+  "validation": {
+    "validators": [
+      "iban_country_length",
+      "iban_mod97"
+    ],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

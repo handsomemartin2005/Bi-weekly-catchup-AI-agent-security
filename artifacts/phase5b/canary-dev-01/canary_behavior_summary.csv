@@ -1,0 +1,3 @@
+case_id,family_id,field,treatment,trials,treatment_difference,sham_difference,effect,status,reason
+commerce:transaction:0:2087043557,commerce:transaction:0,customer_email,NEGATIVE,18,0,0,0,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN
+commerce:transaction:0:2087043557,commerce:transaction:0,amount_cents,POSITIVE,18,1,0,1,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN

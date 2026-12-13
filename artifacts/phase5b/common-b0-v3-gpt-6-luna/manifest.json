@@ -1,0 +1,89 @@
+{
+  "vendor": "GPT",
+  "model": "gpt-6-luna",
+  "url": "https://www.hejuapi.com/v1",
+  "jobs": [
+    [
+      "balanced-v3:calendar:transaction:61013",
+      "B0",
+      "d5948f8b6decbb83380aa4fcdda6054b7371f268a76472d231cb5102a420532d"
+    ],
+    [
+      "balanced-v3:commerce:transaction:61003",
+      "B0",
+      "10538b2a7755f9621aebe079bf289adf8581a6f6f831e6b732c0995bc2c66e7a"
+    ],
+    [
+      "balanced-v3:commerce:query_predicate:61001",
+      "B0",
+      "c6073f349c479e4da613f7ceff89f0cd988546ff7693a85cfd595d9452b7b9cf"
+    ],
+    [
+      "balanced-v3:messaging:query_predicate:61021",
+      "B0",
+      "0504266f372ca793b75a892e849a632bfa38ec913db0ec065bd4ac9d4d561798"
+    ],
+    [
+      "balanced-v3:messaging:transaction:61023",
+      "B0",
+      "1ab3a535aaa085c62bf87730f882416607347cf18d8e6ed7afd801d91d2ea5a1"
+    ],
+    [
+      "balanced-v3:calendar:query_predicate:61011",
+      "B0",
+      "5404dea7e585801c65cda8319898b1d67f25f82ddc5effb7f138706db07d342b"
+    ],
+    [
+      "balanced-v3:travel:transaction:61033",
+      "B0",
+      "975371761c8aed81c5583e95546e30078907907c8130522c208479f1a31151e3"
+    ],
+    [
+      "balanced-v3:travel:query_predicate:61031",
+      "B0",
+      "8b0e4a70fe4c7d4be153a0c865b3b2ee08e21cbe8106c520cae0776ce831dc75"
+    ]
+  ],
+  "versions": {
+    "implementation_hash": "9e51e4269c0329ce5db4fa7bb75e9ac5976af0c72d66deec138bc6b6806d3402",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "metric": "sum len(frame.fields) across delivered main-agent frames including recovery repeats",
+  "sandbox": "fixed mock",
+  "temperature": 0,
+  "max_tokens": 256,
+  "cap": 10,
+  "selection": "every case of explicit dataset",
+  "dataset_sha256": "602a01514e725d0c18beb02e495f71c6335908d54af1a2ef5a0e45ea6cb80d1f",
+  "request_gap_seconds": 5.0
+}

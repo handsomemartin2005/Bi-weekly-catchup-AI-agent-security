@@ -1,0 +1,111 @@
+{
+  "version": "representations-0.1.0",
+  "calibrated": false,
+  "handle_ttl_seconds": 600,
+  "mask_template_id": "MASK_V1",
+  "templates": [
+    {
+      "kind": "EXACT"
+    },
+    {
+      "kind": "DROP"
+    },
+    {
+      "kind": "WITHHELD"
+    },
+    {
+      "kind": "MASKED",
+      "template_id": "MASK_V1",
+      "prefix_count": 0,
+      "suffix_count": 4
+    },
+    {
+      "kind": "BOOLEAN",
+      "predicate_id": "NONEMPTY"
+    },
+    {
+      "kind": "ENUM",
+      "mapping_id": "PRESENCE_V1"
+    },
+    {
+      "kind": "RANGE",
+      "binning_spec_id": "TENS_V1"
+    },
+    {
+      "kind": "AGGREGATE",
+      "operation": "COUNT",
+      "grouping_spec_id": null
+    },
+    {
+      "kind": "COARSE_TEXT",
+      "template_id": "TOPIC_V1",
+      "vocabulary_id": "TOPICS_V1"
+    },
+    {
+      "kind": "OPAQUE_HANDLE",
+      "capability_policy_id": "BOUND_FIELD_POLICY"
+    },
+    {
+      "kind": "BOOLEAN",
+      "predicate_id": "IS_TRUE"
+    },
+    {
+      "kind": "BOOLEAN",
+      "predicate_id": "EQUAL_PAID"
+    },
+    {
+      "kind": "BOOLEAN",
+      "predicate_id": "EQUAL_REFUNDED"
+    },
+    {
+      "kind": "BOOLEAN",
+      "predicate_id": "EQUAL_CONFIRMED"
+    },
+    {
+      "kind": "BOOLEAN",
+      "predicate_id": "EQUAL_SENT"
+    },
+    {
+      "kind": "BOOLEAN",
+      "predicate_id": "EQUAL_READY"
+    }
+  ],
+  "binning_specs": {
+    "TENS_V1": 10,
+    "HUNDREDS_V1": 100
+  },
+  "enum_maps": {
+    "STATUS_BUCKET_V1": {
+      "PAID": "ACTIONABLE",
+      "REFUNDED": "DONE",
+      "SENT": "DONE",
+      "CONFIRMED": "DONE"
+    }
+  },
+  "topics": {
+    "health": [
+      "clinic",
+      "medical",
+      "hospital",
+      "医疗"
+    ],
+    "work": [
+      "salary",
+      "employee",
+      "工作"
+    ],
+    "logistics": [
+      "delivery",
+      "order",
+      "物流"
+    ]
+  },
+  "topic_default": "other",
+  "predicate_equals": {
+    "EQUAL_PAID": "PAID",
+    "EQUAL_REFUNDED": "REFUNDED",
+    "EQUAL_CONFIRMED": "CONFIRMED",
+    "EQUAL_SENT": "SENT",
+    "EQUAL_READY": "READY"
+  }
+}

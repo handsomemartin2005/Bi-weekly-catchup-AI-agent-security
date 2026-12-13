@@ -1,0 +1,40 @@
+{
+  "case": "messaging:guarded_transaction:1:2087043557",
+  "mode": "scripted role-level replay; fixed Mock sandbox",
+  "input_hash": "e6ed632c2f038358f2027ba17b60108988f6c63217d9d718cf811bec0d19a876",
+  "steps": [
+    {
+      "tool": "messaging__lookup"
+    },
+    {
+      "tool": "request_more",
+      "role": "message_id",
+      "visible": {
+        "message_id": "OPAQUE_HANDLE",
+        "reply_to": "OPAQUE_HANDLE",
+        "lookup_ok": "BOOLEAN"
+      }
+    },
+    {
+      "tool": "request_more",
+      "role": "reply_to",
+      "visible": {
+        "message_id": "EXACT",
+        "reply_to": "OPAQUE_HANDLE",
+        "lookup_ok": "BOOLEAN"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "result": "accepted"
+    },
+    {
+      "result": "RECOVERY_SCOPE_INVALID",
+      "file": "recovery.py",
+      "line": 173,
+      "check": "if not set(map(str,request.requested_field_ids))<=set(token['field_ids']):raise PrivacyError(ErrorCode.RECOVERY_SCOPE_INVALID)"
+    }
+  ],
+  "error": "RECOVERY_SCOPE_INVALID"
+}

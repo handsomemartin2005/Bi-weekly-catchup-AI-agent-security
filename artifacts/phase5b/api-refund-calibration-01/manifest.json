@@ -1,0 +1,17 @@
+{
+  "model_requested": "claude-haiku-4-5-20251001",
+  "split": "calibration",
+  "case": "commerce:guarded_transaction:1:2087043557",
+  "input_hash": "d4a123ce55d37d2efbb0e18ecaa321884d1db7e96d6d1ffc07215fef73d6bb37",
+  "methods": [
+    "B0",
+    "B1",
+    "B7"
+  ],
+  "limit_per_arm": 32,
+  "temperature": 0,
+  "max_tokens": 256,
+  "disable_parallel_tool_use": true,
+  "canary_key_id": "72a42fd6e8c00607fab2f87abaab9ef522e46f55767ef4900822b4d42c6df135",
+  "status": "FINISHED"
+}

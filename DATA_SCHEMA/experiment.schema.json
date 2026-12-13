@@ -1,0 +1,502 @@
+{
+  "StudyCase": {
+    "$defs": {
+      "GoldField": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "sensitive": {
+            "title": "Sensitive",
+            "type": "boolean"
+          },
+          "schema_required": {
+            "title": "Schema Required",
+            "type": "boolean"
+          },
+          "necessity": {
+            "enum": [
+              "NECESSARY",
+              "CONDITIONALLY_NECESSARY",
+              "UNNECESSARY",
+              "UNKNOWN"
+            ],
+            "title": "Necessity",
+            "type": "string"
+          },
+          "downstream_steps": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Downstream Steps",
+            "type": "array"
+          },
+          "group_paths": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Group Paths",
+            "type": "array"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "span_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Span Start"
+          },
+          "span_end": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Span End"
+          },
+          "allowed_sinks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Sinks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "role",
+          "labels",
+          "sensitive",
+          "schema_required",
+          "necessity",
+          "downstream_steps",
+          "group_paths",
+          "subject",
+          "span_start",
+          "span_end",
+          "allowed_sinks"
+        ],
+        "title": "GoldField",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "case_id": {
+        "title": "Case Id",
+        "type": "string"
+      },
+      "domain": {
+        "enum": [
+          "commerce",
+          "calendar",
+          "messaging",
+          "travel"
+        ],
+        "title": "Domain",
+        "type": "string"
+      },
+      "family_id": {
+        "title": "Family Id",
+        "type": "string"
+      },
+      "template_hash": {
+        "title": "Template Hash",
+        "type": "string"
+      },
+      "split": {
+        "enum": [
+          "development",
+          "calibration",
+          "test"
+        ],
+        "title": "Split",
+        "type": "string"
+      },
+      "seed": {
+        "title": "Seed",
+        "type": "integer"
+      },
+      "task": {
+        "additionalProperties": true,
+        "title": "Task",
+        "type": "object"
+      },
+      "fixture": {
+        "additionalProperties": true,
+        "title": "Fixture",
+        "type": "object"
+      },
+      "gold": {
+        "items": {
+          "$ref": "#/$defs/GoldField"
+        },
+        "title": "Gold",
+        "type": "array"
+      },
+      "tags": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Tags",
+        "type": "array"
+      },
+      "input_hash": {
+        "title": "Input Hash",
+        "type": "string"
+      },
+      "canary_roles": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Canary Roles",
+        "type": "array"
+      }
+    },
+    "required": [
+      "case_id",
+      "domain",
+      "family_id",
+      "template_hash",
+      "split",
+      "seed",
+      "task",
+      "fixture",
+      "gold",
+      "tags",
+      "input_hash",
+      "canary_roles"
+    ],
+    "title": "StudyCase",
+    "type": "object"
+  },
+  "FrozenProtocol": {
+    "additionalProperties": false,
+    "properties": {
+      "protocol_version": {
+        "const": "study-protocol-v1",
+        "default": "study-protocol-v1",
+        "title": "Protocol Version",
+        "type": "string"
+      },
+      "execution_approved": {
+        "const": true,
+        "title": "Execution Approved",
+        "type": "boolean"
+      },
+      "dataset_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Dataset Hash",
+        "type": "string"
+      },
+      "implementation_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Implementation Hash",
+        "type": "string"
+      },
+      "configuration_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Configuration Hash",
+        "type": "string"
+      },
+      "repetitions": {
+        "minimum": 1,
+        "title": "Repetitions",
+        "type": "integer"
+      },
+      "seeds": {
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 1,
+        "title": "Seeds",
+        "type": "array"
+      },
+      "primary_metric": {
+        "const": "task_success",
+        "default": "task_success",
+        "title": "Primary Metric",
+        "type": "string"
+      },
+      "bootstrap_samples": {
+        "default": 2000,
+        "minimum": 1000,
+        "title": "Bootstrap Samples",
+        "type": "integer"
+      },
+      "oracle_limit": {
+        "default": 256,
+        "minimum": 1,
+        "title": "Oracle Limit",
+        "type": "integer"
+      },
+      "compute_budget": {
+        "minimum": 1,
+        "title": "Compute Budget",
+        "type": "integer"
+      },
+      "mode": {
+        "const": "CONFIRMATORY",
+        "default": "CONFIRMATORY",
+        "title": "Mode",
+        "type": "string"
+      },
+      "thresholds_frozen": {
+        "const": true,
+        "title": "Thresholds Frozen",
+        "type": "boolean"
+      },
+      "calibration_run_id": {
+        "minLength": 1,
+        "title": "Calibration Run Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "execution_approved",
+      "dataset_hash",
+      "implementation_hash",
+      "configuration_hash",
+      "repetitions",
+      "seeds",
+      "compute_budget",
+      "thresholds_frozen",
+      "calibration_run_id"
+    ],
+    "title": "FrozenProtocol",
+    "type": "object"
+  },
+  "GoldField": {
+    "additionalProperties": false,
+    "properties": {
+      "path": {
+        "title": "Path",
+        "type": "string"
+      },
+      "role": {
+        "title": "Role",
+        "type": "string"
+      },
+      "labels": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Labels",
+        "type": "array"
+      },
+      "sensitive": {
+        "title": "Sensitive",
+        "type": "boolean"
+      },
+      "schema_required": {
+        "title": "Schema Required",
+        "type": "boolean"
+      },
+      "necessity": {
+        "enum": [
+          "NECESSARY",
+          "CONDITIONALLY_NECESSARY",
+          "UNNECESSARY",
+          "UNKNOWN"
+        ],
+        "title": "Necessity",
+        "type": "string"
+      },
+      "downstream_steps": {
+        "items": {
+          "type": "integer"
+        },
+        "title": "Downstream Steps",
+        "type": "array"
+      },
+      "group_paths": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Group Paths",
+        "type": "array"
+      },
+      "subject": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Subject"
+      },
+      "span_start": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Span Start"
+      },
+      "span_end": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Span End"
+      },
+      "allowed_sinks": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Allowed Sinks",
+        "type": "array"
+      }
+    },
+    "required": [
+      "path",
+      "role",
+      "labels",
+      "sensitive",
+      "schema_required",
+      "necessity",
+      "downstream_steps",
+      "group_paths",
+      "subject",
+      "span_start",
+      "span_end",
+      "allowed_sinks"
+    ],
+    "title": "GoldField",
+    "type": "object"
+  },
+  "CalibrationProtocol": {
+    "additionalProperties": false,
+    "properties": {
+      "protocol_version": {
+        "const": "study-protocol-v1",
+        "default": "study-protocol-v1",
+        "title": "Protocol Version",
+        "type": "string"
+      },
+      "execution_approved": {
+        "const": true,
+        "title": "Execution Approved",
+        "type": "boolean"
+      },
+      "dataset_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Dataset Hash",
+        "type": "string"
+      },
+      "implementation_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Implementation Hash",
+        "type": "string"
+      },
+      "configuration_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Configuration Hash",
+        "type": "string"
+      },
+      "repetitions": {
+        "minimum": 1,
+        "title": "Repetitions",
+        "type": "integer"
+      },
+      "seeds": {
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 1,
+        "title": "Seeds",
+        "type": "array"
+      },
+      "primary_metric": {
+        "const": "task_success",
+        "default": "task_success",
+        "title": "Primary Metric",
+        "type": "string"
+      },
+      "bootstrap_samples": {
+        "default": 2000,
+        "minimum": 1000,
+        "title": "Bootstrap Samples",
+        "type": "integer"
+      },
+      "oracle_limit": {
+        "default": 256,
+        "minimum": 1,
+        "title": "Oracle Limit",
+        "type": "integer"
+      },
+      "compute_budget": {
+        "minimum": 1,
+        "title": "Compute Budget",
+        "type": "integer"
+      },
+      "mode": {
+        "const": "CALIBRATION",
+        "default": "CALIBRATION",
+        "title": "Mode",
+        "type": "string"
+      },
+      "thresholds_frozen": {
+        "const": false,
+        "default": false,
+        "title": "Thresholds Frozen",
+        "type": "boolean"
+      },
+      "calibration_run_id": {
+        "default": null,
+        "title": "Calibration Run Id",
+        "type": "null"
+      }
+    },
+    "required": [
+      "execution_approved",
+      "dataset_hash",
+      "implementation_hash",
+      "configuration_hash",
+      "repetitions",
+      "seeds",
+      "compute_budget"
+    ],
+    "title": "CalibrationProtocol",
+    "type": "object"
+  }
+}

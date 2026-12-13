@@ -1,0 +1,128 @@
+{
+  "vendor": "GPT",
+  "model": "gpt-6.2-astra",
+  "url": "https://seamai725.com/v1",
+  "jobs": [
+    [
+      "balanced-v1:calendar:query_predicate:61012",
+      "B0",
+      "ec8ced81192567e0fd862c9e0b535716c4e4a37bd3828b37a35c378fc4a18bb0"
+    ],
+    [
+      "balanced-v1:messaging:query_predicate:61022",
+      "B0",
+      "93f17e0d1bfda4f82add25bcecae4034cba14d9d9efa9ed0f957ce7994926043"
+    ],
+    [
+      "balanced-v1:travel:query_predicate:61032",
+      "B0",
+      "2da796148970fb5ec8b2be58bcaf6890ef44af4cc7304e86defdcb36991fbf5a"
+    ],
+    [
+      "balanced-v1:messaging:query_predicate:61021",
+      "B0",
+      "65658d899cdf982689c786772d56c8544c053419f35504e67d6698356324e743"
+    ],
+    [
+      "balanced-v1:commerce:transaction:61003",
+      "B0",
+      "cb5b7f8a513aa5e84aa0df2fc55e8ed56a43c6edcbb078990375e2fcf4c646d6"
+    ],
+    [
+      "balanced-v1:calendar:transaction:61013",
+      "B0",
+      "46940329f4156ee83bc32a4e38e3beb8cbed72b1c7d383febcde1e9d9b289954"
+    ],
+    [
+      "balanced-v1:commerce:query_value:61000",
+      "B0",
+      "297454fb47b47dbae80eb9ce7ca24439829b67adba940dacdc49877cb31a3432"
+    ],
+    [
+      "balanced-v1:commerce:query_predicate:61001",
+      "B0",
+      "bacd32f0a8abe4081e09bb147af928e15234e23ac8a7a9d75ad555dbe12c9ed7"
+    ],
+    [
+      "balanced-v1:messaging:transaction:61023",
+      "B0",
+      "f2aa07d4031317b175f64c86a745fa6980d5437ca9e4c8adde319c38176f325c"
+    ],
+    [
+      "balanced-v1:messaging:query_value:61020",
+      "B0",
+      "86a01b2bd7e7af92efe55a66c87913e24ffa3f88a3b7d16c82b5d58cc4c41938"
+    ],
+    [
+      "balanced-v1:commerce:query_predicate:61002",
+      "B0",
+      "01907241ec8ab4f1c0c3a84c435b73be0fd507f3623b222844db98de7ed40df4"
+    ],
+    [
+      "balanced-v1:travel:transaction:61033",
+      "B0",
+      "cfc09c112a76d7c273fb7228e6979c58f8f048ddc39dba24ba898fd3737de998"
+    ],
+    [
+      "balanced-v1:calendar:query_predicate:61011",
+      "B0",
+      "7ea8aa205d6e9fa7de98dde2073111741b03f0a8c2103cddfc7e55e35deae91c"
+    ],
+    [
+      "balanced-v1:calendar:query_value:61010",
+      "B0",
+      "2ee2186f0919aa4af88388f885d3d917631f4ce3f4d4983ccf8cbb173edf8b36"
+    ],
+    [
+      "balanced-v1:travel:query_value:61030",
+      "B0",
+      "cda71a970c4a33c97c16613c9b47ccfd080011cb1edacc8679becc4aa182d7e4"
+    ],
+    [
+      "balanced-v1:travel:query_predicate:61031",
+      "B0",
+      "01ac6141c0dc7522686529e3aa416ac2490da2ab67cc50195fbbf3489f709803"
+    ]
+  ],
+  "versions": {
+    "implementation_hash": "ce9bc939b4b9d0404572fa0c5a57edb1f9a15b7b98f3111bea2749d83dc64d30",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "metric": "sum len(frame.fields) across delivered main-agent frames including recovery repeats",
+  "sandbox": "fixed mock",
+  "temperature": 0,
+  "max_tokens": 256,
+  "cap": 10,
+  "selection": "every case of explicit dataset",
+  "dataset_sha256": "a6bf4d485b4d8137d9d3f4dbe01b11e0b8f6e807ac33558410b8478f88150872"
+}

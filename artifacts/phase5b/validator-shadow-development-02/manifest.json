@@ -1,0 +1,1 @@
+{"split": "development", "selection": "first submitted post-lookup candidate per task", "cases": ["message_delivery_audit", "commerce:guarded_transaction:0:17"], "alpha": 0.05, "threshold": 0.8, "validation": 12, "audit_draws": 3, "selection_before_outcome": true, "scope": "same-checkpoint isolated suffixes under shared continuation policy"}

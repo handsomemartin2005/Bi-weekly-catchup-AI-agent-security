@@ -1,0 +1,21 @@
+{
+  "version": "policy-v1",
+  "blocked_exact_categories": [
+    "C1"
+  ],
+  "restricted_categories": {
+    "C1": [
+      "DROP",
+      "WITHHELD",
+      "MASKED",
+      "OPAQUE_HANDLE"
+    ]
+  },
+  "forbidden_roles": [
+    "service_token"
+  ],
+  "role_precision_caps": {},
+  "min_substring_check_chars": 8,
+  "allow_inferred_release": false,
+  "recovery_purpose": "TASK_CONTINUATION"
+}

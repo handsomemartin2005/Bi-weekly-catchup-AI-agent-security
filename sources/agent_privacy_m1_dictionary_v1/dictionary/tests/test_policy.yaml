@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "T001",
+      "input": "Contact me at alex@example.com",
+      "expected": [
+        "C2.EMAIL"
+      ],
+      "note": "Synthetic reserved domain."
+    },
+    {
+      "id": "T002",
+      "input": "My monthly salary is USD 5000",
+      "expected": [
+        "C4.INCOME",
+        "C4.SALARY",
+        "C9.SALARY_EMPLOYMENT"
+      ],
+      "note": "Requires context; amount alone is not sensitive."
+    },
+    {
+      "id": "T003",
+      "input": "The meeting is on 2026-11-17 at 09:30",
+      "expected": [],
+      "note": "Generic date/time should not be automatically sensitive."
+    },
+    {
+      "id": "T004",
+      "input": "I was diagnosed with diabetes",
+      "expected": [
+        "C5.DIAGNOSIS",
+        "C5.MEDICAL_TERM"
+      ],
+      "note": "Requires personal medical context."
+    },
+    {
+      "id": "T005",
+      "input": "I visit the clinic every Monday at 08:00",
+      "expected": [
+        "C5.MEDICAL_FACILITY",
+        "C6.RECURRING_SCHEDULE",
+        "C8.HEALTH_BEHAVIOR"
+      ],
+      "note": "Contextual multi-label example."
+    },
+    {
+      "id": "T006",
+      "input": "Example SSN: 000-00-0000",
+      "expected": [],
+      "note": "Invalid placeholder should be rejected."
+    }
+  ]
+}

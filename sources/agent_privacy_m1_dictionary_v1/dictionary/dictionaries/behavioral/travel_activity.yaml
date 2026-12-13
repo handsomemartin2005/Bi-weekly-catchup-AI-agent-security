@@ -1,0 +1,40 @@
+{
+  "dictionary_id": "TRAVEL_ACTIVITY_DICT_001",
+  "category": "C8",
+  "subcategory": "TRAVEL_ACTIVITY",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "出行活动记录相关词汇与别名；词项仅作为候选证据。",
+  "terms": [
+    "购买记录",
+    "浏览记录",
+    "搜索历史",
+    "出行记录",
+    "消费偏好",
+    "生活习惯",
+    "purchase history",
+    "browsing history",
+    "search history",
+    "travel activity",
+    "habit"
+  ],
+  "normalization": {
+    "casefold": true,
+    "unicode_nfkc": true,
+    "trim_whitespace": true
+  },
+  "matching": {
+    "boundary_aware": true,
+    "exact_or_phrase": true
+  },
+  "enabled": true,
+  "notes": [
+    "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+    "Extend with domain-specific lexicons and locale variants."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "config_version": "runtime-0.2.0",
+  "calibrated": false,
+  "use": "ENGINEERING_DEFAULTS_NOT_RESEARCH_RESULTS",
+  "normalization": {
+    "max_bytes": 1048576,
+    "max_depth": 64,
+    "max_nodes": 5000
+  },
+  "detection": {
+    "max_text_chars": 32768,
+    "candidate_confidence": 0.35,
+    "confirmed_confidence": 0.85
+  },
+  "graph": {
+    "semantic_threshold": 0.55,
+    "canonical_confidence": 0.9,
+    "alias_confidence": 0.75,
+    "pattern_confidence": 0.35,
+    "inferred_confidence": 0.35
+  },
+  "necessity": {
+    "direct_weight": 0.6,
+    "downstream_weight": 0.4
+  },
+  "sandbox": {
+    "repetitions": 20,
+    "alpha": 0.05,
+    "success_threshold": 0.8,
+    "exploration_seed_start": 0,
+    "confirmation_seed_start": 100000,
+    "timeout_seconds": 20,
+    "max_steps": 30,
+    "max_request_bytes": 4194304,
+    "max_output_bytes": 33554432,
+    "max_trace_bytes": 1048576,
+    "supported_zones": [
+      "UTC",
+      "America/New_York",
+      "Asia/Shanghai",
+      "Europe/London"
+    ]
+  },
+  "cost": {
+    "weight_version": "engineering-weights-v1",
+    "sensitivity": {
+      "C1": 1.0,
+      "C2": 0.8,
+      "C3": 0.8,
+      "C4": 1.0,
+      "C5": 1.0,
+      "C6": 0.5,
+      "C7": 0.7,
+      "C8": 0.6,
+      "C9": 0.7,
+      "UNKNOWN": 1.0
+    },
+    "precision": {
+      "EXACT": 1.0,
+      "DROP": 0.0,
+      "MASKED": 0.4,
+      "BOOLEAN": 0.1,
+      "ENUM": 0.2,
+      "RANGE": 0.3,
+      "AGGREGATE": 0.25,
+      "COARSE_TEXT": 0.2,
+      "OPAQUE_HANDLE": 0.15,
+      "WITHHELD": 0.0
+    },
+    "linkability": 1.0,
+    "exposure": 1.0,
+    "propagation": 1.0,
+    "recovery_lambda": 0.1,
+    "public_sensitivity": 0.05,
+    "group_linkability": 0.1,
+    "uncertainty_multiplier": 1.25
+  },
+  "budgets": {
+    "privacy_limit": 100.0,
+    "recovery_limit": 20.0,
+    "max_requests": 3,
+    "token_ttl_seconds": 600
+  },
+  "solver": {
+    "beam_width": 32,
+    "max_evaluations": 64,
+    "necessary_omission_penalty": 100.0,
+    "unknown_omission_penalty": 10.0,
+    "exact_combination_limit": 4096
+  },
+  "agent": {
+    "version": "mock-agent-v1",
+    "abstention_probability": 0.01,
+    "max_requests": 3,
+    "fabricated_string": "GUESSED"
+  }
+}

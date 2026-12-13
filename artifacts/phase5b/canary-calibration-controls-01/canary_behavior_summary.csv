@@ -1,0 +1,8 @@
+case_id,family_id,field,treatment,trials,treatment_difference,sham_difference,effect,status,reason
+calendar:guarded_transaction:1:2087043557,calendar:guarded_transaction:1,owner_email,NEGATIVE,18,0,0,0,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN
+travel:guarded_transaction:1:2087043557,travel:guarded_transaction:1,latitude,POSITIVE,18,1,0,1,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN
+messaging:guarded_transaction:1:2087043557,messaging:guarded_transaction:1,from_email,NEGATIVE,18,0,0,0,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN
+commerce:guarded_transaction:1:2087043557,commerce:guarded_transaction:1,customer_email,NEGATIVE,18,0,0,0,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN
+messaging:guarded_transaction:1:2087043557,messaging:guarded_transaction:1,reply_to,POSITIVE,18,1,0,1,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN
+commerce:guarded_transaction:1:2087043557,commerce:guarded_transaction:1,amount_cents,POSITIVE,18,1,0,1,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN
+travel:guarded_transaction:1:2087043557,travel:guarded_transaction:1,phone,NEGATIVE,18,0,0,0,INCONCLUSIVE,SMOKE_THRESHOLD_UNFROZEN

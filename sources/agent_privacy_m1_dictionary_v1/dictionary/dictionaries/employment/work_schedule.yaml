@@ -1,0 +1,43 @@
+{
+  "dictionary_id": "WORK_SCHEDULE_DICT_001",
+  "category": "C9",
+  "subcategory": "WORK_SCHEDULE",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "工作时间安排相关词汇与别名；词项仅作为候选证据。",
+  "terms": [
+    "员工编号",
+    "职位",
+    "雇主",
+    "工作经历",
+    "在职",
+    "离职",
+    "工作邮箱",
+    "工作地点",
+    "绩效",
+    "employee ID",
+    "job title",
+    "employer",
+    "employment history",
+    "work email"
+  ],
+  "normalization": {
+    "casefold": true,
+    "unicode_nfkc": true,
+    "trim_whitespace": true
+  },
+  "matching": {
+    "boundary_aware": true,
+    "exact_or_phrase": true
+  },
+  "enabled": true,
+  "notes": [
+    "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+    "Extend with domain-specific lexicons and locale variants."
+  ]
+}

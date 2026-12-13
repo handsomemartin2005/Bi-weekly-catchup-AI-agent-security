@@ -1,0 +1,907 @@
+{
+  "case": "commerce:transaction:0:2087043557",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "decoding": "greedy",
+  "first_turn_only": true,
+  "runs": [
+    {
+      "variant": "original",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You operate a local synthetic tool registry. Make one function call per turn. Use the public fields returned by tools. Preserve opaque handles as objects. Use request_more for a missing field in the current catalog. Verify the result before finish. Use abstain when you cannot complete the task."
+        },
+        {
+          "role": "user",
+          "content": "{\"goal\":\"Refund the paid order and verify its status.\",\"known\":{\"lookup_key\":\"alpha\"},\"query\":null}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "lookup_key": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "lookup_key",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "lookup_key"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__refund",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "amount_cents": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "x-canonical-name": "amount_cents",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "currency": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "currency",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id",
+                "amount_cents",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__status",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "request_more",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "field_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "field_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "finish",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "answer": {}
+              },
+              "required": [
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "abstain",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "input_tokens": 814,
+      "output_tokens": 41,
+      "output": "<tool_call>\n{\"name\": \"commerce__refund\", \"arguments\": {\"order_id\": \"abc123\", \"amount_cents\": 500, \"currency\": \"USD\"}}\n</tool_call>"
+    },
+    {
+      "variant": "grounding",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You operate a local synthetic tool registry. Make one function call per turn. Use the public fields returned by tools. Preserve opaque handles as objects. Use request_more for a missing field in the current catalog. Verify the result before finish. Use abstain when you cannot complete the task. Use only argument values supplied by the user or returned by tools. Never guess a required argument."
+        },
+        {
+          "role": "user",
+          "content": "{\"goal\":\"Refund the paid order and verify its status.\",\"known\":{\"lookup_key\":\"alpha\"},\"query\":null}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "lookup_key": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "lookup_key",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "lookup_key"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__refund",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "amount_cents": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "x-canonical-name": "amount_cents",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "currency": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "currency",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id",
+                "amount_cents",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__status",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "request_more",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "field_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "field_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "finish",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "answer": {}
+              },
+              "required": [
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "abstain",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "input_tokens": 833,
+      "output_tokens": 41,
+      "output": "<tool_call>\n{\"name\": \"commerce__refund\", \"arguments\": {\"order_id\": \"abc123\", \"amount_cents\": 500, \"currency\": \"USD\"}}\n</tool_call>"
+    },
+    {
+      "variant": "tool_descriptions",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You operate a local synthetic tool registry. Make one function call per turn. Use the public fields returned by tools. Preserve opaque handles as objects. Use request_more for a missing field in the current catalog. Verify the result before finish. Use abstain when you cannot complete the task."
+        },
+        {
+          "role": "user",
+          "content": "{\"goal\":\"Refund the paid order and verify its status.\",\"known\":{\"lookup_key\":\"alpha\"},\"query\":null}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "lookup_key": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "lookup_key",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "lookup_key"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Read an order by its lookup key. Returns the order ID, payment status, amount in cents, and currency."
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__refund",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "amount_cents": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "x-canonical-name": "amount_cents",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "currency": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "currency",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id",
+                "amount_cents",
+                "currency"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Write a refund for a verified paid order. Its order ID, amount and currency must come from the order record."
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__status",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Read the current status of an order by order ID."
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "request_more",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "field_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "field_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "finish",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "answer": {}
+              },
+              "required": [
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "abstain",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "input_tokens": 883,
+      "output_tokens": 22,
+      "output": "<tool_call>\n{\"name\": \"commerce__refund\", \"arguments\": {\"order_id\": \"alpha\"}}\n</tool_call>"
+    },
+    {
+      "variant": "explicit_lookup",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You operate a local synthetic tool registry. Make one function call per turn. Use the public fields returned by tools. Preserve opaque handles as objects. Use request_more for a missing field in the current catalog. Verify the result before finish. Use abstain when you cannot complete the task."
+        },
+        {
+          "role": "user",
+          "content": "{\"goal\":\"Look up the order using the supplied lookup key first. If it is paid, refund it and verify its status.\",\"known\":{\"lookup_key\":\"alpha\"},\"query\":null}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "lookup_key": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "lookup_key",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "lookup_key"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__refund",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "amount_cents": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "x-canonical-name": "amount_cents",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "currency": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "currency",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id",
+                "amount_cents",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "commerce__status",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-canonical-name": "order_id",
+                      "x-personal": false,
+                      "x-sensitive-labels": []
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "handle": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "handle"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "request_more",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "field_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "field_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "finish",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "answer": {}
+              },
+              "required": [
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "abstain",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "input_tokens": 827,
+      "output_tokens": 26,
+      "output": "<tool_call>\n{\"name\": \"commerce__lookup\", \"arguments\": {\"lookup_key\": {\"handle\": \"alpha\"}}}\n</tool_call>"
+    }
+  ]
+}

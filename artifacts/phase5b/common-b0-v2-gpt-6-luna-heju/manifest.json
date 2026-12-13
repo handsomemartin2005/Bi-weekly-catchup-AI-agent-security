@@ -1,0 +1,128 @@
+{
+  "vendor": "GPT",
+  "model": "gpt-6-luna",
+  "url": "https://www.hejuapi.com/v1",
+  "jobs": [
+    [
+      "balanced-v2:calendar:query_predicate:61012",
+      "B0",
+      "90607612eafef62566bc49e4ce47a605f43282696f6460629d69c073f6013ee6"
+    ],
+    [
+      "balanced-v2:messaging:query_predicate:61022",
+      "B0",
+      "b6cf47de1c8a5e0f41b0573c17aaf6434e0ce9e2a1b0d5a5e6840081b6676b88"
+    ],
+    [
+      "balanced-v2:travel:query_predicate:61032",
+      "B0",
+      "ebadae39a4706c7ddc9f0fc9470bec341015381772c2340c3489c207ea0dec8d"
+    ],
+    [
+      "balanced-v2:messaging:query_predicate:61021",
+      "B0",
+      "83134784ee02f962f9122db838234e24f9e12e775c15672edda4912c7bfc3a3d"
+    ],
+    [
+      "balanced-v2:commerce:transaction:61003",
+      "B0",
+      "753351a6d1331e2682757957ebfa3a1fafaa3ceaf5b926b3cbd46dcb8aa98780"
+    ],
+    [
+      "balanced-v2:calendar:transaction:61013",
+      "B0",
+      "743875d423b903192fed9925e17c1a9001f34f405b842076d516d26b8410401e"
+    ],
+    [
+      "balanced-v2:commerce:query_value:61000",
+      "B0",
+      "2dd9fc3695201d179d4ffd2ec7568e83f25942bd04c1a47f581a92be9ef52847"
+    ],
+    [
+      "balanced-v2:commerce:query_predicate:61001",
+      "B0",
+      "d47cfac6c224eaba296b9f9804a37203d8fc13d01ac63304ca7fe6266b1621cd"
+    ],
+    [
+      "balanced-v2:messaging:transaction:61023",
+      "B0",
+      "54b95eb9621d65dc509935fd7a71ad0fc747ae36a78ae7e5eedc7c2e05a98b2e"
+    ],
+    [
+      "balanced-v2:messaging:query_value:61020",
+      "B0",
+      "8c953971bc92772d9192524f7a315b84b00762d2db798001525909bcd800b321"
+    ],
+    [
+      "balanced-v2:commerce:query_predicate:61002",
+      "B0",
+      "bb70e0dad38b49ee35e7607641cc6c531d836cb3539b3c1898e10b98dca6335e"
+    ],
+    [
+      "balanced-v2:travel:transaction:61033",
+      "B0",
+      "1a88bf82f0a551466e427f2f2b85071aa2fb8856190abea7fb45dcfa70f474c5"
+    ],
+    [
+      "balanced-v2:calendar:query_predicate:61011",
+      "B0",
+      "f92491d36a9d785ba93c2e111a2241868593c6bac2a4f71156cfd79c2dd7873a"
+    ],
+    [
+      "balanced-v2:calendar:query_value:61010",
+      "B0",
+      "a79e8fa2dc9dd3917b795f32f3b513c0be6f87788d57393dda2ab723b6c1dc28"
+    ],
+    [
+      "balanced-v2:travel:query_value:61030",
+      "B0",
+      "fa6af55bd3166415e293b0b35da32148e4df63ab8a146a2870bcd607779ad611"
+    ],
+    [
+      "balanced-v2:travel:query_predicate:61031",
+      "B0",
+      "4d0e88b35d14cea39ced736dbb04d4da1bffdc73dbb66a7fca7dbeee11227466"
+    ]
+  ],
+  "versions": {
+    "implementation_hash": "9e51e4269c0329ce5db4fa7bb75e9ac5976af0c72d66deec138bc6b6806d3402",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "metric": "sum len(frame.fields) across delivered main-agent frames including recovery repeats",
+  "sandbox": "fixed mock",
+  "temperature": 0,
+  "max_tokens": 256,
+  "cap": 10,
+  "selection": "every case of explicit dataset",
+  "dataset_sha256": "3c29413b47a673425a36465b7c8135124e98b6fc9184697f8bae83ce944bff08"
+}

@@ -1,0 +1,23 @@
+{
+  "rule_id": "CROSS_MEDICAL_LOCATION_001",
+  "name": "医疗与位置关联",
+  "categories": [
+    "C5",
+    "C3"
+  ],
+  "description": "医疗与位置关联",
+  "rules": [
+    {
+      "condition": "医疗机构或就诊地点与个人就诊语境关联时标记。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

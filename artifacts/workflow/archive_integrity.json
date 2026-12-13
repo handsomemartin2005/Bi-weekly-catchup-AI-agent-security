@@ -1,0 +1,12 @@
+[
+  {
+    "archive": "agent_privacy_architecture_baseline_v1.zip",
+    "sha256": "5aae56688dc9f1ff37d93ac2a78f1e304539844a1d1ae8c3fef5f4c905f98e6c",
+    "matches_original": true
+  },
+  {
+    "archive": "agent_privacy_m1_dictionary_v1.zip",
+    "sha256": "4d93dab6c0b7ad1c3f68b5169294eee3f5deed6613ac3d75c7df7b9c4400d688",
+    "matches_original": true
+  }
+]

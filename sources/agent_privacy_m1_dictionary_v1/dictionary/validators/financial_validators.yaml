@@ -1,0 +1,22 @@
+{
+  "validators": [
+    {
+      "id": "luhn_optional_candidate_check",
+      "applies_to": "C4.BANK_CARD",
+      "algorithm": "Luhn",
+      "note": "Only candidate checksum; not proof of a live card or account."
+    },
+    {
+      "id": "aba_routing_checksum",
+      "applies_to": "C4.US_ROUTING_NUMBER",
+      "algorithm": "ABA checksum",
+      "note": "Format/checksum validity does not prove institution/account ownership."
+    },
+    {
+      "id": "iban_mod97",
+      "applies_to": "C4.IBAN",
+      "algorithm": "IBAN MOD-97",
+      "note": "Validate country-specific length before checksum."
+    }
+  ]
+}

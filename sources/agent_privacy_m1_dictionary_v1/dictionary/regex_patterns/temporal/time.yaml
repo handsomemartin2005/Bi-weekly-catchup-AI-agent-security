@@ -1,0 +1,28 @@
+{
+  "rule_id": "TIME_REGEX_001",
+  "category": "C6",
+  "subcategory": "TIME",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "时间格式；默认不自动判为敏感",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?<!\\d)(?:[01]?\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?(?:\\s?[AP]M)?(?!\\d)"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "low",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

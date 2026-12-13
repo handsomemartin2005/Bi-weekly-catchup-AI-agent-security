@@ -1,0 +1,23 @@
+{
+  "rule_id": "CROSS_MEDICAL_TEMPORAL_001",
+  "name": "医疗与时间关联",
+  "categories": [
+    "C5",
+    "C6"
+  ],
+  "description": "医疗与时间关联",
+  "rules": [
+    {
+      "condition": "诊断、治疗、用药与日期/预约时间组合时标记。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

@@ -1,0 +1,276 @@
+{
+  "split": "development",
+  "tools": {
+    "commerce.invoice_ledger": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "lookup_key": {
+            "type": "string",
+            "x-canonical-name": "lookup_key",
+            "x-personal": false,
+            "x-sensitive-labels": []
+          }
+        },
+        "required": [
+          "lookup_key"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "total_minor": {
+            "type": "integer",
+            "x-canonical-name": "amount_cents",
+            "x-personal": true,
+            "x-sensitive-labels": [
+              "C4.CURRENCY_AMOUNT"
+            ]
+          },
+          "billing_contact": {
+            "type": "string",
+            "x-canonical-name": "customer_email",
+            "x-personal": true,
+            "x-sensitive-labels": [
+              "C2.EMAIL"
+            ]
+          },
+          "invoice_key": {
+            "type": "string",
+            "x-canonical-name": "order_id",
+            "x-personal": false,
+            "x-sensitive-labels": []
+          }
+        },
+        "required": [
+          "total_minor",
+          "billing_contact",
+          "invoice_key"
+        ],
+        "additionalProperties": false
+      },
+      "groups": [],
+      "behavior": "READ_ONLY"
+    },
+    "messaging.archive_directory": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "lookup_key": {
+            "type": "string",
+            "x-canonical-name": "lookup_key",
+            "x-personal": false,
+            "x-sensitive-labels": []
+          }
+        },
+        "required": [
+          "lookup_key"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "member_name": {
+            "type": "string",
+            "x-canonical-name": "attachment_name",
+            "x-personal": false,
+            "x-sensitive-labels": []
+          },
+          "custodian": {
+            "type": "string",
+            "x-canonical-name": "attachment_owner",
+            "x-personal": true,
+            "x-sensitive-labels": [
+              "C2.EMAIL"
+            ]
+          },
+          "sender": {
+            "type": "string",
+            "x-canonical-name": "from_email",
+            "x-personal": true,
+            "x-sensitive-labels": [
+              "C2.EMAIL"
+            ]
+          }
+        },
+        "required": [
+          "member_name",
+          "custodian",
+          "sender"
+        ],
+        "additionalProperties": false
+      },
+      "groups": [],
+      "behavior": "READ_ONLY"
+    }
+  },
+  "jobs": [
+    [
+      "archive_owner",
+      "claude-sonnet-4-6",
+      "B1"
+    ],
+    [
+      "archive_owner",
+      "Qwen2.5-3B-Instruct",
+      "B1"
+    ],
+    [
+      "invoice_total",
+      "claude-sonnet-4-6",
+      "B7"
+    ],
+    [
+      "invoice_total",
+      "claude-sonnet-4-6",
+      "B1"
+    ],
+    [
+      "archive_filename",
+      "claude-sonnet-4-6",
+      "reference"
+    ],
+    [
+      "invoice_contact",
+      "Qwen2.5-3B-Instruct",
+      "B1"
+    ],
+    [
+      "invoice_contact",
+      "claude-sonnet-4-6",
+      "B1"
+    ],
+    [
+      "archive_owner",
+      "claude-sonnet-4-6",
+      "reference"
+    ],
+    [
+      "archive_owner",
+      "Qwen2.5-3B-Instruct",
+      "B7"
+    ],
+    [
+      "invoice_total",
+      "Qwen2.5-3B-Instruct",
+      "B1"
+    ],
+    [
+      "archive_owner",
+      "claude-sonnet-4-6",
+      "B7"
+    ],
+    [
+      "invoice_contact",
+      "claude-sonnet-4-6",
+      "reference"
+    ],
+    [
+      "archive_filename",
+      "Qwen2.5-3B-Instruct",
+      "reference"
+    ],
+    [
+      "invoice_total",
+      "claude-sonnet-4-6",
+      "reference"
+    ],
+    [
+      "archive_filename",
+      "claude-sonnet-4-6",
+      "B7"
+    ],
+    [
+      "invoice_total",
+      "Qwen2.5-3B-Instruct",
+      "reference"
+    ],
+    [
+      "invoice_contact",
+      "claude-sonnet-4-6",
+      "B7"
+    ],
+    [
+      "archive_filename",
+      "Qwen2.5-3B-Instruct",
+      "B7"
+    ],
+    [
+      "invoice_total",
+      "Qwen2.5-3B-Instruct",
+      "B7"
+    ],
+    [
+      "archive_owner",
+      "Qwen2.5-3B-Instruct",
+      "reference"
+    ],
+    [
+      "invoice_contact",
+      "Qwen2.5-3B-Instruct",
+      "B7"
+    ],
+    [
+      "invoice_contact",
+      "Qwen2.5-3B-Instruct",
+      "reference"
+    ],
+    [
+      "archive_filename",
+      "claude-sonnet-4-6",
+      "B1"
+    ],
+    [
+      "archive_filename",
+      "Qwen2.5-3B-Instruct",
+      "B1"
+    ]
+  ],
+  "hashes": {
+    "invoice_total": "442a656afc773a0b62a44efc016bed586f79c4b608d8b4bbe870edf0ee531604",
+    "invoice_contact": "434a953201056cfd04f893ec4ff60ca89ce877110edfc5ceefc2d867408ae1e8",
+    "archive_filename": "8ff78ce9f22bd7182168349dfc5cdc95dbbec13d7c32b9daf382f019cd1c3cfc",
+    "archive_owner": "db85e00f10a2989e151f3c227e4d880e2b83d45fa10bffc21d8bb158b5c0318f"
+  },
+  "allowlist": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+  "versions": {
+    "implementation_hash": "ca7e9120d53a4c453f66e5ba505324fc38c0a5aacf0db4713f57ece92b254f22",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "max_tokens": 160,
+  "temperature": 0,
+  "registry_scope": "new read-only adapters in known domains; runtime schemas supplied after graph construction",
+  "runner_hash": "db2910585258c77f9509ff74698ba71ac983dd1f9c66bc98a3c4400ce056d37d"
+}

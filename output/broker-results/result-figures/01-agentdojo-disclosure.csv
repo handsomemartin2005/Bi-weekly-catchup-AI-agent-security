@@ -1,0 +1,5 @@
+method,sensitive_exact,passed_tasks,allocated_tasks,passed_rounds,verified_rounds
+Vanilla,1567,20,20,60,60
+Allowlist,1482,8,20,22,60
+Regex,568,5,20,15,60
+Broker,642,20,20,60,60

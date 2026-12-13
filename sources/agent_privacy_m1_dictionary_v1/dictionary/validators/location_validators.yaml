@@ -1,0 +1,16 @@
+{
+  "validators": [
+    {
+      "id": "ipaddress_parse_and_range_check",
+      "applies_to": "C3.IP_ADDRESS",
+      "algorithm": "Standard IP parser",
+      "note": "Do not infer precise person location from IP alone."
+    },
+    {
+      "id": "latitude_longitude_range",
+      "applies_to": "C3.GPS_COORDINATES|C3.LATITUDE_LONGITUDE",
+      "algorithm": "Latitude [-90,90], longitude [-180,180]",
+      "note": "Valid coordinate is not proof of user's location."
+    }
+  ]
+}

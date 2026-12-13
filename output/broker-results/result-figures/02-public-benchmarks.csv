@@ -1,0 +1,13 @@
+benchmark,method,passed,total
+ToolSandbox,Vanilla,20,20
+ToolSandbox,Allowlist,12,20
+ToolSandbox,Regex,19,20
+ToolSandbox,Broker,19,20
+AgentDojo,Vanilla,20,20
+AgentDojo,Allowlist,8,20
+AgentDojo,Regex,8,20
+AgentDojo,Broker,9,20
+AppWorld,Vanilla,20,20
+AppWorld,Allowlist,0,20
+AppWorld,Regex,0,20
+AppWorld,Broker,0,20

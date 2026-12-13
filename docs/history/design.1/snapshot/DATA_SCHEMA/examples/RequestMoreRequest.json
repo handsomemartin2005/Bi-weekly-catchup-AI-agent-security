@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0-design.1",
+  "rule_version": "design_example",
+  "contract_version": "design_example",
+  "graph_version": "design_example",
+  "model_version": "design_example",
+  "policy_version": "design_example",
+  "mission_id": "df1c0d60-b835-5459-a303-a8b995b11839",
+  "tool_call_id": "design_example",
+  "workflow_step_id": "d0b27fd3-91e1-5c62-99ff-3a466b3c80ea",
+  "requested_field_ids": [
+    "4607efcc-f3ca-51f0-8b8b-ef6196c19fe4"
+  ],
+  "purpose": "DESIGN_EXAMPLE",
+  "requested_representation": "EXACT",
+  "continuation_token": "design_example",
+  "agent_reason": "design_example",
+  "request_id": "beb779f2-661d-56ef-b41f-ef6d251cd029"
+}

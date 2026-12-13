@@ -1,0 +1,30 @@
+{
+  "rule_id": "CROSS_MULTI_ATTRIBUTE_LINKAGE_001",
+  "name": "多属性关联与可链接性",
+  "categories": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9"
+  ],
+  "description": "多属性关联与可链接性",
+  "rules": [
+    {
+      "condition": "多个弱标识符组合可能提高可识别性；输出关联证据与置信度，不自动提升为确定身份。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

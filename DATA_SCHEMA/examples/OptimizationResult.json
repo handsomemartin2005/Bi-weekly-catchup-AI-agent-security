@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0-design.2",
+  "rule_version": "design_example",
+  "contract_version": "design_example",
+  "graph_version": "design_example",
+  "model_version": "design_example",
+  "policy_version": "design_example",
+  "status": "EVIDENCE_UNAVAILABLE",
+  "candidate_plan": {
+    "schema_version": "1.0.0-design.2",
+    "rule_version": "design_example",
+    "contract_version": "design_example",
+    "graph_version": "design_example",
+    "model_version": "design_example",
+    "policy_version": "design_example",
+    "plan_id": "9f44d70a-362d-507d-b442-b94040c1485c",
+    "plan_status": "CANDIDATE_ONLY",
+    "evidence_origin": "NONE",
+    "evidence_status": "EVIDENCE_UNAVAILABLE",
+    "response_id": "dbc83e63-0f4c-5325-91c4-7ff8997aac66",
+    "mission_id": "695b8459-1134-5f14-b146-33d2dda2995a",
+    "tool_call_id": "design_example",
+    "plan_version": "design_example",
+    "field_decisions": [],
+    "group_decisions": [],
+    "withheld_paths": [],
+    "confidence": 0.5,
+    "assurance": "INCONCLUSIVE",
+    "reason_codes": [
+      "DESIGN_EXAMPLE"
+    ],
+    "recovery_policy": {
+      "enabled": true,
+      "policy_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "budget_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "permitted_field_ids": [],
+      "permitted_representations": [],
+      "purpose_codes": []
+    },
+    "continuation_token_ref": null,
+    "source_map_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "privacy_cost": 0.5,
+    "recovery_cost": 0.5,
+    "sufficiency_evidence_ref": null,
+    "combination_id": "9fafa5db-3b18-57b3-bf6f-fa2eccf17c97",
+    "context_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "budget_revision": 1
+  },
+  "reason_codes": [
+    "DESIGN_EXAMPLE"
+  ]
+}

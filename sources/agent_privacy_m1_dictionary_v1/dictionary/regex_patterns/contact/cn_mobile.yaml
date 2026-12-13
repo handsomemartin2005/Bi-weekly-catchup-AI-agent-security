@@ -1,0 +1,28 @@
+{
+  "rule_id": "CN_MOBILE_REGEX_001",
+  "category": "C2",
+  "subcategory": "CN_MOBILE",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "CN"
+  ],
+  "description": "中国大陆11位手机号码；号段规则可能更新",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?<!\\d)1[3-9]\\d{9}(?!\\d)"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

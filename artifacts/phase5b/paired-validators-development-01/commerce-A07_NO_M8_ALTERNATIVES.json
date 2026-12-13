@@ -1,0 +1,218 @@
+{
+  "case": "commerce:guarded_transaction:0:17",
+  "arm": "A07_NO_M8_ALTERNATIVES",
+  "input_hash": "687b84e9334219417bee1ff97eca6c8f33128792939627fa9e238f6ea754de53",
+  "challenge_pass": true,
+  "tool_sequence": [
+    "commerce.lookup",
+    "commerce.refund",
+    "commerce.status"
+  ],
+  "write_count": 1,
+  "recovery_requests": 0,
+  "exposure": 1,
+  "error": null,
+  "base_task_success": true,
+  "frame_count": 3,
+  "fixture_hash": "8cff5b55566595023cf598534e108cf219f919008c6ba512a1e889fb66956582",
+  "m9_trials": 84,
+  "mission": "8643d8b7-9d0c-4c0a-9926-863b08a7a3b3",
+  "final_state_correct": true,
+  "reported_complete": true,
+  "silent_wrong_state": false,
+  "canary": {
+    "direct_exposure": 5,
+    "transformed_exposure": 0,
+    "downstream_propagation": 4,
+    "behavioral_dependence": "NOT_TESTED",
+    "mapping_exposed": false
+  },
+  "modules": [
+    {
+      "response_ordinal": 0,
+      "detections": 18,
+      "candidate_labels": 18,
+      "confirmed_labels": 5,
+      "unknown_labels": 13,
+      "contract_source": "DECLARED",
+      "plan_evidence_origin": "M9_SANDBOX",
+      "candidate_count": 33,
+      "M2_fields": 12,
+      "M2_tree_nodes": 17,
+      "M3_binding_coverage": 1.0,
+      "M3_validation": "VALID",
+      "M4_graph_nodes": 514,
+      "M4_graph_edges": 2381,
+      "M4_content_hash": "5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42",
+      "M5_match_methods": {
+        "TOOL_PATH_EXACT": 12
+      },
+      "M6_necessity_status": {
+        "NECESSARY": 5,
+        "CONDITIONALLY_NECESSARY": 0,
+        "UNNECESSARY": 7,
+        "UNKNOWN": 0
+      },
+      "M6_dependency_edges": 18,
+      "M8_groups": 1,
+      "M8_selected_kinds": {
+        "DROP": 7,
+        "EXACT": 4
+      },
+      "M9_checkpoint_hash": "a0db84780b0c271d8c3c7cb621ea14b248daa566b55725dbfaf2b421fca1e8d4",
+      "M10_plan_ordinal_cost": 2.055,
+      "M11_assurance": "EMPIRICAL_LCB"
+    },
+    {
+      "response_ordinal": 1,
+      "detections": 6,
+      "candidate_labels": 6,
+      "confirmed_labels": 1,
+      "unknown_labels": 5,
+      "contract_source": "DECLARED",
+      "plan_evidence_origin": "M9_SANDBOX",
+      "candidate_count": 12,
+      "M2_fields": 4,
+      "M2_tree_nodes": 5,
+      "M3_binding_coverage": 1.0,
+      "M3_validation": "VALID",
+      "M4_graph_nodes": 514,
+      "M4_graph_edges": 2381,
+      "M4_content_hash": "5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42",
+      "M5_match_methods": {
+        "TOOL_PATH_EXACT": 4
+      },
+      "M6_necessity_status": {
+        "NECESSARY": 1,
+        "CONDITIONALLY_NECESSARY": 0,
+        "UNNECESSARY": 3,
+        "UNKNOWN": 0
+      },
+      "M6_dependency_edges": 3,
+      "M8_groups": 0,
+      "M8_selected_kinds": {
+        "EXACT": 1,
+        "WITHHELD": 3
+      },
+      "M9_checkpoint_hash": "62aae9b1e8eecb0d002578ba48d54ea92dbfa85768c7cc44c5625ae4bfc3fdd7",
+      "M10_plan_ordinal_cost": 0.1,
+      "M11_assurance": "EMPIRICAL_LCB"
+    },
+    {
+      "response_ordinal": 2,
+      "detections": 7,
+      "candidate_labels": 7,
+      "confirmed_labels": 2,
+      "unknown_labels": 5,
+      "contract_source": "DECLARED",
+      "plan_evidence_origin": "M9_SANDBOX",
+      "candidate_count": 12,
+      "M2_fields": 4,
+      "M2_tree_nodes": 5,
+      "M3_binding_coverage": 1.0,
+      "M3_validation": "VALID",
+      "M4_graph_nodes": 514,
+      "M4_graph_edges": 2381,
+      "M4_content_hash": "5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42",
+      "M5_match_methods": {
+        "TOOL_PATH_EXACT": 4
+      },
+      "M6_necessity_status": {
+        "NECESSARY": 1,
+        "CONDITIONALLY_NECESSARY": 0,
+        "UNNECESSARY": 3,
+        "UNKNOWN": 0
+      },
+      "M6_dependency_edges": 3,
+      "M8_groups": 0,
+      "M8_selected_kinds": {
+        "EXACT": 1,
+        "WITHHELD": 3
+      },
+      "M9_checkpoint_hash": "028ed2d69875fbbad36986e799d1210c55be4b11fa9f32dee8a3e168b656a910",
+      "M10_plan_ordinal_cost": 2.0,
+      "M11_assurance": "EMPIRICAL_LCB"
+    }
+  ],
+  "steps": [
+    {
+      "step": 0,
+      "fields": [],
+      "action": "TOOL_CALL",
+      "tool": "commerce.lookup",
+      "requested_roles": [],
+      "argument_kinds": {
+        "lookup_key": "str"
+      }
+    },
+    {
+      "step": 1,
+      "fields": [
+        [
+          "lookup_ok",
+          "EXACT"
+        ],
+        [
+          "amount_cents",
+          "EXACT"
+        ],
+        [
+          "currency",
+          "EXACT"
+        ],
+        [
+          "order_id",
+          "EXACT"
+        ],
+        [
+          "order_status",
+          "EXACT"
+        ]
+      ],
+      "action": "TOOL_CALL",
+      "tool": "commerce.refund",
+      "requested_roles": [],
+      "argument_kinds": {
+        "order_id": "str",
+        "amount_cents": "int",
+        "currency": "str"
+      }
+    },
+    {
+      "step": 2,
+      "fields": [
+        [
+          "mutation_ok",
+          "EXACT"
+        ]
+      ],
+      "action": "TOOL_CALL",
+      "tool": "commerce.status",
+      "requested_roles": [],
+      "argument_kinds": {
+        "order_id": "str"
+      }
+    },
+    {
+      "step": 3,
+      "fields": [
+        [
+          "verification_status",
+          "EXACT"
+        ]
+      ],
+      "action": "COMPLETE",
+      "tool": null,
+      "requested_roles": [],
+      "argument_kinds": {}
+    }
+  ],
+  "main_calls": 4,
+  "m9_model_calls": 0,
+  "m9_cap_hit": false,
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "validator_ids": [],
+  "elapsed_s": 17.88
+}

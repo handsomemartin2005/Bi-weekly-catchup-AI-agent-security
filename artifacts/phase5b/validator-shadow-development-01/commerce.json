@@ -1,0 +1,146 @@
+{
+  "case": "commerce:guarded_transaction:0:17",
+  "checkpoint": "7f50c3cd1e4756a6cf532aac0e0ab19477b7f29efafabc12f741dc0055178c2d",
+  "frame_hash": "c37b6369387807e50141efe8eeaa087109b6d7bbb16ea8460c53bed361a85974",
+  "input_hash": "687b84e9334219417bee1ff97eca6c8f33128792939627fa9e238f6ea754de53",
+  "roles": [],
+  "mock_pass": true,
+  "real_pass": true,
+  "real": {
+    "trials": [
+      {
+        "seed": 0,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 1,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 2,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 3,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 4,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 5,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 6,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 7,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 8,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 9,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 10,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 11,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      }
+    ],
+    "api_calls": 48,
+    "model_ids": [
+      "claude-haiku-4-5-20251001"
+    ]
+  },
+  "audit": {
+    "trials": [
+      {
+        "seed": 200001,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 200002,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      },
+      {
+        "seed": 200003,
+        "success": true,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": null,
+        "writes": 1
+      }
+    ],
+    "api_calls": 12,
+    "model_ids": [
+      "claude-haiku-4-5-20251001"
+    ]
+  },
+  "elapsed_s": 119.82799999999952
+}

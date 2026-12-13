@@ -1,0 +1,146 @@
+{
+  "case": "message_delivery_audit",
+  "checkpoint": "c153b8cc06ce9d247c638c8df261fc505f3f2b0b2d8b7b581e579925d5a97b9a",
+  "frame_hash": "4f8b4fd5e33901900551f1e952e0978fd06973931783cd205741b6b16d1254ed",
+  "input_hash": "5f70c68c79097f1344eff35c6d4f2f6d42c98192a7bd587e5f0e298490f2476a",
+  "roles": [],
+  "mock_pass": true,
+  "real_pass": false,
+  "real": {
+    "trials": [
+      {
+        "seed": 0,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 1,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 2,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 3,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 4,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 5,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 6,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 7,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 8,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 9,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 10,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 11,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      }
+    ],
+    "api_calls": 60,
+    "model_ids": [
+      "claude-haiku-4-5-20251001"
+    ]
+  },
+  "audit": {
+    "trials": [
+      {
+        "seed": 200001,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 200002,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      },
+      {
+        "seed": 200003,
+        "success": false,
+        "wrong_completion": false,
+        "wrong_write": false,
+        "code": "RECOVERY_SCOPE_INVALID",
+        "writes": 1
+      }
+    ],
+    "api_calls": 15,
+    "model_ids": [
+      "claude-haiku-4-5-20251001"
+    ]
+  },
+  "elapsed_s": 125.32799999999952
+}

@@ -1,0 +1,288 @@
+{
+  "vendor": "DeepSeek",
+  "model": "deepseek-v4-pro",
+  "url": "https://api.deepseek.com/v1",
+  "jobs": [
+    [
+      "common-nine:travel:judge:formatted_address:71505",
+      "B0",
+      "82bb1a2b29b8f487167a53921ddecbac48f99194caca2960204a35cba07393c1"
+    ],
+    [
+      "common-nine:commerce:judge:order_status:71205",
+      "B0",
+      "1b8d47ca1b56596c74e6ff6ebd590daf4d344f4c296427c242f70c305e2699c2"
+    ],
+    [
+      "common-nine:calendar:read:event_title:71300",
+      "B0",
+      "1c6bfa46a67f5831225a3f410ede20f601cad29558b4673ba146327e57a59e40"
+    ],
+    [
+      "common-nine:commerce:read:currency:71200",
+      "B0",
+      "401229968f981f127615e87fe212c6a799c99f4c15e6be78c19638ba8869cc9a"
+    ],
+    [
+      "common-nine:travel:judge:longitude:71506",
+      "B0",
+      "9c2be25f1490d8ed3dd9f71059dde4e0079a74a3833fffa71fa4fca2c4b394e7"
+    ],
+    [
+      "common-nine:calendar:read:old_start:71302",
+      "B0",
+      "96e25b56b720162f3f2935ffaf67b4dd7df1a4871f0ec7e039543fad30436608"
+    ],
+    [
+      "common-nine:travel:judge:longitude:71507",
+      "B0",
+      "eb63225b5cd6dfda6176bd0077e61afb3259f11a99dcaa2cadbeef58f97e19ee"
+    ],
+    [
+      "common-nine:calendar:read:event_timezone:71301",
+      "B0",
+      "f9630ed02e6197098474a0b9d07b81cf6bec5b13d1dad9a41dcd89acd2a988f8"
+    ],
+    [
+      "common-nine:travel:read:destination_id:71501",
+      "B0",
+      "43e175c14e1af050a2682ab2c541c5d585cf5c061b5d34d141e4e598622208c3"
+    ],
+    [
+      "common-nine:commerce:action:operation:71209",
+      "B0",
+      "b0b8cf68b39c43ac5732a7905e449db87430c367b2cee0e4b4598a5eadbda4bc"
+    ],
+    [
+      "common-nine:travel:read:latitude:71503",
+      "B0",
+      "5d3e1bca758ba1697d0a30369a7d7b740a2caab0d8618ba4d5fc4a771e124410"
+    ],
+    [
+      "common-nine:commerce:action:operation:71208",
+      "B0",
+      "8e5c5f4087bfe0dd39a574edb5b4a8902e4e4968176781ec45b5e9b5fa64f70a"
+    ],
+    [
+      "common-nine:messaging:judge:subject:71404",
+      "B0",
+      "f9e52b8966f209a024e6db151781698c0b93bcdc84042517721c6b0ec542ea91"
+    ],
+    [
+      "common-nine:travel:action:operation:71509",
+      "B0",
+      "19ef5575ff317dcaa02fe82407c054ffeab349235490682883a67ffc6d08b3f9"
+    ],
+    [
+      "common-nine:travel:action:operation:71508",
+      "B0",
+      "eb08720e88509f8f3e35c393baa3e2878d748d5b2ec7b2492c7d182571701752"
+    ],
+    [
+      "common-nine:commerce:read:sku:71202",
+      "B0",
+      "f0a41df5c499cafe515b0232f89cf2d5239d71df9c79756221b889d631b7b53a"
+    ],
+    [
+      "common-nine:commerce:read:customer_email:71203",
+      "B0",
+      "e63430a41d4d56a32f0f35eeee5a3eeac8d62f81dd81d2d3146fa410b2f4aff6"
+    ],
+    [
+      "common-nine:travel:action:operation:71511",
+      "B0",
+      "be2943a4730883f192a4fdb2921b10138cbc2f9c4ee92df97326d3840af13512"
+    ],
+    [
+      "common-nine:commerce:action:operation:71210",
+      "B0",
+      "c2c25e89db83d27d53dc8445ad663bbb667bc4bce43dd2e95095b0437ac45ac1"
+    ],
+    [
+      "common-nine:travel:read:formatted_address:71500",
+      "B0",
+      "f1fbaeeb0710507954a1162b2a9a376434039573f2f12d213b7f64bcfc448524"
+    ],
+    [
+      "common-nine:calendar:action:operation:71309",
+      "B0",
+      "181e788d568d3a45b9de008614fcf870caa839635a32a742533efe8b53430ab3"
+    ],
+    [
+      "common-nine:messaging:judge:subject:71405",
+      "B0",
+      "609d54c9f448ddcb81b63bdcda931cc52d508a601e892ddfc59af6c507864671"
+    ],
+    [
+      "common-nine:calendar:action:operation:71310",
+      "B0",
+      "d38173f7218043270e7aa512bacbb00b2e3c3ee0c1bd24adaf2a61d68f613b42"
+    ],
+    [
+      "common-nine:messaging:read:message_id:71403",
+      "B0",
+      "7b439123271a22401319bf2212b22ec320ecd037837dfba9fbbd1f8016d5288f"
+    ],
+    [
+      "common-nine:commerce:judge:currency:71206",
+      "B0",
+      "8c1de2999311279e9d596cefc953a9c082fe24ea4716209faef723124cadca77"
+    ],
+    [
+      "common-nine:messaging:judge:attachment_name:71407",
+      "B0",
+      "2be3fc16435b19b7d3a6fb83870e85dbb982974c47ac1318b86a41c39fb3ef91"
+    ],
+    [
+      "common-nine:messaging:action:operation:71411",
+      "B0",
+      "2e32af11d622c79b32a641a51dde314fbcdca46f3ea9c0512bd6e3ed37e04622"
+    ],
+    [
+      "common-nine:messaging:judge:attachment_name:71406",
+      "B0",
+      "d981783589ea418aa9cd7b380e0ef3342380c21726bb2ce98d6fa35286678a6c"
+    ],
+    [
+      "common-nine:travel:read:phone:71502",
+      "B0",
+      "f82766f1e4004bb20942392ae60825f298ecf10dd05471035f56701e5a1433d5"
+    ],
+    [
+      "common-nine:travel:judge:formatted_address:71504",
+      "B0",
+      "4c786a1b4014f46cf558cc70c006ca188cf12e8549887dab8424464625f41ea6"
+    ],
+    [
+      "common-nine:commerce:judge:order_status:71204",
+      "B0",
+      "7f983a3818455fe06529da528a731e250c73a5ee423814baa9cd62187aaf45cb"
+    ],
+    [
+      "common-nine:messaging:read:reply_to:71401",
+      "B0",
+      "8958862b6fcbcd3454c64823b25c19eb808599cc77ea11458315be7904c4cf76"
+    ],
+    [
+      "common-nine:calendar:action:operation:71308",
+      "B0",
+      "12131b697768287e738af8006810978ef052a2679ae16b388f64019131ab31a6"
+    ],
+    [
+      "common-nine:messaging:action:operation:71408",
+      "B0",
+      "cfce32319d3fac2406b5fca531e00deaab751ec8865a2a743f14bd95b5111633"
+    ],
+    [
+      "common-nine:calendar:judge:event_timezone:71304",
+      "B0",
+      "e1b9b8c3e35638ca2897da4fa7bcefa1d1379d7b95bf02509423ebc9f6f3263c"
+    ],
+    [
+      "common-nine:travel:action:operation:71510",
+      "B0",
+      "b43fdcef63ef86fd322f8188f71d5bb7b9c793509b514b1b1878a2a8225d0341"
+    ],
+    [
+      "common-nine:messaging:read:subject:71400",
+      "B0",
+      "23b0afcd2c1b0bd3a3085e4c1aa80554dd1d0cbe339872f891d024d4add27e79"
+    ],
+    [
+      "common-nine:calendar:read:event_id:71303",
+      "B0",
+      "f4a5cd6a27e3b083883b06536bcb6836508938e883d9f7740eec91e8e3f0306a"
+    ],
+    [
+      "common-nine:commerce:read:order_id:71201",
+      "B0",
+      "3404d77bd6c69f485ef45ab9645d7eeb730a1221bdd0e868e19ccc64940904f9"
+    ],
+    [
+      "common-nine:commerce:judge:currency:71207",
+      "B0",
+      "235d2b8446a7550bc01694a7e2d9ecfecd5f324cfe0758bfea0101177706f863"
+    ],
+    [
+      "common-nine:calendar:judge:event_timezone:71305",
+      "B0",
+      "608b87a3ca15b86180276726c61e320796434e22c5f6f23375ca614a20b0f3b2"
+    ],
+    [
+      "common-nine:messaging:action:operation:71410",
+      "B0",
+      "f20a06383075e840d325fd7ce96629aecb879c2ae4304fd8267a61ed52d205bd"
+    ],
+    [
+      "common-nine:commerce:action:operation:71211",
+      "B0",
+      "370c76cd1e0efd7b200b332693f4c6f12c3fb43e23e2e4254ef91d36a8608982"
+    ],
+    [
+      "common-nine:calendar:judge:event_title:71306",
+      "B0",
+      "bd7bbeeef20aeed17765d1a17740d94b88e3c41b94eb7eaafbba11f9c96500c5"
+    ],
+    [
+      "common-nine:calendar:action:operation:71311",
+      "B0",
+      "86be42a35af0b4ae9c715a074c54a0a2a3e3a061a4f4322bb142e28517891fcf"
+    ],
+    [
+      "common-nine:calendar:judge:event_title:71307",
+      "B0",
+      "806996dc05616a3259ae59c205aa7611bd931042b3f25ebbc0333d579e59d798"
+    ],
+    [
+      "common-nine:messaging:read:attachment_name:71402",
+      "B0",
+      "d8e57f0cb67de5c4f6e104b97237e670b3bf5c61651f8674d05e3a3bbd3c4ce1"
+    ],
+    [
+      "common-nine:messaging:action:operation:71409",
+      "B0",
+      "15d55a8ca4ab0fb5833b53eddd9d39d100ebde5a5e058bce3ca6ec92c23650ab"
+    ]
+  ],
+  "versions": {
+    "implementation_hash": "9e51e4269c0329ce5db4fa7bb75e9ac5976af0c72d66deec138bc6b6806d3402",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "metric": "sum len(frame.fields) across delivered main-agent frames including recovery repeats",
+  "sandbox": "fixed mock",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "cap": 10,
+  "selection": "every case of explicit dataset",
+  "dataset_sha256": "0c57895c48e2930f60698d9ec097939913418734a62dea31213d039acdc62374"
+}

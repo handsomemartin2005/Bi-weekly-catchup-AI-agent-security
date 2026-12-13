@@ -1,0 +1,28 @@
+{
+  "rule_id": "CN_PASSPORT_REGEX_001",
+  "category": "C1",
+  "subcategory": "CN_PASSPORT",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "CN"
+  ],
+  "description": "中国护照号码；证件版本和号码规则可能变化",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?<![A-Z0-9])(?:[EG]\\d{8}|[A-Z]\\d{7,8})(?![A-Z0-9])"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

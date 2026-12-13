@@ -1,0 +1,10 @@
+{
+  "validators": [
+    {
+      "id": "icd_version_lookup",
+      "applies_to": "C5.ICD_CODES",
+      "algorithm": "Versioned ICD-10/ICD-11 terminology lookup",
+      "note": "Use licensed/current terminology source; code alone does not prove an individual's diagnosis."
+    }
+  ]
+}

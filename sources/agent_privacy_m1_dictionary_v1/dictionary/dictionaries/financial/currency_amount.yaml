@@ -1,0 +1,42 @@
+{
+  "dictionary_id": "CURRENCY_AMOUNT_DICT_001",
+  "category": "C4",
+  "subcategory": "CURRENCY_AMOUNT",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "金额与币种相关词汇与别名；词项仅作为候选证据。",
+  "terms": [
+    "银行卡",
+    "银行账户",
+    "收入",
+    "工资",
+    "薪资",
+    "投资",
+    "负债",
+    "信用评分",
+    "bank account",
+    "salary",
+    "income",
+    "investment",
+    "debt"
+  ],
+  "normalization": {
+    "casefold": true,
+    "unicode_nfkc": true,
+    "trim_whitespace": true
+  },
+  "matching": {
+    "boundary_aware": true,
+    "exact_or_phrase": true
+  },
+  "enabled": true,
+  "notes": [
+    "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+    "Extend with domain-specific lexicons and locale variants."
+  ]
+}

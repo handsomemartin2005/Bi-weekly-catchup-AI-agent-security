@@ -1,0 +1,30 @@
+{
+  "rule_id": "GPS_COORDINATES_REGEX_001",
+  "category": "C3",
+  "subcategory": "GPS_COORDINATES",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "纬度/经度组合；校验取值范围",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?<![\\d.])[+-]?(?:[0-8]?\\d(?:\\.\\d+)?|90(?:\\.0+)?)[,\\s]+[+-]?(?:1[0-7]\\d(?:\\.\\d+)?|[1-9]?\\d(?:\\.\\d+)?|180(?:\\.0+)?)(?![\\d.])"
+  ],
+  "validation": {
+    "validators": [
+      "latitude_longitude_range"
+    ],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

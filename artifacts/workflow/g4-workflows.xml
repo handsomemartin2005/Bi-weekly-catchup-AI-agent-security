@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="54.293" timestamp="2026-11-18T13:05:26.322041+08:00" hostname="DESKTOP-K9BSGQE"><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[commerce]" time="8.309" /><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[calendar]" time="7.559" /><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[messaging]" time="7.817" /><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[travel]" time="7.468" /><testcase classname="tests.integration.test_complete_workflows" name="test_actual_request_more_reoptimizes_and_charges_once" time="10.203" /><testcase classname="tests.integration.test_complete_workflows" name="test_zero_budget_never_releases_raw_on_failure" time="4.052"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for SufficiencyEvidence&#10;lower_confidence_bound&#10;  Input should be greater than or equal to 0 [type=greater_than_equal]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal">tmp_path = WindowsPath('C:/Users/A/AppData/Local/Temp/pytest-of-A/pytest-856/test_zero_budget_never_release0')
+
+    def test_zero_budget_never_releases_raw_on_failure(tmp_path):
+        with WorkflowEngine(ROOT,work_dir=tmp_path,overrides={'budgets':{'privacy_limit':0.0}}) as engine:
+&gt;           result=engine.run('commerce')
+                   ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_complete_workflows.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+agent_privacy\workflow\engine.py:292: in run
+    frame,_=self._protect(mission,task,state,environment,captured,force=index&gt;0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+agent_privacy\workflow\engine.py:218: in _protect
+    evaluation=self.evaluator.evaluate(self.services.context('sandbox',mission),captured=captured,checkpoint=checkpoint,combination=combination,frame=frame,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;agent_privacy.sandbox.evaluation.SandboxEvaluator object at 0x00000298819F33D0&gt;
+ctx = AccessContext(principal_id=UUID('8773ce04-2ecf-45d3-a248-74440ac55f99'), mission_id=UUID('f05dd5ab-80d7-428f-a6bf-f40e...b29b500'), deadline=datetime.datetime(2026, 11, 18, 6, 6, 11, 645478, tzinfo=datetime.timezone.utc), budget_revision=0)
+
+    def evaluate(self,ctx,*,captured,checkpoint,combination,frame,handles,registry,context_hash,seeds,recovery_fields=None,recovery_policy=None,replay_mode='CHECKPOINT',initial_precisions=None,budget_guard=None):
+        if not seeds or len(set(seeds))!=len(seeds):raise PrivacyError(ErrorCode.INSUFFICIENT_EVIDENCE)
+        restored=self.checkpoints.restore(ctx,checkpoint)
+        if self.ledger is not None:
+            current=self.ledger.private_state(ctx.mission_id)
+            if current['revision']!=restored['ledger']['revision']:raise PrivacyError(ErrorCode.BUDGET_EXCEEDED)
+            from agent_privacy.privacy_cost.model import PrivacyCostModel
+            model=PrivacyCostModel(restored['config']['runtime']['cost']);full_costs=model.assess(registry,captured.detections)
+            descriptor=SimpleNamespace(plan_id=uuid4(),response_id=registry.response_id,
+                field_decisions=[SimpleNamespace(candidate_id=cid) for cid in combination.candidate_ids],group_decisions=[],
+                model_dump_json=lambda:combination.model_dump_json())
+            initial_cost=self.ledger.quote(ctx,descriptor,registry,full_costs,captured=captured)
+            own=restored['config'].get('recovery_request_id');reservations=[r for rid,r in current['reservations'].items() if rid!=own]
+            limits=restored['config']['runtime']['budgets'];cost_config=restored['config']['runtime']['cost']
+            def leaf_count(node):
+                if node.get('type')=='object':return max(1,sum(leaf_count(n) for n in node.get('properties',{}).values()))
+                if node.get('type')=='array':return self.settings.get('max_nodes',restored['config']['runtime']['normalization']['max_nodes'])
+                return 1
+            from agent_privacy.workflow.kernel import schema_catalog
+            upper={}
+            for name,definition in schema_catalog().items():
+                n=leaf_count(definition['output'])
+                upper[name]=n*max(cost_config['sensitivity'].values())*(1+cost_config['group_linkability']*max(0,n-1))*cost_config['linkability']*cost_config['exposure']*(cost_config['propagation']+1)
+            budget_guard={'remaining_privacy':limits['privacy_limit']-current['privacy_spent']-sum(r['privacy'] for r in reservations),
+                'remaining_recovery':limits['recovery_limit']-current['recovery_spent']-sum(r['interaction'] for r in reservations),
+                'initial_cost':initial_cost,'future_tool_upper_bounds':upper}
+            if initial_cost&gt;budget_guard['remaining_privacy']:raise PrivacyError(ErrorCode.BUDGET_EXCEEDED)
+        record=restored['environment']['idempotency'].get(captured.normalized.envelope.tool_call_id)
+        if record is None or fingerprint(record['response'])!=captured.normalized.envelope.content_hash:raise PrivacyError(ErrorCode.REPLAY_DIVERGED)
+        branch_key=fingerprint({'context':context_hash,'combination':combination.content_hash,'seeds':seeds,'settings':self.settings,
+            'frame':frame,'handle_map':handles,'recovery':recovery_policy or {},'recovery_fields':recovery_fields or {},'replay_mode':replay_mode,
+            'initial_precisions':initial_precisions or {},'budget_guard':budget_guard or {},'worker_version':'closed-mock-worker-v1'})
+        if branch_key in self._cache:return self._cache[branch_key]
+        request={'mode':'REPLAY','settings':self.settings,'checkpoint':restored,'frame':frame,'handles':handles,'seeds':seeds,
+            'profile':self.profile,'representation_specs':self.specs,'branch_namespace':str(combination.combination_id),
+            'recovery_fields':recovery_fields or {},'recovery_policy':recovery_policy or {},'replay_mode':replay_mode,
+            'initial_precisions':initial_precisions or {},'budget_guard':budget_guard or {}}
+        result=self.process.request(request)
+        if result.get('isolated') is not True or result.get('worker_version')!='closed-mock-worker-v1':raise PrivacyError(ErrorCode.REPLAY_DIVERGED)
+        runs=result.get('runs',[])
+        if len(runs)!=len(seeds) or [r['seed'] for r in runs]!=list(seeds):raise PrivacyError(ErrorCode.REPLAY_DIVERGED)
+        successes=sum(r['final_state_correct'] and r['reported_complete'] and r['status']=='COMPLETED' for r in runs)
+        lcb=wilson_lower(successes,len(runs),self.settings['alpha'])
+        evidence_id=uuid4();readers=[self.store.services.enforcer,self.store.services.optimizer,self.store.services.canary]
+        runs_ref=self.store.put_json(ctx,'PRIVATE',{'runs':runs,'checkpoint_id':str(checkpoint.checkpoint_id),'combination_id':str(combination.combination_id)},readers=readers)
+        evaluation_ref=self.store.put_json(ctx,'PRIVATE',{'seeds':seeds,'repetitions':len(seeds),'alpha':self.settings['alpha'],
+            'success_threshold':self.settings['success_threshold'],'method':'WILSON_ONE_SIDED','scope':'CLOSED_MOCK_ENGINEERING_VERIFICATION',
+            'context_fingerprint':context_hash,'worker_version':'closed-mock-worker-v1'},readers=readers)
+&gt;       evidence=SufficiencyEvidence(**versions(graph=registry.core.graph_version),evidence_id=evidence_id,evidence_origin='M9_SANDBOX',
+            combination_id=combination.combination_id,checkpoint_id=checkpoint.checkpoint_id,context_fingerprint=context_hash,evidence_scope='FULL_COMBINATION',
+            evaluation_spec_ref=evaluation_ref,runs_ref=runs_ref,trials=len(runs),successes=successes,lower_confidence_bound=lcb,
+            status='SUPPORTED' if lcb is not None and lcb&gt;=self.settings['success_threshold'] else 'UNSUPPORTED',reason_codes=['ACTUAL_ISOLATED_MOCK_EXECUTION','FINAL_STATE_ORACLE'])
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for SufficiencyEvidence
+E       lower_confidence_bound
+E         Input should be greater than or equal to 0 [type=greater_than_equal]
+E           For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal
+
+agent_privacy\sandbox\evaluation.py:92: ValidationError</failure></testcase><testcase classname="tests.integration.test_complete_workflows" name="test_forged_agent_knowledge_is_not_promoted_to_trusted_facts" time="8.604" /></testsuite></testsuites>

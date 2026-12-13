@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.16" type="device">
+  <diagram name="研究技术路线" id="roadmap">
+    <mxGraphModel dx="820" dy="1020" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="800" pageHeight="950" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="problem" value="&lt;div style=&quot;font-size:23px;font-weight:700;margin-bottom:6px&quot;&gt;界定隐私问题与观测单位&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:1.45&quot;&gt;区分工具返回、模型可见内容和后续工具参数&lt;br&gt;按具体任务标注敏感字段及其用途&lt;/div&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#162d37;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=6;fillColor=#edf4f3;strokeColor=#527279;" vertex="1" parent="1">
+          <mxGeometry x="130" y="30" width="520" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="design" value="&lt;div style=&quot;font-size:23px;font-weight:700;margin-bottom:6px&quot;&gt;构建工具响应保护原型&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:1.45&quot;&gt;依据任务步骤与字段依赖选择候选表示&lt;br&gt;记录各次交付、回放结果与恢复请求&lt;/div&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#162d37;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=6;fillColor=#edf4f3;strokeColor=#527279;" vertex="1" parent="1">
+          <mxGeometry x="130" y="180" width="520" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="experiment" value="&lt;div style=&quot;font-size:23px;font-weight:700;margin-bottom:6px&quot;&gt;设计配对实验&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:1.45&quot;&gt;对齐任务、模型和初始状态&lt;br&gt;比较全量返回、固定白名单与任务感知策略&lt;/div&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#162d37;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=6;fillColor=#edf4f3;strokeColor=#527279;" vertex="1" parent="1">
+          <mxGeometry x="130" y="330" width="520" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="simulated" value="&lt;div style=&quot;font-size:23px;font-weight:700;margin-bottom:6px&quot;&gt;四类本地模拟场景&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:1.45&quot;&gt;电商、日历、消息、出行&lt;br&gt;沿多步轨迹核对原值与派生值&lt;/div&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#162d37;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=6;fillColor=#ffffff;strokeColor=#527279;" vertex="1" parent="1">
+          <mxGeometry x="20" y="487" width="340" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="public" value="&lt;div style=&quot;font-size:23px;font-weight:700;margin-bottom:6px&quot;&gt;公开基准任务&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:1.45&quot;&gt;ToolSandbox、AppWorld、AgentDojo&lt;br&gt;用各基准的原生规则验收任务&lt;/div&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#162d37;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=6;fillColor=#ffffff;strokeColor=#527279;" vertex="1" parent="1">
+          <mxGeometry x="420" y="487" width="340" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics" value="&lt;div style=&quot;font-size:23px;font-weight:700;margin-bottom:6px&quot;&gt;核对任务结果与披露成本&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:1.45&quot;&gt;对全体试次计算任务完成率&lt;br&gt;在共同成功的配对试次中比较敏感原值交付与开销&lt;/div&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#162d37;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=6;fillColor=#edf4f3;strokeColor=#527279;" vertex="1" parent="1">
+          <mxGeometry x="130" y="655" width="520" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="analysis" value="&lt;div style=&quot;font-size:23px;font-weight:700;margin-bottom:6px&quot;&gt;消融实验与失败分析&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:1.45&quot;&gt;逐项检验依赖判断、表示选择和恢复机制&lt;br&gt;标记过度披露、必要字段缺失及额外工具调用&lt;/div&gt;" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#162d37;strokeWidth=1.7;align=center;verticalAlign=middle;spacing=6;fillColor=#edf4f3;strokeColor=#527279;" vertex="1" parent="1">
+          <mxGeometry x="130" y="805" width="520" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="p_d" source="problem" target="design" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#527279;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_e" source="design" target="experiment" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#527279;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l" source="experiment" target="simulated" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#527279;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="459" />
+              <mxPoint x="190" y="459" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_r" source="experiment" target="public" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#527279;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="459" />
+              <mxPoint x="590" y="459" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_m" source="simulated" target="metrics" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#527279;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="628" />
+              <mxPoint x="260" y="628" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_m" source="public" target="metrics" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#527279;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="628" />
+              <mxPoint x="520" y="628" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_a" source="metrics" target="analysis" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#527279;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

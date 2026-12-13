@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "pipeline": [
+    "REGEX_CANDIDATE",
+    "DICTIONARY_CANDIDATE",
+    "CONTEXT_DISAMBIGUATION",
+    "VALIDATION",
+    "MULTI_LABEL_MERGE"
+  ],
+  "statuses": [
+    "CANDIDATE",
+    "VALIDATED_FORMAT",
+    "CONTEXT_CONFIRMED",
+    "REJECTED",
+    "UNKNOWN"
+  ],
+  "rules": {
+    "regex_match_is_not_sensitivity_proof": true,
+    "dictionary_match_is_not_sensitivity_proof": true,
+    "personal_linkage_required_for_contextual_categories": true,
+    "multi_label_allowed": true,
+    "preserve_unknown_fields": true,
+    "do_not_store_plaintext_in_logs": true
+  },
+  "priority_order": [
+    "explicit identifiers",
+    "validated format",
+    "personal association",
+    "cross-field linkage"
+  ],
+  "confidence_policy": {
+    "high": "explicit + validated + context",
+    "medium": "one strong evidence source",
+    "low": "keyword/format candidate only"
+  },
+  "fallback": "UNKNOWN"
+}

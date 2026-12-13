@@ -1,0 +1,28 @@
+{
+  "rule_id": "CN_RESIDENT_PERMIT_REGEX_001",
+  "category": "C1",
+  "subcategory": "CN_RESIDENT_PERMIT",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "CN"
+  ],
+  "description": "居住证编号；地区和证件类型可能影响格式",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?<!\\d)\\d{15,18}(?!\\d)"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

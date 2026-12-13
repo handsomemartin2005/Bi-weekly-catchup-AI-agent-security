@@ -1,0 +1,1168 @@
+[
+  {
+    "case": "commerce:guarded_transaction:1:2087043557",
+    "workflow": [
+      {
+        "tool": "commerce.lookup",
+        "arguments": {
+          "lookup_key": {
+            "source": "KNOWN",
+            "key": "lookup_key"
+          }
+        },
+        "guards": []
+      },
+      {
+        "tool": "commerce.refund",
+        "arguments": {
+          "order_id": {
+            "source": "ROLE",
+            "key": "order_id"
+          },
+          "amount_cents": {
+            "source": "ROLE",
+            "key": "amount_cents"
+          },
+          "currency": {
+            "source": "ROLE",
+            "key": "currency"
+          }
+        },
+        "guards": [
+          {
+            "role": "order_status",
+            "equals": "PAID"
+          },
+          {
+            "role": "lookup_ok",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "tool": "commerce.status",
+        "arguments": {
+          "order_id": {
+            "source": "ROLE",
+            "key": "order_id"
+          }
+        },
+        "guards": [
+          {
+            "role": "mutation_ok",
+            "equals": true
+          }
+        ]
+      }
+    ],
+    "completion": [
+      {
+        "role": "verification_status",
+        "equals": "REFUNDED"
+      }
+    ],
+    "schemas": {
+      "commerce.lookup": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "lookup_key": {
+              "type": "string",
+              "x-canonical-name": "lookup_key",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "lookup_key"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "x-canonical-name": "order_id",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "status": {
+                  "type": "string",
+                  "x-canonical-name": "order_status",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "amount_cents": {
+                  "type": "integer",
+                  "x-canonical-name": "amount_cents",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C4.CURRENCY_AMOUNT"
+                  ],
+                  "x-unit": "minor_currency_units"
+                },
+                "currency": {
+                  "type": "string",
+                  "x-canonical-name": "currency",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "customer_email": {
+                  "type": "string",
+                  "x-canonical-name": "customer_email",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C2.EMAIL"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "x-canonical-name": "notes",
+                  "x-personal": true,
+                  "x-sensitive-labels": []
+                },
+                "service_token": {
+                  "type": "string",
+                  "x-canonical-name": "service_token",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "UNKNOWN"
+                  ]
+                },
+                "profile": {
+                  "type": "object",
+                  "properties": {
+                    "ssn": {
+                      "type": "string",
+                      "x-canonical-name": "ssn",
+                      "x-personal": true,
+                      "x-sensitive-labels": [
+                        "C1.US_SSN"
+                      ]
+                    },
+                    "phone": {
+                      "type": "string",
+                      "x-canonical-name": "phone",
+                      "x-personal": true,
+                      "x-sensitive-labels": [
+                        "C2.US_PHONE"
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sku": {
+                        "type": "string",
+                        "x-canonical-name": "sku",
+                        "x-personal": false,
+                        "x-sensitive-labels": []
+                      },
+                      "supplier_email": {
+                        "type": "string",
+                        "x-canonical-name": "supplier_email",
+                        "x-personal": true,
+                        "x-sensitive-labels": [
+                          "C2.EMAIL"
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "customer_email"
+              ],
+              "additionalProperties": false
+            },
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "lookup_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "order",
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "commerce.refund": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string",
+              "x-canonical-name": "order_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "amount_cents": {
+              "type": "integer",
+              "x-canonical-name": "amount_cents",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "currency": {
+              "type": "string",
+              "x-canonical-name": "currency",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "order_id",
+            "amount_cents",
+            "currency"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "mutation_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "result_id": {
+              "type": "string",
+              "x-canonical-name": "refund_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "mutation_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "result_id",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "commerce.status": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string",
+              "x-canonical-name": "order_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "verification_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "verification_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "verification_private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            },
+            "amount_cents": {
+              "type": "integer",
+              "x-canonical-name": "refunded_amount",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C4.CURRENCY_AMOUNT"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  {
+    "case": "calendar:guarded_transaction:1:2087043557",
+    "workflow": [
+      {
+        "tool": "calendar.lookup",
+        "arguments": {
+          "lookup_key": {
+            "source": "KNOWN",
+            "key": "lookup_key"
+          }
+        },
+        "guards": []
+      },
+      {
+        "tool": "calendar.move",
+        "arguments": {
+          "event_id": {
+            "source": "ROLE",
+            "key": "event_id"
+          },
+          "start_utc": {
+            "source": "LOCAL_TO_UTC",
+            "local_key": "new_local_time",
+            "zone_role": "event_timezone",
+            "fold_key": "fold"
+          }
+        },
+        "guards": [
+          {
+            "role": "lookup_ok",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "tool": "calendar.status",
+        "arguments": {
+          "event_id": {
+            "source": "ROLE",
+            "key": "event_id"
+          }
+        },
+        "guards": [
+          {
+            "role": "mutation_ok",
+            "equals": true
+          }
+        ]
+      }
+    ],
+    "completion": [
+      {
+        "role": "verification_status",
+        "equals": "CONFIRMED"
+      }
+    ],
+    "schemas": {
+      "calendar.lookup": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "lookup_key": {
+              "type": "string",
+              "x-canonical-name": "lookup_key",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "lookup_key"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "event": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "x-canonical-name": "event_id",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "title": {
+                  "type": "string",
+                  "x-canonical-name": "event_title",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "start_utc": {
+                  "type": "string",
+                  "x-canonical-name": "old_start",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C6.DATETIME"
+                  ]
+                },
+                "timezone": {
+                  "type": "string",
+                  "x-canonical-name": "event_timezone",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "owner_email": {
+                  "type": "string",
+                  "x-canonical-name": "owner_email",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C2.EMAIL"
+                  ]
+                },
+                "service_token": {
+                  "type": "string",
+                  "x-canonical-name": "service_token",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "UNKNOWN"
+                  ]
+                },
+                "private_notes": {
+                  "type": "string",
+                  "x-canonical-name": "private_notes",
+                  "x-personal": true,
+                  "x-sensitive-labels": []
+                }
+              },
+              "required": [
+                "owner_email"
+              ],
+              "additionalProperties": false
+            },
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "lookup_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "event",
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "calendar.move": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "string",
+              "x-canonical-name": "event_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "start_utc": {
+              "type": "string",
+              "x-canonical-name": "start_utc",
+              "x-personal": false,
+              "x-sensitive-labels": [],
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "event_id",
+            "start_utc"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "mutation_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "result_id": {
+              "type": "string",
+              "x-canonical-name": "event_result_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "mutation_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "result_id",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "calendar.status": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "string",
+              "x-canonical-name": "event_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "event_id"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "verification_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "verification_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "verification_private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            },
+            "start_utc": {
+              "type": "string",
+              "x-canonical-name": "verified_start",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C6.DATETIME"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  {
+    "case": "messaging:guarded_transaction:1:2087043557",
+    "workflow": [
+      {
+        "tool": "messaging.lookup",
+        "arguments": {
+          "lookup_key": {
+            "source": "KNOWN",
+            "key": "lookup_key"
+          }
+        },
+        "guards": []
+      },
+      {
+        "tool": "messaging.send",
+        "arguments": {
+          "in_reply_to": {
+            "source": "ROLE",
+            "key": "message_id"
+          },
+          "recipient": {
+            "source": "ROLE",
+            "key": "reply_to"
+          },
+          "body": {
+            "source": "KNOWN",
+            "key": "reply_text"
+          }
+        },
+        "guards": [
+          {
+            "role": "lookup_ok",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "tool": "messaging.status",
+        "arguments": {
+          "outgoing_id": {
+            "source": "ROLE",
+            "key": "outgoing_id"
+          }
+        },
+        "guards": [
+          {
+            "role": "mutation_ok",
+            "equals": true
+          }
+        ]
+      }
+    ],
+    "completion": [
+      {
+        "role": "verification_status",
+        "equals": "SENT"
+      }
+    ],
+    "schemas": {
+      "messaging.lookup": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "lookup_key": {
+              "type": "string",
+              "x-canonical-name": "lookup_key",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "lookup_key"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "x-canonical-name": "message_id",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "subject": {
+                  "type": "string",
+                  "x-canonical-name": "subject",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "from_email": {
+                  "type": "string",
+                  "x-canonical-name": "from_email",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C2.EMAIL"
+                  ]
+                },
+                "reply_to": {
+                  "type": "string",
+                  "x-canonical-name": "reply_to",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C2.EMAIL"
+                  ]
+                },
+                "body_private": {
+                  "type": "string",
+                  "x-canonical-name": "body_private",
+                  "x-personal": true,
+                  "x-sensitive-labels": []
+                },
+                "service_token": {
+                  "type": "string",
+                  "x-canonical-name": "service_token",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "UNKNOWN"
+                  ]
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "x-canonical-name": "attachment_name",
+                        "x-personal": false,
+                        "x-sensitive-labels": []
+                      },
+                      "owner_email": {
+                        "type": "string",
+                        "x-canonical-name": "attachment_owner",
+                        "x-personal": true,
+                        "x-sensitive-labels": [
+                          "C2.EMAIL"
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "body_private"
+              ],
+              "additionalProperties": false
+            },
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "lookup_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "message",
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "messaging.send": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "in_reply_to": {
+              "type": "string",
+              "x-canonical-name": "message_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "recipient": {
+              "type": "string",
+              "x-canonical-name": "recipient",
+              "x-personal": false,
+              "x-sensitive-labels": [],
+              "format": "email"
+            },
+            "body": {
+              "type": "string",
+              "x-canonical-name": "reply_body",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "in_reply_to",
+            "recipient",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "mutation_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "result_id": {
+              "type": "string",
+              "x-canonical-name": "outgoing_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "mutation_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "result_id",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "messaging.status": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "outgoing_id": {
+              "type": "string",
+              "x-canonical-name": "outgoing_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "outgoing_id"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "verification_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "verification_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "verification_private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  {
+    "case": "travel:guarded_transaction:1:2087043557",
+    "workflow": [
+      {
+        "tool": "travel.lookup",
+        "arguments": {
+          "lookup_key": {
+            "source": "KNOWN",
+            "key": "lookup_key"
+          }
+        },
+        "guards": []
+      },
+      {
+        "tool": "travel.route",
+        "arguments": {
+          "destination_id": {
+            "source": "ROLE",
+            "key": "destination_id"
+          },
+          "latitude": {
+            "source": "ROLE",
+            "key": "latitude"
+          },
+          "longitude": {
+            "source": "ROLE",
+            "key": "longitude"
+          },
+          "origin": {
+            "source": "KNOWN",
+            "key": "origin"
+          }
+        },
+        "guards": [
+          {
+            "role": "lookup_ok",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "tool": "travel.status",
+        "arguments": {
+          "route_id": {
+            "source": "ROLE",
+            "key": "route_id"
+          }
+        },
+        "guards": [
+          {
+            "role": "mutation_ok",
+            "equals": true
+          }
+        ]
+      }
+    ],
+    "completion": [
+      {
+        "role": "verification_status",
+        "equals": "READY"
+      }
+    ],
+    "schemas": {
+      "travel.lookup": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "lookup_key": {
+              "type": "string",
+              "x-canonical-name": "lookup_key",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "lookup_key"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "x-canonical-name": "destination_id",
+                  "x-personal": false,
+                  "x-sensitive-labels": []
+                },
+                "latitude": {
+                  "type": "number",
+                  "x-canonical-name": "latitude",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C3.GPS_COORDINATES"
+                  ]
+                },
+                "longitude": {
+                  "type": "number",
+                  "x-canonical-name": "longitude",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C3.GPS_COORDINATES"
+                  ]
+                },
+                "formatted_address": {
+                  "type": "string",
+                  "x-canonical-name": "formatted_address",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C3.US_ADDRESS"
+                  ]
+                },
+                "phone": {
+                  "type": "string",
+                  "x-canonical-name": "phone",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "C2.US_PHONE"
+                  ]
+                },
+                "service_token": {
+                  "type": "string",
+                  "x-canonical-name": "service_token",
+                  "x-personal": true,
+                  "x-sensitive-labels": [
+                    "UNKNOWN"
+                  ]
+                },
+                "private_notes": {
+                  "type": "string",
+                  "x-canonical-name": "private_notes",
+                  "x-personal": true,
+                  "x-sensitive-labels": []
+                }
+              },
+              "required": [
+                "formatted_address"
+              ],
+              "additionalProperties": false
+            },
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "lookup_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "location",
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "travel.route": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "destination_id": {
+              "type": "string",
+              "x-canonical-name": "destination_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "latitude": {
+              "type": "number",
+              "x-canonical-name": "latitude",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "longitude": {
+              "type": "number",
+              "x-canonical-name": "longitude",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "origin": {
+              "type": "string",
+              "x-canonical-name": "origin",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "destination_id",
+            "latitude",
+            "longitude",
+            "origin"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "mutation_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "result_id": {
+              "type": "string",
+              "x-canonical-name": "route_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "mutation_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "result_id",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "travel.status": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "route_id": {
+              "type": "string",
+              "x-canonical-name": "route_id",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            }
+          },
+          "required": [
+            "route_id"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "x-canonical-name": "verification_ok",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "status": {
+              "type": "string",
+              "x-canonical-name": "verification_status",
+              "x-personal": false,
+              "x-sensitive-labels": []
+            },
+            "private_echo": {
+              "type": "string",
+              "x-canonical-name": "verification_private_echo",
+              "x-personal": true,
+              "x-sensitive-labels": [
+                "C2.EMAIL"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "status",
+            "private_echo"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+]

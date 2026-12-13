@@ -1,0 +1,21 @@
+{
+  "validators": [
+    {
+      "id": "cn_id_card_checksum",
+      "applies_to": "C1.CN_ID_CARD",
+      "algorithm": "GB 11643 weighted checksum",
+      "output": [
+        "PASS",
+        "FAIL",
+        "NOT_APPLICABLE"
+      ],
+      "note": "Also validate calendar date; format match alone is insufficient."
+    },
+    {
+      "id": "ssn_invalid_group_checks",
+      "applies_to": "C1.US_SSN",
+      "algorithm": "Reject area 000/666/900-999, group 00, serial 0000",
+      "note": "Do not query SSA; passing format checks does not prove issuance."
+    }
+  ]
+}

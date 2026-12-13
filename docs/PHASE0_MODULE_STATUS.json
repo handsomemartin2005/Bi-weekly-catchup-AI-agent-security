@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-17",
+  "engineering_version": "0.1.0",
+  "contract_version": "1.0.0-design.2",
+  "phase0": "G0_PASS",
+  "phase1_to_phase5": "NOT_STARTED",
+  "modules": {
+    "M1": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "PARTIAL_SOURCE_LOADER_AND_CONTRACTS",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null,
+      "phase0_loader_test_status": "PASS"
+    },
+    "M2": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M3": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M4": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M5": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M6": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M7": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M8": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M9": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M10": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": null
+    },
+    "M11": {
+      "design": "BASELINE_DEFINED",
+      "implementation": "CONTRACTS_ONLY",
+      "module_algorithm_test_status": "NOT_RUN",
+      "contract_test_status": "PASS",
+      "experimentally_validated": false,
+      "actual_m9_evidence_integrated": false
+    }
+  },
+  "phase0_test_counts_by_file": {
+    "test_cli": 9,
+    "test_common": 6,
+    "test_contracts": 162,
+    "test_dictionary": 4,
+    "test_parsing": 20,
+    "test_source_validation": 19
+  },
+  "actual_m9_runs": 0,
+  "experiments_run": false
+}

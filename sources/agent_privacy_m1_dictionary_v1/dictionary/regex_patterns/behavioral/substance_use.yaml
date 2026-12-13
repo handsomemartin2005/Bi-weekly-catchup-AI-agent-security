@@ -1,0 +1,26 @@
+{
+  "rule_id": "SUBSTANCE_USE_REGEX_001",
+  "category": "C8",
+  "subcategory": "SUBSTANCE_USE",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "酒精、烟草及其他物质使用",
+  "detection_mode": "candidate_match",
+  "patterns": [],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

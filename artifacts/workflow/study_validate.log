@@ -1,0 +1,1 @@
+{"cases": 96, "dataset_hash": "222a31934b02d6cc05efed73c912abf1233177af3d4659c38447c4a0b08b9466", "families": 60, "formal_experiments_run": false, "generator_version": "synthetic-families-v1", "splits": {"calibration": 24, "development": 24, "test": 48}, "status": "PASS", "synthetic_only": true}

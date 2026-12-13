@@ -1,0 +1,28 @@
+{
+  "dictionary_id": "ICD_CODES_DICT_001",
+  "category": "C5",
+  "subcategory": "ICD_CODES",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "ICD疾病编码相关词汇与别名；词项仅作为候选证据。",
+  "terms": [],
+  "normalization": {
+    "casefold": true,
+    "unicode_nfkc": true,
+    "trim_whitespace": true
+  },
+  "matching": {
+    "boundary_aware": true,
+    "exact_or_phrase": true
+  },
+  "enabled": true,
+  "notes": [
+    "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+    "Extend with domain-specific lexicons and locale variants."
+  ]
+}

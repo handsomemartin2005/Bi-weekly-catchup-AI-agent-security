@@ -1,0 +1,107 @@
+{
+  "registry_version": "validators-0.1.0",
+  "implementation_module": "agent_privacy.detection.validators",
+  "implementation_sha256": "9e23242acd8190b544302f4c620f9873a067c717ef48bac63c7afed980df496a",
+  "scope": "RUNTIME_OVERLAY_STATIC_PIPELINE_UNCHANGED",
+  "validators": [
+    {
+      "validator_id": "aba_routing_checksum",
+      "definition_file": "validators/financial_validators.yaml",
+      "definition_sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "calendar_date_parse",
+      "definition_file": null,
+      "definition_sha256": null,
+      "definition_version": null,
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "cn_id_card_checksum",
+      "definition_file": "validators/identity_validators.yaml",
+      "definition_sha256": "432afc9050dbb15b8dab8ff71be2a7575d2cbed1193e3c27f2d2db4a1183bc0a",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "iban_country_length",
+      "definition_file": null,
+      "definition_sha256": null,
+      "definition_version": null,
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "iban_mod97",
+      "definition_file": "validators/financial_validators.yaml",
+      "definition_sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "icd_version_lookup",
+      "definition_file": "validators/medical_validators.yaml",
+      "definition_sha256": "498f2f415012d0df38ae57fac926d2dfbf1ff2dc21eaf95cbdcb003bdc38714d",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "RESOURCE_UNAVAILABLE",
+      "required_resource": "LICENSED_VERSIONED_ICD_TABLE"
+    },
+    {
+      "validator_id": "ipaddress_parse_and_range_check",
+      "definition_file": "validators/location_validators.yaml",
+      "definition_sha256": "7a734476ae8e8dbd34a6ff092eb329bfeb8c9bc48fa65cf8658ba845665eb8c9",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "latitude_longitude_range",
+      "definition_file": "validators/location_validators.yaml",
+      "definition_sha256": "7a734476ae8e8dbd34a6ff092eb329bfeb8c9bc48fa65cf8658ba845665eb8c9",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "luhn_optional_candidate_check",
+      "definition_file": "validators/financial_validators.yaml",
+      "definition_sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "ssn_invalid_group_checks",
+      "definition_file": "validators/identity_validators.yaml",
+      "definition_sha256": "432afc9050dbb15b8dab8ff71be2a7575d2cbed1193e3c27f2d2db4a1183bc0a",
+      "definition_version": "1.0.0",
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    },
+    {
+      "validator_id": "valid_calendar_date",
+      "definition_file": null,
+      "definition_sha256": null,
+      "definition_version": null,
+      "implementation_version": "validators-0.1.0",
+      "availability": "IMPLEMENTED",
+      "required_resource": null
+    }
+  ]
+}

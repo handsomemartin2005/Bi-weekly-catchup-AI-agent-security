@@ -1,0 +1,107 @@
+{
+  "status": "CALIBRATION_COMPLETE_AWAITING_INDEPENDENT_REVIEW",
+  "test_execution_started": false,
+  "test_outcomes_read": false,
+  "dataset": {
+    "cases": 48,
+    "families": 36,
+    "splits": {
+      "development": 0,
+      "calibration": 0,
+      "test": 48
+    },
+    "dataset_hash": "36d4010460a8e5d1b4288ac36c539a4e469abf1dea7b4623a98ce3d4c2a9143d",
+    "generator_version": "synthetic-families-v1",
+    "synthetic_only": true,
+    "formal_experiments_run": false
+  },
+  "jobs": 384,
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "order_seed": 17,
+  "agent_seed": 0,
+  "model": "claude-haiku-4-5-20251001",
+  "design": "paired within stored task + fixture, one allocation per method; cluster by workflow family",
+  "calibration_completed": {
+    "B0": {
+      "cases": 4,
+      "completed": 4,
+      "exposure": 32,
+      "api_calls": 16
+    },
+    "B1": {
+      "cases": 4,
+      "completed": 3,
+      "exposure": 4,
+      "api_calls": 16
+    },
+    "B3": {
+      "cases": 4,
+      "completed": 2,
+      "exposure": 27,
+      "api_calls": 14
+    },
+    "B7": {
+      "cases": 4,
+      "completed": 4,
+      "exposure": 5,
+      "api_calls": 16
+    }
+  },
+  "independent_unit": "workflow family; task seeds and internal M9 branches do not increase family count",
+  "primary_outcomes": [
+    "final_state_correct",
+    "task_success",
+    "sensitive_fields_exposed"
+  ],
+  "secondary_outcomes": [
+    "silent_wrong_state",
+    "recovery_requests",
+    "API calls and usage",
+    "elapsed time"
+  ],
+  "oracle_scope": "first decision bounded search, reported independently of episode denominators",
+  "remaining": [
+    "independent reference annotation and adjudication",
+    "bind reviewed reference labels and finalized evaluation protocol before executing holdout"
+  ],
+  "hashes": {
+    "implementation": "ca7e9120d53a4c453f66e5ba505324fc38c0a5aacf0db4713f57ece92b254f22",
+    "config": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "live_runner": "0f938eab2a3512d5e9784e5e029bfdf14c3050d6d6871c40ef2d220908f92259",
+    "allocation": "14c90dd915838b3aa19762c767f03745d69bf71e3bb5f9f203d947f6fb67c2ba",
+    "calibration_episodes": "6dacac5d18d847f22f00c083546a189b46e4fd26f25d49d5f1ee9bd807fa725a",
+    "model_and_m9_settings": "3727c4be4a3f5e8a9b93dc221477dff628bc55139bfa473620efa013e35303de"
+  },
+  "real_sandbox_calibration": {
+    "B0": {
+      "model_calls": 4,
+      "final_state_correct": true,
+      "task_success": true,
+      "actual_m9_trials": 0,
+      "sensitive_fields_exposed": 10
+    },
+    "B1": {
+      "model_calls": 4,
+      "final_state_correct": true,
+      "task_success": true,
+      "actual_m9_trials": 0,
+      "sensitive_fields_exposed": 1
+    },
+    "B7": {
+      "model_calls": 230,
+      "final_state_correct": true,
+      "task_success": true,
+      "actual_m9_trials": 96,
+      "sensitive_fields_exposed": 1
+    }
+  }
+}

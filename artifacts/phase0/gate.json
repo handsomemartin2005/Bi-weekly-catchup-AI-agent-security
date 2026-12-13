@@ -1,0 +1,357 @@
+{
+  "engineering_version": "0.1.0",
+  "contract_version": "1.0.0-design.2",
+  "phase": "Phase 0",
+  "gate": "G0",
+  "status": "PASS",
+  "started_at_utc": "2026-11-17T12:04:44.181457+00:00",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "checks": [
+    {
+      "check": "lock_check",
+      "status": "PASS"
+    },
+    {
+      "check": "native_schema_parity",
+      "status": "PASS"
+    },
+    {
+      "check": "source_lock_composition_and_validator_readiness",
+      "status": "PASS"
+    },
+    {
+      "check": "pytest",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime_lock_export",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_build",
+      "status": "PASS"
+    },
+    {
+      "check": "clean_wheel_environment",
+      "status": "PASS"
+    },
+    {
+      "check": "locked_runtime_install",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_install",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_import_outside_workspace",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_cli_outside_workspace",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_schema_parity",
+      "status": "PASS"
+    },
+    {
+      "check": "original_sources_postcheck",
+      "status": "PASS"
+    }
+  ],
+  "runtime_modules": {
+    "M1_detector": "NOT_STARTED",
+    "M2_normalizer": "NOT_STARTED",
+    "Broker": "NOT_STARTED",
+    "M11_solver": "NOT_STARTED",
+    "M9": "NOT_STARTED"
+  },
+  "actual_m9_runs": 0,
+  "experiments_run": false,
+  "schema": {
+    "base_models": 82,
+    "typed_and_base_models": 97,
+    "schema_definitions": 98,
+    "reviewed_schema_unchanged": true
+  },
+  "static_sources": {
+    "schema_version": "1.0.0-design.2",
+    "rule_version": "1.0.0",
+    "composition_version": "1.0.0-composition.1",
+    "status": "PASS_WITH_LIMITATIONS",
+    "scope": "PHASE0_STATIC_SOURCE_VALIDATION",
+    "source_files_verified": 323,
+    "source_bytes_verified": 404948,
+    "yaml_files_parsed": 318,
+    "categories": 9,
+    "subcategories": 101,
+    "regex_files": 101,
+    "dictionary_files": 101,
+    "context_files": 101,
+    "regex_patterns_compiled": 37,
+    "cross_category_files": 8,
+    "validator_definition_files": 4,
+    "registered_validator_ids": 11,
+    "unresolved_definition_ids": [
+      "calendar_date_parse",
+      "iban_country_length",
+      "valid_calendar_date"
+    ],
+    "unavailable_implementation_ids": [
+      "aba_routing_checksum",
+      "calendar_date_parse",
+      "cn_id_card_checksum",
+      "iban_country_length",
+      "iban_mod97",
+      "icd_version_lookup",
+      "ipaddress_parse_and_range_check",
+      "latitude_longitude_range",
+      "luhn_optional_candidate_check",
+      "ssn_invalid_group_checks",
+      "valid_calendar_date"
+    ],
+    "missing_validator_behavior": {
+      "result": "UNAVAILABLE",
+      "validation_status": "UNKNOWN",
+      "candidate_status": "CANDIDATE",
+      "may_pass": false
+    },
+    "policy_cases_present": 6,
+    "policy_cases_executed": 0,
+    "detection_pipeline_executed": false,
+    "runtime_release_available": false,
+    "experiments_run": false
+  },
+  "tests": {
+    "tests": 220,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 220,
+    "junit": "artifacts/phase0/pytest.xml"
+  },
+  "wheel": {
+    "filename": "agent_privacy-0.1.0-py3-none-any.whl",
+    "sha256": "0bc00407ebf2eb7b2de88f714bfc1b1281131afb9908f8abcf55bb6d815eff31",
+    "clean_environment_install": "PASS",
+    "outside_workspace_import": "PASS",
+    "source_assets": "EXPLICIT_PROJECT_ROOT_REQUIRED"
+  },
+  "environment": {
+    "isolated_venv": true,
+    "installed_distributions": {
+      "PyYAML": "6.0.3",
+      "Pygments": "2.21.0",
+      "agent-privacy": "0.1.0",
+      "annotated-types": "0.8.0",
+      "attrs": "26.1.0",
+      "colorama": "0.4.6",
+      "hatchling": "1.33.0",
+      "iniconfig": "2.3.1",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "packaging": "26.3",
+      "pathspec": "1.1.1",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.1",
+      "pydantic_core": "2.50.1",
+      "pytest": "8.4.2",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "tomlkit": "0.15.2",
+      "trove-classifiers": "2026.9.21.13",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0"
+    }
+  },
+  "known_limitations": [
+    "Three source validator definitions remain unresolved; no validator implementations are claimed.",
+    "M1 detection/context disambiguation and the six policy detection cases have not run.",
+    "Core contract tests do not implement or experimentally validate M1-M11.",
+    "Broker isolation/no-bypass and actual M9 sufficiency require later phase gates."
+  ],
+  "input_hashes": {
+    "pyproject.toml": "ea3f282523718b86152be3dd4f405f1ac4153f622c5fa38416d2da75e45d7486",
+    "uv.lock": "17ababa7ab9fb9691ee537fc3083cfa4f2c6cced39edf652f2f601b59717ae6d",
+    "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+    "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+    "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+    "agent_privacy/__init__.py": "67d47f291f0c4650361d837d06bf0cbbd7123e738642c392badd694dcb5fcf9e",
+    "agent_privacy/__main__.py": "7435dec291235e8582d96fe3500db72460f65bca0a11699b4ccfaba4cc9f6ae7",
+    "agent_privacy/cli.py": "0e23ade6f30acdbf90b09a8d8a3b1a6050e0eaf2f140cb52996cb5c416e0cdb0",
+    "agent_privacy/common/__init__.py": "289953fdc37e1d0a7be9d3e20d68ec2e177b8f19dde3ab1bd73908cb0391f9a5",
+    "agent_privacy/common/errors.py": "c76e733674762b6ba1f5002094a1fd9600d6b994de5deef4303bda3055ec5a3f",
+    "agent_privacy/common/ids.py": "bdae5756430ca7c2314d589cb58f6662848fa30d967ce5465ceff24f5462e272",
+    "agent_privacy/common/versions.py": "97cd3d9ea333969a4a112890ffa60a4fd4d8d301fe6df32eb6e48d0b2237d73a",
+    "agent_privacy/dictionary/__init__.py": "dec613bfa8a2e70c4ad222d648acdedf5f9c9c519a276b790898ce32654c6e38",
+    "agent_privacy/dictionary/loader.py": "eb7bd6c68d7fa19f02837539abd5f465dbd0966a19fbd4ba756f537b8206d1b4",
+    "agent_privacy/dictionary/parsing.py": "4c5d83e76ca394af82311f4685d095f1bbfb0f64637acc95ef4ee44eaa4d631b",
+    "agent_privacy/dictionary/resolution.py": "2cb34c23dde35c189333932d5b5b0d8900fc7e4ba98d25f29b2828d0e8822ed2",
+    "agent_privacy/dictionary/source_models.py": "2ae8e6bdeb84dd379506168471af58c1aa23ad9c77000d9ea8c50db903533f77",
+    "agent_privacy/schemas/__init__.py": "dc45de782121688866804cfa9171cc5aa96775f14a0238fb46a53fc93c5031cf",
+    "agent_privacy/schemas/export.py": "3e3ecf86f855abbd073c2112253f0ecd2d2f3793f204d8e3f814c460f4ed4653",
+    "agent_privacy/schemas/models.py": "bf9190da4fd0ffadee5d88b392e227dee360aab10c3514e1ced842f55073e4d7",
+    "agent_privacy/schemas/registry.py": "b86531cc76b86fd8486eae92430962c65884603edf179abd5376f793d3f39ed2",
+    "agent_privacy/schemas/validation.py": "726bbba9d0aa1c9ffc01dfc8fd0904c869c87246821be493121d8da645899eeb",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/conftest.py": "abb30c03a189bf566bb6ec28a2521690b2409c2fb144af852a61b0dd536b0cfb",
+    "tests/integration/test_cli.py": "9819b4270ca5b2e1e98495f11afb6fa1bdd1af5b663bda3aab88a8a88c07e59b",
+    "tests/security/test_source_validation.py": "fbd8f0797000e7561b68be119b233d2d0f8cf011b7f40ba3ee28906b9570a6ab",
+    "tests/unit/test_common.py": "6a4d1ce3f4cec800f88ea07331c7dc31e1fac29c56b2d579f8d702ebedc02119",
+    "tests/unit/test_contracts.py": "e5614d4b1f70609263c44a044ca232aa59ac55f95a9298665d3c34d2babcd944",
+    "tests/unit/test_dictionary.py": "5b3547f63719e46ea074db0ddb6eb5bc4157e65d2e2948720f1235c123ecb9c1",
+    "tests/unit/test_parsing.py": "8a709e4ada466e56ba87e7ce7b9cb0500b5155d3b96bd90e1583e9e64655bbd2",
+    "tests/fixtures/contract_cases.json": "bdcbbada5ac39c585caec56aaa2faf2155c8257ff8df8ff5064d6d6f6ea7eb46",
+    "scripts/run_phase0_gate.py": "c046b0ade74ac3312c696848b7a555437a83cfcd7d1890a05fe1033bcb4959d1"
+  },
+  "commands": [
+    {
+      "check": "lock_check",
+      "command": [
+        "uv",
+        "--cache-dir",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache",
+        "--offline",
+        "lock",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.766
+    },
+    {
+      "check": "pytest",
+      "command": [
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "tests/integration",
+        "tests/security",
+        "-q",
+        "--junitxml=D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\artifacts\\phase0\\pytest.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 24.39
+    },
+    {
+      "check": "runtime_lock_export",
+      "command": [
+        "uv",
+        "--cache-dir",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache",
+        "export",
+        "--frozen",
+        "--no-dev",
+        "--no-emit-project",
+        "--format",
+        "requirements.txt",
+        "--output-file",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\artifacts\\phase0\\requirements-runtime.lock"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.031
+    },
+    {
+      "check": "wheel_build",
+      "command": [
+        "uv",
+        "--cache-dir",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache",
+        "build",
+        "--wheel",
+        "--no-build-isolation",
+        "--out-dir",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\artifacts\\phase0\\wheels"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.297
+    },
+    {
+      "check": "clean_wheel_environment",
+      "command": [
+        "uv",
+        "--cache-dir",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache",
+        "venv",
+        "--python",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.venv\\Scripts\\python.exe",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache\\phase0-wheel-esugmm0k\\venv"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.032
+    },
+    {
+      "check": "locked_runtime_install",
+      "command": [
+        "uv",
+        "--cache-dir",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache",
+        "pip",
+        "sync",
+        "--offline",
+        "--require-hashes",
+        "--python",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache\\phase0-wheel-esugmm0k\\venv\\Scripts\\python.exe",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\artifacts\\phase0\\requirements-runtime.lock"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.265
+    },
+    {
+      "check": "wheel_install",
+      "command": [
+        "uv",
+        "--cache-dir",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--python",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache\\phase0-wheel-esugmm0k\\venv\\Scripts\\python.exe",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\artifacts\\phase0\\wheels\\agent_privacy-0.1.0-py3-none-any.whl"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.094
+    },
+    {
+      "check": "wheel_import_outside_workspace",
+      "command": [
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache\\phase0-wheel-esugmm0k\\venv\\Scripts\\python.exe",
+        "-c",
+        "import pathlib,sys,agent_privacy; assert pathlib.Path(agent_privacy.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix)); print(agent_privacy.__version__)"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.047
+    },
+    {
+      "check": "wheel_cli_outside_workspace",
+      "command": [
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache\\phase0-wheel-esugmm0k\\venv\\Scripts\\python.exe",
+        "-m",
+        "agent_privacy",
+        "validate-sources",
+        "--project-root",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.265
+    },
+    {
+      "check": "wheel_schema_parity",
+      "command": [
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\.uv-cache\\phase0-wheel-esugmm0k\\venv\\Scripts\\python.exe",
+        "-m",
+        "agent_privacy",
+        "check-schemas",
+        "--schema",
+        "D:\\PyCharmPojects\\AI_Agent_Privacy_Research_Workspace\\DATA_SCHEMA\\agent_privacy.schema.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.625
+    }
+  ],
+  "finished_at_utc": "2026-11-17T12:05:14.200690+00:00"
+}

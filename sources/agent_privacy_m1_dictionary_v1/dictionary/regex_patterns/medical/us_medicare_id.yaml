@@ -1,0 +1,28 @@
+{
+  "rule_id": "US_MEDICARE_ID_REGEX_001",
+  "category": "C5",
+  "subcategory": "US_MEDICARE_ID",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "US"
+  ],
+  "description": "MBI 规则；排除易混淆字符",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "\\b[1-9AC-HJ-NP-RT-Y]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}\\b"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

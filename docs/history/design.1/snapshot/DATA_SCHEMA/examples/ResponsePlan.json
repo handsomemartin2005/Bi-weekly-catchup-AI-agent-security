@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0-design.1",
+  "rule_version": "design_example",
+  "contract_version": "design_example",
+  "graph_version": "design_example",
+  "model_version": "design_example",
+  "policy_version": "design_example",
+  "plan_id": "d589154e-0b42-559b-b47e-2a855a87247c",
+  "response_id": "78d86af5-3e84-589f-baab-d729cb22e34c",
+  "mission_id": "5d042734-435a-5850-8318-6ed1ef0ea46c",
+  "tool_call_id": "design_example",
+  "plan_version": "design_example",
+  "field_decisions": [],
+  "group_decisions": [],
+  "withheld_paths": [],
+  "confidence": 0.5,
+  "assurance": "EMPIRICAL_LCB",
+  "reason_codes": [
+    "DESIGN_EXAMPLE"
+  ],
+  "recovery_policy": {
+    "enabled": true,
+    "policy_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "budget_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "permitted_field_ids": [],
+    "permitted_representations": [],
+    "purpose_codes": []
+  },
+  "continuation_token_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "source_map_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "privacy_cost": 0.5,
+  "recovery_cost": 0.5,
+  "sufficiency_evidence_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "combination_id": "70a0c992-9280-5c68-9458-1869592fc3eb",
+  "context_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "budget_revision": 1
+}

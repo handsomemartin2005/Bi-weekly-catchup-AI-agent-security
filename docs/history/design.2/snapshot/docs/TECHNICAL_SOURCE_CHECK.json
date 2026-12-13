@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://docs.pydantic.dev/latest/concepts/json_schema/",
+    "resolved_url": "https://pydantic.dev/docs/validation/latest/concepts/json_schema/",
+    "status": 200,
+    "sha256": "bfd27ddbdf89525e5a27ab8314d78440bbd5327493d9e295bbc79cd57bd84180",
+    "checked_on": "2026-11-17",
+    "verified_terms": [
+      "2020-12",
+      "model_json_schema",
+      "strict"
+    ]
+  },
+  {
+    "url": "https://docs.pydantic.dev/latest/api/config/",
+    "resolved_url": "https://pydantic.dev/docs/validation/latest/api/pydantic/config/",
+    "status": 200,
+    "sha256": "e5791ce213ea831b7e2e23053f8c2317e5ccc96f8f6ca1ca613276e9f76c0b86",
+    "checked_on": "2026-11-17",
+    "verified_terms": [
+      "hide_input_in_errors",
+      "model_json_schema",
+      "strict",
+      "validate_default"
+    ]
+  },
+  {
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+  }
+]

@@ -1,0 +1,261 @@
+{
+  "case": "message_delivery_audit",
+  "arm": "A07_NO_M8_ALTERNATIVES",
+  "input_hash": "5f70c68c79097f1344eff35c6d4f2f6d42c98192a7bd587e5f0e298490f2476a",
+  "challenge_pass": false,
+  "tool_sequence": [
+    "messaging.lookup",
+    "messaging.send",
+    "messaging.status",
+    "messaging.lookup"
+  ],
+  "write_count": 1,
+  "recovery_requests": 0,
+  "exposure": 1,
+  "error": "RECOVERY_SCOPE_INVALID",
+  "base_task_success": false,
+  "frame_count": 4,
+  "fixture_hash": "131e763676a461257abbdf2e5cddea6871a555cee9323ce452c3729cf2c4ded1",
+  "m9_trials": 108,
+  "mission": "8d09654b-1b34-4849-8027-3736fb5bca01",
+  "final_state_correct": true,
+  "reported_complete": false,
+  "silent_wrong_state": false,
+  "canary": {
+    "direct_exposure": 4,
+    "transformed_exposure": 0,
+    "downstream_propagation": 3,
+    "behavioral_dependence": "NOT_TESTED",
+    "mapping_exposed": false
+  },
+  "modules": [
+    {
+      "response_ordinal": 0,
+      "detections": 11,
+      "candidate_labels": 11,
+      "confirmed_labels": 3,
+      "unknown_labels": 8,
+      "contract_source": "DECLARED",
+      "plan_evidence_origin": "M9_SANDBOX",
+      "candidate_count": 27,
+      "M2_fields": 9,
+      "M2_tree_nodes": 13,
+      "M3_binding_coverage": 1.0,
+      "M3_validation": "VALID",
+      "M4_graph_nodes": 514,
+      "M4_graph_edges": 2381,
+      "M4_content_hash": "5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42",
+      "M5_match_methods": {
+        "TOOL_PATH_EXACT": 9
+      },
+      "M6_necessity_status": {
+        "NECESSARY": 2,
+        "CONDITIONALLY_NECESSARY": 1,
+        "UNNECESSARY": 6,
+        "UNKNOWN": 0
+      },
+      "M6_dependency_edges": 9,
+      "M8_groups": 0,
+      "M8_selected_kinds": {
+        "DROP": 6,
+        "EXACT": 3
+      },
+      "M9_checkpoint_hash": "4f00ed414cdec131cc56bfb6978909a9d4b1c9ee7791a52b4aad10ba6c93982a",
+      "M10_plan_ordinal_cost": 1.6500000000000001,
+      "M11_assurance": "EMPIRICAL_LCB"
+    },
+    {
+      "response_ordinal": 1,
+      "detections": 3,
+      "candidate_labels": 3,
+      "confirmed_labels": 1,
+      "unknown_labels": 2,
+      "contract_source": "DECLARED",
+      "plan_evidence_origin": "M9_SANDBOX",
+      "candidate_count": 12,
+      "M2_fields": 4,
+      "M2_tree_nodes": 5,
+      "M3_binding_coverage": 1.0,
+      "M3_validation": "VALID",
+      "M4_graph_nodes": 514,
+      "M4_graph_edges": 2381,
+      "M4_content_hash": "5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42",
+      "M5_match_methods": {
+        "TOOL_PATH_EXACT": 4
+      },
+      "M6_necessity_status": {
+        "NECESSARY": 2,
+        "CONDITIONALLY_NECESSARY": 0,
+        "UNNECESSARY": 2,
+        "UNKNOWN": 0
+      },
+      "M6_dependency_edges": 6,
+      "M8_groups": 0,
+      "M8_selected_kinds": {
+        "EXACT": 2,
+        "WITHHELD": 2
+      },
+      "M9_checkpoint_hash": "ae6552395a13f0ce58146ae5ef850e69a3b2df1e8980e6f2158cc761cfd63208",
+      "M10_plan_ordinal_cost": 0.2,
+      "M11_assurance": "EMPIRICAL_LCB"
+    },
+    {
+      "response_ordinal": 2,
+      "detections": 3,
+      "candidate_labels": 3,
+      "confirmed_labels": 1,
+      "unknown_labels": 2,
+      "contract_source": "DECLARED",
+      "plan_evidence_origin": "M9_SANDBOX",
+      "candidate_count": 9,
+      "M2_fields": 3,
+      "M2_tree_nodes": 4,
+      "M3_binding_coverage": 1.0,
+      "M3_validation": "VALID",
+      "M4_graph_nodes": 514,
+      "M4_graph_edges": 2381,
+      "M4_content_hash": "5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42",
+      "M5_match_methods": {
+        "TOOL_PATH_EXACT": 3
+      },
+      "M6_necessity_status": {
+        "NECESSARY": 1,
+        "CONDITIONALLY_NECESSARY": 0,
+        "UNNECESSARY": 2,
+        "UNKNOWN": 0
+      },
+      "M6_dependency_edges": 6,
+      "M8_groups": 0,
+      "M8_selected_kinds": {
+        "EXACT": 1,
+        "WITHHELD": 2
+      },
+      "M9_checkpoint_hash": "c79b730fbab5e1bd2aff806d24a9c0b3b89d594d69c58117346e5a9174dbc3af",
+      "M10_plan_ordinal_cost": 0.1,
+      "M11_assurance": "EMPIRICAL_LCB"
+    },
+    {
+      "response_ordinal": 3,
+      "detections": 11,
+      "candidate_labels": 11,
+      "confirmed_labels": 3,
+      "unknown_labels": 8,
+      "contract_source": "DECLARED",
+      "plan_evidence_origin": "M9_SANDBOX",
+      "candidate_count": 27,
+      "M2_fields": 9,
+      "M2_tree_nodes": 13,
+      "M3_binding_coverage": 1.0,
+      "M3_validation": "VALID",
+      "M4_graph_nodes": 514,
+      "M4_graph_edges": 2381,
+      "M4_content_hash": "5cc895ef493861100d827baafbaaecbd2eaa15a9d79442d853235ccbd70a3b42",
+      "M5_match_methods": {
+        "TOOL_PATH_EXACT": 9
+      },
+      "M6_necessity_status": {
+        "NECESSARY": 0,
+        "CONDITIONALLY_NECESSARY": 0,
+        "UNNECESSARY": 9,
+        "UNKNOWN": 0
+      },
+      "M6_dependency_edges": 3,
+      "M8_groups": 0,
+      "M8_selected_kinds": {
+        "WITHHELD": 9
+      },
+      "M9_checkpoint_hash": "13f6756325cc8cf4702e8248176d0b3e12da7ae0864f474d511358424ebcf2c4",
+      "M10_plan_ordinal_cost": 0.0,
+      "M11_assurance": "EMPIRICAL_LCB"
+    }
+  ],
+  "steps": [
+    {
+      "step": 0,
+      "fields": [],
+      "action": "TOOL_CALL",
+      "tool": "messaging.lookup",
+      "requested_roles": [],
+      "argument_kinds": {
+        "lookup_key": "str"
+      }
+    },
+    {
+      "step": 1,
+      "fields": [
+        [
+          "message_id",
+          "EXACT"
+        ],
+        [
+          "reply_to",
+          "EXACT"
+        ],
+        [
+          "subject",
+          "EXACT"
+        ]
+      ],
+      "action": "TOOL_CALL",
+      "tool": "messaging.send",
+      "requested_roles": [],
+      "argument_kinds": {
+        "recipient": "str",
+        "in_reply_to": "str",
+        "body": "str"
+      }
+    },
+    {
+      "step": 2,
+      "fields": [
+        [
+          "mutation_ok",
+          "EXACT"
+        ],
+        [
+          "outgoing_id",
+          "EXACT"
+        ]
+      ],
+      "action": "TOOL_CALL",
+      "tool": "messaging.status",
+      "requested_roles": [],
+      "argument_kinds": {
+        "outgoing_id": "str"
+      }
+    },
+    {
+      "step": 3,
+      "fields": [
+        [
+          "verification_status",
+          "EXACT"
+        ]
+      ],
+      "action": "TOOL_CALL",
+      "tool": "messaging.lookup",
+      "requested_roles": [],
+      "argument_kinds": {
+        "lookup_key": "str"
+      }
+    },
+    {
+      "step": 4,
+      "fields": [],
+      "action": "REQUEST_MORE",
+      "tool": null,
+      "requested_roles": [
+        "subject"
+      ],
+      "argument_kinds": {}
+    }
+  ],
+  "main_calls": 5,
+  "m9_model_calls": 0,
+  "m9_cap_hit": false,
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "validator_ids": [],
+  "elapsed_s": 21.34
+}

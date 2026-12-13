@@ -1,0 +1,29 @@
+{
+  "rule_id": "DURATION_REGEX_001",
+  "category": "C6",
+  "subcategory": "DURATION",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "时长表达；需个人活动关联",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?i)\\b\\d+(?:\\.\\d+)?\\s?(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\\b",
+    "\\d+(?:秒|分钟|小时|天|周|个月|年)"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "low",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

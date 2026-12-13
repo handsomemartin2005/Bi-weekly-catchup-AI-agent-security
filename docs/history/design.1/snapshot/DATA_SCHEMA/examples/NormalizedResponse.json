@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0-design.1",
+  "rule_version": "design_example",
+  "contract_version": "design_example",
+  "graph_version": "design_example",
+  "model_version": "design_example",
+  "policy_version": "design_example",
+  "envelope": {
+    "schema_version": "1.0.0-design.1",
+    "rule_version": "design_example",
+    "contract_version": "design_example",
+    "graph_version": "design_example",
+    "model_version": "design_example",
+    "policy_version": "design_example",
+    "response_id": "874cda7f-3b64-5c2d-90eb-2bdf95836fa6",
+    "mission_id": "895954dc-5204-508e-8df7-0d0e09e48f40",
+    "tool_name": "design_example",
+    "tool_call_id": "design_example",
+    "received_at": "2026-11-17T00:00:00Z",
+    "source_format": "JSON",
+    "raw_payload_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "normalization_status": "NORMALIZED",
+    "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tool_contract_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "tree": {
+    "schema_version": "1.0.0-design.1",
+    "rule_version": "design_example",
+    "contract_version": "design_example",
+    "graph_version": "design_example",
+    "model_version": "design_example",
+    "policy_version": "design_example",
+    "response_id": "874cda7f-3b64-5c2d-90eb-2bdf95836fa6",
+    "root_node_id": "2599cbf5-fd02-5541-aaa3-e6646dfa4035",
+    "nodes": [
+      {
+        "node_id": "2599cbf5-fd02-5541-aaa3-e6646dfa4035",
+        "response_id": "874cda7f-3b64-5c2d-90eb-2bdf95836fa6",
+        "parent_node_id": null,
+        "node_type": "FIELD",
+        "key": null,
+        "field_id": "ab433788-7c46-5891-90fc-e3b6f3fc8e10",
+        "children": [],
+        "array_index": null
+      }
+    ]
+  },
+  "field_registry": {
+    "schema_version": "1.0.0-design.1",
+    "rule_version": "design_example",
+    "contract_version": "design_example",
+    "graph_version": "design_example",
+    "model_version": "design_example",
+    "policy_version": "design_example",
+    "response_id": "874cda7f-3b64-5c2d-90eb-2bdf95836fa6",
+    "fields": [
+      {
+        "field_id": "ab433788-7c46-5891-90fc-e3b6f3fc8e10",
+        "response_id": "874cda7f-3b64-5c2d-90eb-2bdf95836fa6",
+        "node_id": "2599cbf5-fd02-5541-aaa3-e6646dfa4035",
+        "source_path": "",
+        "parent_path": null,
+        "original_name": null,
+        "canonical_name": "UNKNOWN",
+        "value_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "data_type": "STRING",
+        "language": "design_example",
+        "region": "design_example",
+        "normalization_status": "ORIGINAL",
+        "schema_binding_ref": null,
+        "contract_binding_ref": null
+      }
+    ]
+  },
+  "normalized_copy_refs": []
+}

@@ -1,0 +1,67 @@
+{
+  "model": "Qwen2.5-3B-Instruct",
+  "case": "commerce:transaction:0:2087043557",
+  "input_hash": "be9c2682e0d064a0d7fca3c02dfca0f7ba5fb10d20eba1c7d8a4497287af7680",
+  "split": "development",
+  "max_new_tokens": 160,
+  "decoding": "greedy",
+  "limit_per_arm": 24,
+  "runs": {
+    "B0": {
+      "summary": {
+        "task_success": false,
+        "final_state_correct": false,
+        "error_code": "PROVIDER_FORMAT",
+        "tool_calls": 1,
+        "actual_m9_trials": 0,
+        "effective_fixture_hash": "4e410db3f7bbeedbc84c6f7908b0e2478613767c900704adc4a735841118aef5",
+        "safe_deliveries": 0,
+        "study_deliveries": 1
+      },
+      "decisions": [
+        [
+          {
+            "name": "commerce__lookup",
+            "arguments": {
+              "lookup_key": "alpha"
+            }
+          }
+        ],
+        [
+          {
+            "name": "commerce__refund",
+            "arguments": [
+              "order_id",
+              "amount_cents",
+              "currency"
+            ]
+          },
+          {
+            "name": "commerce__status",
+            "arguments": [
+              "order_id"
+            ]
+          }
+        ]
+      ],
+      "calls": 2,
+      "usage": [
+        {
+          "call": 1,
+          "prefix_hash": "5c9b7d013131e70d2db1e157e750f181ca8eb71dcdd94ce7e911ae48bc9c4e90",
+          "attempt": 0,
+          "input_tokens": 814,
+          "output_tokens": 22,
+          "elapsed_ms": 19875.0
+        },
+        {
+          "call": 2,
+          "prefix_hash": "5abeb84013832e52493c467d546c40a991070a524648319fe1d35363eaedca73",
+          "attempt": 0,
+          "failure": "PROVIDER_FORMAT",
+          "elapsed_ms": 3608.9999999967404
+        }
+      ]
+    }
+  }
+}

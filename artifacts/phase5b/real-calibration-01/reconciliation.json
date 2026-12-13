@@ -1,0 +1,29 @@
+{
+  "status": "INTERRUPTED",
+  "allocated": 16,
+  "persisted": 11,
+  "missing": [
+    {
+      "case": "calendar:guarded_transaction:1:2087043557",
+      "method": "B0"
+    },
+    {
+      "case": "calendar:guarded_transaction:1:2087043557",
+      "method": "B1"
+    },
+    {
+      "case": "travel:guarded_transaction:1:2087043557",
+      "method": "B0"
+    },
+    {
+      "case": "travel:guarded_transaction:1:2087043557",
+      "method": "B1"
+    },
+    {
+      "case": "travel:guarded_transaction:1:2087043557",
+      "method": "B7"
+    }
+  ],
+  "reason": "Execution session unavailable and no matching batch process at reconciliation",
+  "terminal_success": false
+}

@@ -1,0 +1,304 @@
+{
+  "date": "2026-11-17",
+  "design_version": "1.0.0-design.2",
+  "stage": "DECISIONS_APPLIED_TO_BASELINE",
+  "decision_statuses": {
+    "D-02": "APPROVED",
+    "D-03": "APPROVED",
+    "D-04": "REQUIRED"
+  },
+  "source_files_reverified": 323,
+  "source_archives_unchanged": 2,
+  "runtime_implementation_started": false,
+  "module_tests_run": false,
+  "actual_m9_runs": 0,
+  "experiments_run": false,
+  "phase0_started": false,
+  "design_gate_results": "docs/BASELINE_GATE_RESULTS.json",
+  "file_change_index": "docs/BASELINE_FILE_CHANGES.json",
+  "artifacts": [
+    {
+      "path": "DATA_SCHEMA/agent_privacy.schema.json",
+      "bytes": 247611,
+      "sha256": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/DetectionCandidateUnknown.json",
+      "bytes": 798,
+      "sha256": "1b66033d8453bafda8de25031e400524f8fd0ccabdad9ba84c304662bdf16f12"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ExperimentEpisode.json",
+      "bytes": 816,
+      "sha256": "766dde351db4782acfe94a6c2931a76dc673b24732e329c073d3a98812c38d23"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/NormalizedResponse.json",
+      "bytes": 2822,
+      "sha256": "5cc88b484a9b6570eb990dc1731602464fb923399acecaa1eaf6f6807dbe3c8b"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/OptimizationResult.json",
+      "bytes": 1851,
+      "sha256": "26d182926950141e2a98ffd9c259766c9e7fd463587fb8809d22dfd4b0f30384"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/PipelineManifest.json",
+      "bytes": 11669,
+      "sha256": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/README.md",
+      "bytes": 1308,
+      "sha256": "7e4fd1bf4417b039d22eac944da4cb9144dc59270498b9066a1b383ace503f4a"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/RequestMoreRequest.json",
+      "bytes": 681,
+      "sha256": "0233890f8ce9642c79f8f8913f9e2e27b33c61e913d1014f3f1175c9df3d75df"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ResponsePlan.json",
+      "bytes": 1429,
+      "sha256": "0a6eba799e8d095c509880c8a3aacc05765a5fbcc71723cbc836d2d9d7253291"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ResponsePlanSyntheticTestOnly.json",
+      "bytes": 1482,
+      "sha256": "cf162d8978b4cba19de5cf0d31ac342c5485a6d59bbe702f83e7e5919287da49"
+    },
+    {
+      "path": "DATA_SCHEMA/examples/SafeResponse.json",
+      "bytes": 569,
+      "sha256": "bfdcd405d505f46d37672929d9b7aec4124395111f096ebbea8174a55fcced7f"
+    },
+    {
+      "path": "DATA_SCHEMA/PYDANTIC_MODELS.md",
+      "bytes": 36908,
+      "sha256": "e378d5d874611969c34e616b22b74f1acb9751ade12d8dc513e0c04703f72af0"
+    },
+    {
+      "path": "DATA_SCHEMA/README.md",
+      "bytes": 9001,
+      "sha256": "c8aebae5ccfa6b0017ddb40610ab7400511448a2625b2fac16eb9ef8ccbcd758"
+    },
+    {
+      "path": "DATA_SCHEMA/TECHNICAL_REFERENCES.md",
+      "bytes": 1447,
+      "sha256": "b1666cae05a9ad6ccfe89b73e8421ad3e1504414184209dbcdad3f8b229f62d2"
+    },
+    {
+      "path": "dictionary/pipeline_manifest.yaml",
+      "bytes": 11669,
+      "sha256": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93"
+    },
+    {
+      "path": "dictionary/README.md",
+      "bytes": 1914,
+      "sha256": "a95f283637c0117ecf22863246cb830ed4d53fb33827f5ea105bddd852194165"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 6109,
+      "sha256": "1a08faec6acd25916d9c5d5d61b35b0c825bc3c13087734ccaf31b10e0ca5608"
+    },
+    {
+      "path": "docs/BASELINE_CHANGELOG.md",
+      "bytes": 8735,
+      "sha256": "48844c62f9792ffaad9c81c32c0be3c4a06381859a203aa99a35c5d5b8b398a3"
+    },
+    {
+      "path": "docs/BASELINE_FILE_CHANGES.json",
+      "bytes": 32636,
+      "sha256": "fe002ac362e76d715a6896e3c1f5111e44ccfdd10b709815dd6775c3dc505947"
+    },
+    {
+      "path": "docs/BASELINE_GATE_RESULTS.json",
+      "bytes": 1859,
+      "sha256": "50fd2aa04ce6f97053cd2e7b756dfc0aabc851aaabdfd008a5a1044dd52f40b2"
+    },
+    {
+      "path": "docs/DECISIONS_AND_RISKS.md",
+      "bytes": 8104,
+      "sha256": "87d36c41a83983f63a5ba636af9965ed638b6e223e8e8d3a96b6cf927072b0eb"
+    },
+    {
+      "path": "docs/DESIGN_GATE_PROTOCOL.md",
+      "bytes": 27115,
+      "sha256": "348113ca290f73995583c63e6d7334e93bae179773b5213b9af0a46445cbe277"
+    },
+    {
+      "path": "docs/DESIGN_VALIDATION.json",
+      "bytes": 15621,
+      "sha256": "e9c0c22125e169e03100c206c2bd2280ea854ab5d82244c61722ac06298ae141"
+    },
+    {
+      "path": "docs/EXPERIMENT_PLAN.md",
+      "bytes": 13653,
+      "sha256": "20df940a1c729418ad679a8fc2170213e5becc50bf9492c6d6c608c121af9beb"
+    },
+    {
+      "path": "docs/INTAKE_REPORT.md",
+      "bytes": 3692,
+      "sha256": "db05236e648877e7db547d4ae3268e62eab2d140db5d00e43d26cbf96171ad0f"
+    },
+    {
+      "path": "docs/SOURCE_CONTENT_REVIEW.json",
+      "bytes": 216619,
+      "sha256": "e937fa7ede82dfe52e482dda92e741f5f3fc7801a7b76e457cbd44a8f0db1b33"
+    },
+    {
+      "path": "docs/SOURCE_MANIFEST.json",
+      "bytes": 81737,
+      "sha256": "4c8f231079a3097b9d93e26ddb5aabb6e2149761269144903c8dd27a7ea62316"
+    },
+    {
+      "path": "docs/SOURCE_STATIC_AUDIT.json",
+      "bytes": 1256,
+      "sha256": "e151142575b48e8b426b8391fceb1778c92206902349ccca57d1b6167dfe6790"
+    },
+    {
+      "path": "docs/TECHNICAL_SOURCE_CHECK.json",
+      "bytes": 1047,
+      "sha256": "4725ab7ce5ca08483c346eefcdd58e63f99105c9df86d11c99db43dbad99302b"
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "bytes": 11039,
+      "sha256": "c3a00980217422f4d2410d904a485416625217e528bf2aa3b8122bc580fbd792"
+    },
+    {
+      "path": "MODULE_INTERFACE_MATRIX.md",
+      "bytes": 15272,
+      "sha256": "48f76ce9f5f656cfbfdda722eb848448bfcef71582b328a3b9777571c7d1988c"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "bytes": 3952,
+      "sha256": "0850b64045680959cc02111e94c3d0cbc959d643e68afc83edeb4672fd0ca031"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2528,
+      "sha256": "eba949a01bf8500abb4b25bcbe42955ecc5708ebffef5ee9387c00e9c678bfc2"
+    },
+    {
+      "path": "TEST_PLAN.md",
+      "bytes": 11719,
+      "sha256": "b20859515d1da3d94867b0d0418975989b0f18119f16e2abe84c9dfe23ae8fd4"
+    },
+    {
+      "path": "THREAT_MODEL.md",
+      "bytes": 7877,
+      "sha256": "c4834bb1eaa8b971c09aa97951512a73bf89b316057309c8253175dcd0e11567"
+    }
+  ],
+  "historical_artifacts": [
+    {
+      "path": "docs/history/design.1/DESIGN_DELIVERY_MANIFEST.json",
+      "bytes": 4423,
+      "sha256": "d254d04f687210cc06af34d753ad5b0cc149501619cc6159458b3c07daac9b07"
+    },
+    {
+      "path": "docs/history/design.1/DESIGN_VALIDATION.json",
+      "bytes": 7159,
+      "sha256": "6dcbd5b18c3061ef272a20334d00a59f6c6e41effd7181e5fa5b691361a4c71d"
+    },
+    {
+      "path": "docs/history/design.1/PRE_UPDATE_HASHES.json",
+      "bytes": 2795,
+      "sha256": "b3873fcee2333aba28f1fe4eeb523d8d46f1857986287c66190680e51aa0a6b6"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/agent_privacy.schema.json",
+      "bytes": 225155,
+      "sha256": "037788f565ad5dfb0a463ed3d0779316f33a722d849beccfdae58857070ec1a6"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/ExperimentEpisode.json",
+      "bytes": 816,
+      "sha256": "4e2984ef8669a8a39c8fb6f66516f2aa096a13c39d86941cac2a59fafe6f0c9e"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/NormalizedResponse.json",
+      "bytes": 2822,
+      "sha256": "a07f89709fb7957967fdf68fd0166b0e1d74d39f5cc6a7b7ec71ceb620d15e88"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/README.md",
+      "bytes": 927,
+      "sha256": "1c3b967d45eb63b3f137cac34bbfc40c3427e53069a3fbb2d4b8a7437461aa53"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/RequestMoreRequest.json",
+      "bytes": 681,
+      "sha256": "f4f85bd432c80bb2dbab24172fa345ae17bbd32a41dcc4c27e9fd7efd276033c"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/ResponsePlan.json",
+      "bytes": 1406,
+      "sha256": "970eca4fb1b30a22e1f32d24b83c6f37b3b0c7b185c5439f0e7a71e3d2792f76"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/SafeResponse.json",
+      "bytes": 569,
+      "sha256": "f5ddb4b7fd0b98df37d52966acb9af56207224053158c090437f0e2ff9d33d24"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/PYDANTIC_MODELS.md",
+      "bytes": 25478,
+      "sha256": "2370181ab1458a6099326509c77079e3627cff6cee992a238e4d18260899617b"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/README.md",
+      "bytes": 6323,
+      "sha256": "e07dec458ea5df891cd341161aa3cc479de994eb5713198e2d33a6976801e478"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/docs/ARCHITECTURE.md",
+      "bytes": 4312,
+      "sha256": "39ee7c680a5a3954a72dd48dbf093e5669d36bb99a8b91aa86fc716a038a8b07"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/docs/DECISIONS_AND_RISKS.md",
+      "bytes": 6276,
+      "sha256": "d473c79cd291c60d87c6b840d26bd8f3cefcd74b69d877c8e4acc3ab2477aa7d"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/docs/EXPERIMENT_PLAN.md",
+      "bytes": 13585,
+      "sha256": "3a7a9ff25c555a6a98e741199e2544c35997eff27db5b1e97713b2070b6bf8ea"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/IMPLEMENTATION_PLAN.md",
+      "bytes": 9259,
+      "sha256": "4b4e172c90ff05f8e46a827bc5b15af8b6fe8cc95a1ec941362af4650b15fd90"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/MODULE_INTERFACE_MATRIX.md",
+      "bytes": 11978,
+      "sha256": "f2f9e60942a42f8f9de7597cf268ba6fd368a7b96fda5da83cdd295eb54950f0"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/PROJECT_STATUS.md",
+      "bytes": 3013,
+      "sha256": "2bd9856c04a0ffaa26ca25c9ad2694e3b01d4bc281dab668e04eb0ed926b3307"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/README.md",
+      "bytes": 1913,
+      "sha256": "868f01133ddc98653d3b397fa36ab385aaa0369e4576f7211bc2634366b3d4c6"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/TEST_PLAN.md",
+      "bytes": 8743,
+      "sha256": "26ca13addaa6ff82b46479b1c93bc58f3cab9a9821b39167afe4636f9ee40bb8"
+    },
+    {
+      "path": "docs/history/design.1/snapshot/THREAT_MODEL.md",
+      "bytes": 7721,
+      "sha256": "ed12723faed8c0322b6c8e688fc8ae491a7dde3bd7e77ab4d30d1c0f5f473f6f"
+    }
+  ],
+  "self_excluded_from_hashes": true
+}

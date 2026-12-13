@@ -1,0 +1,23 @@
+{
+  "rule_id": "CROSS_SOCIAL_IDENTITY_001",
+  "name": "社会关系与身份关联",
+  "categories": [
+    "C7",
+    "C1"
+  ],
+  "description": "社会关系与身份关联",
+  "rules": [
+    {
+      "condition": "关系称谓与具体个人身份同时出现时建立关系边，不合并两人的身份。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

@@ -1,0 +1,23 @@
+{
+  "rule_id": "CROSS_IDENTITY_CONTACT_001",
+  "name": "身份与联系方式关联",
+  "categories": [
+    "C1",
+    "C2"
+  ],
+  "description": "身份与联系方式关联",
+  "rules": [
+    {
+      "condition": "身份证件与电话/邮箱/账号同时出现时建立同一主体关联；不得仅凭共现断言同一人。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

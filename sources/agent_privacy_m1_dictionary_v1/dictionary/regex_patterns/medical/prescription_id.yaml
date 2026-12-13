@@ -1,0 +1,28 @@
+{
+  "rule_id": "PRESCRIPTION_ID_REGEX_001",
+  "category": "C5",
+  "subcategory": "PRESCRIPTION_ID",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "Rx、prescription、处方号语境",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?i)\\b(?:rx|prescription)\\s*(?:id|no\\.?|number|#)?\\s*[:#-]?\\s*[A-Z0-9-]{5,}\\b"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

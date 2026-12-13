@@ -1,0 +1,509 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent 办事时需要看多少信息？阶段实验汇总</title><style>*{box-sizing:border-box}html{color:#222;background:white}body{max-width:1050px;margin:auto;padding:32px 5%;font:16px/1.7 "Source Sans 3","Microsoft YaHei",sans-serif}h1,h2,h3{line-height:1.35}h2{margin-top:2em}table{font-size:.94em;font-variant-numeric:tabular-nums;margin:1em 0}caption{font-family:"Noto Serif CJK SC","SimSun",serif}a{color:#255978}tr{break-inside:avoid}thead{display:table-header-group}@page{size:A4;margin:16mm}@media print{body{max-width:none;padding:0;font-size:10pt}h1,h2,h3,caption{break-after:avoid}table{break-inside:avoid}a{color:inherit;text-decoration:none}}</style></head><body><h1>Agent 办事时需要看多少信息？阶段实验汇总</h1>
+<p>截至 2026 年 11 月 20 日。主实验使用真实模型 API，订单、日历、消息和出行工具都在本地模拟环境中运行。</p>
+<h2>1. 可以直接用于汇报的结论</h2>
+<p>我们先挑出 20 道九个模型都曾经独立办成的题，再让它们重做。直接把工具查到的内容交给模型，180 次里办成了 164 次，模型一共看了 1,830 次字段。加上 Broker，让它按当前任务挑选要给模型看的内容，办成了 165 次，字段降到了 336 次。<strong>这批题上，模型少看了 81.6% 的字段，办成的总次数几乎一样。</strong> 即便只看两种方法都办成的同一批 154 次，字段也从 1,574 次降到了 290 次。<a href="../benchmarks/results/common-nine-comparison-01/report.md">主实验报告</a> · <a href="../benchmarks/results/common-nine-comparison-01/episodes.csv">逐次记录</a></p>
+<p>比如，让 DeepSeek 找到一条消息，按指定内容回复，再检查有没有发出去。四种方法都把消息发对了。全量返回累计给模型看了 16 次字段，Broker 给了 5 次。这道题上，固定白名单也只给了 5 次。换成退款，同一个模型用四种方法也都办成了，Broker 给了 10 次，固定白名单只给了 6 次。<strong>Broker 的优势主要体现在查值和做判断。遇到已经写好规则的操作任务，白名单仍然很有竞争力。</strong> <a href="../benchmarks/results/common-nine-comparison-01/episodes.csv">逐次记录</a></p>
+<h2>2. 题怎么选，结果怎么算</h2>
+<p><strong>先确认模型有能力做原题。</strong> 四个场景各准备 13 个候选，共 52 个。每道题都要求九个模型在能看到完整工具结果时，实际读过原记录、提交答案，并通过原题判定。31 题得到全员通过。日历只有 5 题符合条件，因此四个场景各取 5 题，另有 11 题备用。入选 20 题含原先已验证的 4 题，按查询方式、目标字段和判断条件等合并，共有 18 种不同需求。<a href="../benchmarks/common-nine-expanded/report.md">筛题报告</a> · <a href="../benchmarks/common-nine-expanded/qualification.csv">每道候选题的入选记录</a></p>
+<table id="table-1" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 1　四类场景的选题与任务构成</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">场景</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">全员通过 / 候选</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">入选的查值题</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">入选的判断题</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">入选的操作题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">电商</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">8/13</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">订单币种、商品 SKU</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">两笔订单是否已付款</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">查订单，已付款就按原币种全额退款，再查退款结果</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">日历</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">5/13</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">会议标题、时区、事件 ID</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">两条记录的标题是否为指定名称</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">无</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">消息</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">8/13</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">消息主题、回复地址</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">主题是否分别为两个指定标题</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">找消息，向 Reply-To 地址回复，再查是否发送成功</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">出行</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">10/13</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">街道地址、纬度</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">地址是否匹配、经度是否等于给定值</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">从给定起点到查得的目的地创建路线，再核对结果</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>再重新做题。</strong> 验题时每个模型都做对了 20/20。进入方法比较后，四种方法从相同环境初态开始，各自重新调用真实模型。每次做题最多调用主模型 10 次，单次最多输出 1,024 tokens。Broker 内部试验候选方案的 M9 使用固定 Mock Agent。每种方法有 9 × 20 = 180 个结果，四种合计 720 个。这里有 20 个不同题目，同一题会被多个模型、多个方法反复执行。<a href="../benchmarks/common-nine-expanded/benchmark.jsonl">冻结题单</a> · <a href="../benchmarks/results/common-nine-comparison-01/report.md">主实验设置</a></p>
+<p><strong>主要指标是字段总次数 <code>total_count</code>。</strong> 工具每向主模型交付一个字段就计一次，原值、转换后的值、限定用途代号都计入。第一次给过、后来又补给模型的字段计两次。模型中途停下，就累计到停下为止。完成数另列，按原题的答案或操作结果判定。81.6% 衡量模型少收了多少字段；字段的敏感程度、明文或代号的区别，需要看另外的记录。早期四任务使用的“敏感字段数”在第 6 节单列。</p>
+<h2>3. 四种方法的总账</h2>
+<table id="table-2" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 2　九个模型在四种方法下的任务完成数与字段总次数</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">方法</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">模型看到什么</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">完成 / 分配</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">字段总次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B0 全量返回</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">工具查到的完整结果</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">164/180</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">1,830</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B1 固定业务白名单</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">同一个业务场景共用一张提前写好的放行表</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">163/180</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">824</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">逐题白名单参照</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">提前知道这道题需要哪些字段，按题提供</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">161/180</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">297</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B7 Broker</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">随着任务往下做，选择这一轮交付哪些字段、以什么形式交付</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">165/180</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">336</td>
+</tr>
+</tbody>
+</table>
+
+<p>和全量返回比，Broker 少交付 1,494 次字段。和固定业务白名单比，少交付 488 次，降幅 59.2%。逐题白名单代表提前知道答案所需字段的理想参照，Broker 比它多交付 39 次。即使工程师提前选对字段，模型仍可能调错工具，接口也可能断开，所以逐题白名单的完成数也会波动。<a href="../benchmarks/results/common-nine-comparison-01/summary.csv">分类汇总</a></p>
+<p>把同一个模型做同一道题的两次结果配起来看，全量和 Broker 都办成的有 154 次，只有全量办成的有 10 次，只有 Broker 办成的有 11 次，两边都失败的有 5 次。总数上的一题之差掩盖了这 21 次一成一败的情况。现有证据支持“明显少给字段”，完成可靠性谁更高仍无定论。<a href="../benchmarks/results/common-nine-comparison-01/report.md">同题对照</a></p>
+<h2>4. 哪些题、哪些模型受益</h2>
+<p>下列各格均为 <strong>完成数 / 分配数 · 字段总次数</strong>，包含失败运行。</p>
+<h3>按任务性质</h3>
+<table id="table-3" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 3　按任务性质比较完成数与字段总次数</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">任务性质</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">全量返回</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">固定白名单</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">逐题参照</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">Broker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">查一个值，9 题</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">72/81 · 722</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">72/81 · 340</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">73/81 · 80</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">75/81 · 109</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">回答是或否，8 题</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">67/72 · 657</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">66/72 · 342</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">64/72 · 71</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">67/72 · 81</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">执行并核实操作，3 题</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">25/27 · 451</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">25/27 · 142</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">24/27 · 146</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">23/27 · 146</td>
+</tr>
+</tbody>
+</table>
+
+<p>判断题的差别最直观。比如要回答“订单付过款吗”，模型只需能判断支付状态。这组题中，全量返回和 Broker 都答对了 67 次，前者交付 657 次字段，后者只交付 81 次。到了退款、发消息和建路线这三题，固定白名单交付的字段比 Broker 少 4 次，还多办成了 2 次。整批 20 题中有 17 道是读取或判断，操作类要单独看。<a href="../benchmarks/results/common-nine-comparison-01/report.md">按题型汇总</a></p>
+<h3>按业务场景</h3>
+<table id="table-4" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 4　按业务场景比较完成数与字段总次数</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">场景</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">全量返回</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">固定白名单</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">逐题参照</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">Broker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">电商</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 604</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 243</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">42/45 · 90</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 103</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">日历</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 352</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">40/45 · 169</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 44</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">42/45 · 53</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">消息</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 459</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 191</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 76</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">40/45 · 75</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">出行</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 415</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">41/45 · 221</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">37/45 · 87</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">42/45 · 105</td>
+</tr>
+</tbody>
+</table>
+
+<p>电商少交付了 501 次字段，两边各办成 41 次。日历的 42/45 全部来自查值和判断。消息的 Broker 比逐题参照少交付 1 次字段，也少完成 1 次。不同方法提前停止的位置会影响字段总数。<a href="../benchmarks/results/common-nine-comparison-01/report.md">按场景汇总</a></p>
+<h3>按真实模型</h3>
+<table id="table-5" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 5　按模型比较完成数与字段总次数</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">模型</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">全量返回</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">固定白名单</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">逐题参照</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">Broker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">GPT-6.1 Terra</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">18/20 · 207</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 94</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 34</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 37</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">GPT-6 Luna</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 199</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 92</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 34</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 35</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">GPT-6 Sol</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">12/20 · 207</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">11/20 · 94</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">8/20 · 33</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">12/20 · 40</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">GPT-6 Astra</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">18/20 · 198</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 94</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">18/20 · 33</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 38</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">GPT-6.2 Sol</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 207</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 89</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">18/20 · 33</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 38</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">GPT-6.2 Astra</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">18/20 · 195</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 92</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 34</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 38</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">DeepSeek V4 Pro</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 207</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 94</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 34</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 42</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">GLM-5.3</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 207</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 94</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">20/20 · 34</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">17/20 · 30</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">Gemini 3.5 Flash</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">19/20 · 203</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">17/20 · 81</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">18/20 · 28</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">18/20 · 38</td>
+</tr>
+</tbody>
+</table>
+
+<p>DeepSeek V4 Pro 最方便横向比较。它的四种方法都完成 20/20，字段次数仍从全量的 207 降到 Broker 的 42。GLM-5.3 则说明为什么必须把完成数放在旁边。它用 Broker 收到的字段最少，却恰好漏掉全部三道实际操作。退款和回复都因调用不符合工具要求而停止，均未写入。路线任务已有一次写入，但最终状态未通过核对。Claude 在早期有有效记录；本轮验题时 Opus 5.5、Sonnet 4.6 和通用 GPT-6 接口缺少可验证的全题成绩，因此冻结比较包含表中九款。<a href="../benchmarks/results/common-nine-comparison-01/episodes.csv">逐次操作记录</a> · <a href="../benchmarks/balanced-scenarios-v3/report.md">模型准入记录</a></p>
+<h2>5. 失败与重试怎样影响结论</h2>
+<p>主表包含 720 个模型、任务、方法组合，每个组合取最后一次裁定。部分接口错误从相同初态补跑了一次，共产生 49 次重试，原始文件共有 769 条尝试记录。下表每列均按同样的 180 个组合统计，最后一列把重试前已经交付的字段也算进去。</p>
+<table id="table-6" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 6　首次执行与重试后的完成数及字段开销</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">方法</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">首次办成</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">首次字段次数</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">最终办成</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">最终仍为接口故障</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">含重试的实际字段总次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">全量返回</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">157</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">1,769</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">164</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">8</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">1,859</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">固定白名单</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">148</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">793</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">163</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">8</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">864</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">逐题参照</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">149</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">277</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">161</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">9</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">318</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">Broker</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">153</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">328</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">165</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">3</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">354</td>
+</tr>
+</tbody>
+</table>
+
+<p>只看首次执行，全量比 Broker 多办成 4 次。按预定规则重试后，Broker 比全量多办成 1 次。把所有尝试合在一起算实际交付开销，Broker 仍少交付约 81.0% 的字段。用于重试的既有错误码清单漏列了远端断连 <code>RemoteDisconnected</code>，这些断连照常计入失败。<a href="../benchmarks/results/common-nine-comparison-01/episodes.csv">原始尝试和裁定标记</a></p>
+<p>Broker 的 15 次失败中，9 次请求了当前步骤未开放的工具，2 次调用不符合工具契约，1 次缺少验证所需证据，3 次为接口故障。全量返回的 16 次失败中，8 次请求了当前未开放的工具，另 8 次为断连或超时。仅凭“未开放工具”这个停止原因，无法区分每次究竟是模型理解错了、选错了顺序，还是当前工具范围不适合它的解法。<a href="../benchmarks/results/common-nine-comparison-01/report.md">失败原因表</a></p>
+<h2>6. 从四个模拟任务到真实模型，早期实验发现了什么</h2>
+<table id="table-7" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 7　早期模拟与真实模型实验</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">批次</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">已完成的比较</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">观察结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">固定 Mock Agent，四道任务</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">退款、改期、回复消息、规划路线</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">全量和 Broker 均 4/4，旧口径下敏感字段合计从 32 降至 5。Broker 共执行 640 次内部反事实分支，这些分支仍属于同四道题</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">本地 Qwen 退款排查</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">小模型在模拟订单上决定先调用什么工具</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">0.5B 模型两次都跳过查询直接要求退款，请求被拦。3B 模型先查了订单，接下来的退款参数结构有误。这两种失败发生在不同步骤</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">Claude Haiku 校准</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">四道原任务，B0、B1、B3、B7</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">完成数依次为 4、3、2、4，敏感字段合计为 32、4、27、5。另一次退款校准将 M9 换成真实模型，B7 正确退款，共用 230 次模型调用</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">Claude Sonnet 4.6 同题对照</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">四道原任务，八种方法各一次，共 32 次运行、125 次模型调用</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">全量、固定白名单和 Broker 均完成 4/4，敏感字段分别为 32、4、5。固定白名单在这四个熟悉任务上表现很好</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">早期跨厂商比较</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">24 道既有开发和校准题，11 种模型配置、四种方法，共 1,056 条</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">其中 192 条来自两种没有模型回包的配置。DeepSeek V4 Pro 用 Broker 完成 14/24，实际操作 8/8，其余 10 次出现答案类型不符。Sonnet 完成 12/24，其中操作 8/8、判断 0/8</td>
+</tr>
+</tbody>
+</table>
+
+<p>早期 24 题的部分查询允许模型自由组织回答，评分器却严格区分整数、字符串和布尔值。该批次单次输出预算为 256 tokens，Claude 接口还强制单次工具调用。后来的四场景验题明确了回答格式，提高了输出预算，又要求所有入选模型在原始条件下先做对同一道题。两批成绩对应不同题集和设置，不能用它们的完成率之差估计 Broker 的改进幅度。<a href="../benchmarks/results/phase5-pilot-20261118/report.md">Mock 试跑</a> · <a href="../artifacts/phase5b/refund-local-qwen/outcome.json">Qwen 0.5B</a> · <a href="../artifacts/phase5b/refund-qwen-3b/outcome.json">Qwen 3B</a> · <a href="../artifacts/phase5b/confirmatory-admission-01/admission.json">Haiku 校准</a> · <a href="../artifacts/phase5b/vendor-comparison-by-task/report.md">早期各厂商完整成绩</a></p>
+<h3>Sonnet 四道原任务上的 B0–B7 全部结果</h3>
+<table id="table-8" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 8　Claude Sonnet 4.6 四项任务的八种方法对照</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">方法</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">办成</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">敏感字段合计（旧口径）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B0 全量返回</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">32</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B1 固定白名单</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B2 工具返回结构中的必填字段</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">16</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B3 正则和词典脱敏</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">0/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">22</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B4 按敏感度阈值选字段</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">6</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B5 按已声明的任务所需字段选择</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B6 贪心选择</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">3/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">5</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">B7 完整 Broker</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">5</td>
+</tr>
+</tbody>
+</table>
+
+<p>B3 四次均以工具契约不匹配结束。B6 在日历题上因缺少可用证据而停止。B7 比固定白名单多给的那一项也发生在日历题。改期需要时区，工具把时区和旧会议时间编在同一组，两个原值一起交给了模型。<a href="../artifacts/phase5b/sonnet-calibration-regression-01/report.md">Sonnet 同输入对照</a></p>
+<h2>7. 换了任务或工具，固定白名单还能用吗</h2>
+<p><strong>在熟悉的工具上问新问题。</strong> 四个查询目标包括附件文件名和目的地私人备注，两项都在既有白名单之外。Sonnet 用固定白名单时，首次拿到目标原值 2/4，后续成功补了两次字段。逐题参照和 Broker 首次都拿齐 4/4。两轮重复观察到相同的交付结果，每轮敏感字段合计依次为固定白名单 5、逐题参照 1、Broker 1。但按原值逐字评分，三种方法首轮都只完成 2/4，第二轮都为 0/4。第二轮缺少具体回答文本，无法逐题归因。<a href="../artifacts/phase5b/allowlist-transfer-development-02/report.md">白名单迁移实验</a></p>
+<p><strong>把原规则用在新工具上。</strong> 图谱建好后又接入 SQLite 账单查询和 ZIP 归档工具。给 Qwen 3B 和 Sonnet 各四道题，题目点明要查的标准字段名。两个模型用固定白名单时都是首次拿齐 1/4，用 Broker 或逐题参照都是 4/4。最终 Qwen 用固定白名单完成 3/4，用 Broker 完成 4/4。Sonnet 三种方法都完成 3/4，剩下一题把整数金额写成了字符串。这个实验表明，给定清晰的字段名和工具契约后，Broker 能更经常在第一次就给对字段。<a href="../artifacts/phase5b/paired-validators-development-01/report.md">新工具配对实验</a></p>
+<p><strong>把多步操作做复杂。</strong> 另有六道 Sonnet 开发题，涉及写入后回查、夏令时改期和满足条件时应停止操作。全量完成 3/6，既有业务白名单完成 6/6，Broker 完成 0/6，其中三道在停止前已经写入。该批白名单补字段时可以使用按任务生成的可申请字段目录。这里的消息挑战额外要求“查完发送回执后，再查原消息主题”。原题只要求正确发送并查到回执，Sonnet 在原题上用全量、固定白名单、Broker 都成功了。主实验 20 题沿用原回复任务的要求。<a href="../artifacts/phase5b/multicall-development-01/report.md">六题逐项结果与验收条件</a></p>
+<h2>8. 内部模块各自起了什么作用</h2>
+<h3>M4 图谱、M5 字段匹配</h3>
+<p>四种配置分别改变两件事。M4 完整图有字段别名及语义关系，结构图保留工具、字段和路径。M5 完整匹配可以处理更多名称变化，精确匹配要求命中相应标识。四道固定工具任务上，完整图有 2,381 条边，结构图有 99 条边，四种组合却都办成 4/4、暴露 5 个敏感字段。原题的路径已登记，工具契约也直接给出了下游依赖，因此这批题没有拉开差距。<a href="../artifacts/phase5b/factorial-calibration-01/analysis.json">固定任务因子实验</a></p>
+<table id="table-9" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 9　图谱知识与字段匹配策略的消融结果</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">开发条件</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">完整图＋完整匹配 A</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">完整图＋精确匹配 B</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">结构图＋完整匹配 C</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">结构图＋精确匹配 D</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:right;padding:0.42em 0.55em;vertical-align:top">普通表对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">字段仍在原路径</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">路径改变，保留标准名</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">0/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">0/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">4/4</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">路径和字段名都改变</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">3/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">0/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">0/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">0/4</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">3/4</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">跨记录选择字段，含三道配对题</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">5/5</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">5/5</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">2/5</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">2/5</td>
+<td style="border:0;text-align:right;padding:0.42em 0.55em;vertical-align:top">5/5</td>
+</tr>
+</tbody>
+</table>
+
+<p>前三行出自 120 次受控绑定实验。改名后，完整方案找回了退款金额、日历时区和回复地址，在纬度样例上放弃。末行是另一次 5 题 × 6 方法的实验。知道金额要配币种、经纬度要成对、旧时间要配时区，才做对了三道组合题。普通表在前三行拿到相同标准词汇，在末行拿到相同配对关系，也达到了对应成绩。这里观察到的是<strong>词汇、匹配规则和关系知识的价值</strong>。图的存储方式本身有多少额外收益、真实任务中每条边和每个匹配有多准，仍缺独立标注和验证。<a href="../artifacts/phase5b/multicall-development-01/report.md">图谱与跨记录实验</a></p>
+<h3>M7 Canary 能检测什么，筛掉了什么</h3>
+<p>固定任务和环境，只改一个字段的值，看后面的工具选择、参数、分支、状态或补字段请求是否改变。另用相同值重复运行（SHAM），测量自然波动。开发批次跑了 36 次，校准批次在固定 Mock Agent 上覆盖 7 个“任务与字段”组合，每组 18 次，共 126 次。<a href="../artifacts/phase5b/canary-dev-01/canary_behavior_summary.csv">开发试验</a> · <a href="../artifacts/phase5b/canary-calibration-controls-01/canary_behavior_summary.csv">校准结果</a></p>
+<table id="table-10" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 10　Canary 改值干预与同值重复的对照结果</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">校准对照</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">改了什么</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">观测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">正对照，3 组</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">退款金额、回复地址、目的地纬度</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">3 组干预差异均为 1，同值重复差异均为 0</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">负对照，4 组</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">客户邮箱、日历所有者邮箱、原消息发件人邮箱、目的地电话</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">4 组干预差异和同值重复差异均为 0</td>
+</tr>
+</tbody>
+</table>
+
+<p>这些对照表明，已知会改变下游行为的字段，批量程序能测出差别。校准文件中七组都标为 <code>INCONCLUSIVE</code>，原因是判定阈值尚未冻结。项目早期退款回放中 34 个候选全部保留。另一组 Haiku 对照关闭 M7 的辅助信号后，退款和消息两道题的字段、调用路径和结局也都相同。因此九模型实验中少交付的 1,494 次字段，现有数据无法分摊给 Canary。某字段在这几次干预里没改变行为，也不足以把它认定为多余。<a href="CANARY_BEHAVIOR_PROTOCOL.md">行为实验协议</a> · <a href="../artifacts/phase5b/paired-validators-development-01/report.md">关闭 M7 的配对记录</a></p>
+<h3>M6 下游依赖、M8 字段表示、M9 候选验证</h3>
+<table id="table-11" style="width:100%;border-collapse:collapse;border:0;border-top:2px solid #222;border-bottom:2px solid #222"><caption style="caption-side:top;text-align:center;font-weight:bold;padding:0.7em 0">表 11　改变 M6、M8 和 M9 后的任务表现</caption>
+<thead>
+<tr>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">改动</th>
+<th scope="col" style="border:0;border-bottom:1px solid #222;text-align:left;padding:0.42em 0.55em;vertical-align:top">在同一任务上实际发生了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">关闭 M6 的下游依赖传播</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">在附加的消息主题复查题上，第一次交付的主题从明文变成真假值，最后回查时才给主题明文，任务通过。完整系统在最后补字段时被权限检查拦下。每种条件只有一次真实模型运行</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">移除 M8 的替代表示</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">Haiku 退款仍成功，但金额、币种和订单号从限定用途代号变成了明文。敏感字段的旧计数两边都是 1，单看个数会漏掉模型究竟看到了什么</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">将 M9 的固定验证模型换成真实 Haiku</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">两道任务的模型调用总数由 9 增至 365。退款正确写入后因契约不匹配终止，消息任务在首次交付前因证据不足停下。两个任务都没有错误写入</td>
+</tr>
+<tr>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">固定候选再独立验证</td>
+<td style="border:0;text-align:left;padding:0.42em 0.55em;vertical-align:top">每题固定首个候选、环境和公开对话前缀，各重新调用真实模型三次。退款候选得到两种验证器放行，复验三次都成功。消息候选只被真实验证器拒绝，复验三次都正确发送，随后在补字段时失败</td>
+</tr>
+</tbody>
+</table>
+
+<p>恢复本地工具状态、从同一段公开对话重新问模型、重放已经记录的回答，是三种不同操作。只有重新问模型才会得到新的行为样本。上述验证器在两道题中提前识别了一个最终验收失败的候选；观察到它额外拦住的错误写入为零。九模型主实验运行的是固定 M9，其 165/180 不能拿来评价真实 M9 的有效性。<a href="../artifacts/phase5b/paired-validators-development-01/report.md">配对验证与逐步轨迹</a></p>
+<h2>9. 目前的实验进度</h2>
+<p>已经完成的是本地合成环境里的九模型校准比较、Claude 等模型的早期对照，以及围绕白名单迁移、图谱匹配、Canary 和候选验证的开发实验。历史工程门禁记录了 379 项测试通过。工程测试、模型做题次数和同一任务内部的反事实分支分别计数。<a href="GPT_HANDOFF_2026-11-18.md">工程交接报告</a> · <a href="../benchmarks/results/phase5-diagnostics-20261118/report.md">早期单任务消融</a></p>
+<p>另有一份 48 题、36 个工作流家族的独立测试计划，已分配 B0–B7 共 384 次运行。准入文件记录为尚未开始执行、尚未读取测试结果，独立参考标注和裁定仍待完成。项目中的有限搜索 Oracle 也只评价首个决策及其固定后续条件。当前最有把握的汇报范围是<strong>九个真实模型在四类本地模拟业务上，完成数接近时，Broker 大幅减少了交给模型的字段次数</strong>。对陌生任务、多步写入和各模块独立贡献的判断，应分别对应上面的实测批次。<a href="../artifacts/phase5b/confirmatory-admission-01/admission.json">独立测试准入状态</a> · <a href="GPT_HANDOFF_2026-11-18.md">Oracle 范围</a></p></body></html>

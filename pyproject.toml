@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-privacy"
+version = "0.2.0"
+description = "Protected synthetic Agent Privacy workflow and gated experiment preparation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic==2.14.1",
+  "jsonschema==4.26.0",
+  "PyYAML==6.0.3",
+  "cryptography==50.0.2",
+  "defusedxml==0.7.1",
+  "tzdata==2026.6",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "hatchling==1.33.0"]
+
+[project.scripts]
+agent-privacy = "agent_privacy.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent_privacy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "unit: Independent Phase 0 component and contract checks",
+  "integration: Phase 0 package/loader/CLI integration",
+  "security: Negative parsing, path, integrity and error-disclosure checks",
+  "regression: Approved design.2 compatibility and refusal fixtures",
+  "phase1: Secure capture, normalization, detection and contracts",
+  "phase2: Offline graph and online matching",
+  "phase3: Necessity, representations, costs and solver",
+  "phase4: Sandbox, canary, recovery and full workflow",
+  "preparation: Synthetic datasets, study treatments, dry runs and analysis without formal experiments",
+]
+
+[tool.uv]
+required-version = "==0.11.29"

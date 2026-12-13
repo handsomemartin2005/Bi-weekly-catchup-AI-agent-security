@@ -1,0 +1,79 @@
+{
+  "objective": "继续。直到workflow构建完成，做到跑实验的前一步",
+  "scope": "Phase 1-4 implementation, engineering verification and experiment preparation; no formal experiments",
+  "phase0": "G0_PASS",
+  "phase1": "G1_PASS_LOCAL_BOUNDARY",
+  "phase2": "G2_PASS",
+  "phase3": "G3_PASS_ENGINEERING_ONLY",
+  "phase4": "G4_PASS_LOCAL_CLOSED_MOCK",
+  "experiment_readiness": "ENGINEERING_READY",
+  "formal_experiments": "NOT_RUN",
+  "required_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "EXPERIMENT_READY"
+  ],
+  "completion_criteria": [
+    "All M1-M11 independently tested and integrated",
+    "Protected Mock Tool to Agent workflow with fail-closed reconstruction",
+    "Workflow-aware necessity and group constraints",
+    "Three-layer Enhanced Canary",
+    "Isolated Sandbox and complete-state Checkpoint Replay",
+    "Atomic bounded recovery",
+    "Four domains and baseline/ablation/oracle runners prepared",
+    "No formal benchmark results generated",
+    "Module experiment status distinct from code/test status"
+  ],
+  "g1_evidence": {
+    "junit": "artifacts/workflow/g1-tests.xml",
+    "counts": {
+      "tests": 280,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope": "Secure store, M2, M1 original six cases, M3, fail-closed pre-M9 boundary; full workflow revalidated at G4"
+  },
+  "g2_evidence": {
+    "junit": "artifacts/workflow/g2-tests.xml",
+    "counts": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "g3_evidence": {
+    "junit": "artifacts/workflow/g3-tests.xml",
+    "counts": {
+      "tests": 310,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "actual_m9_evidence_integrated": false,
+    "automatic_release_without_m9": false
+  },
+  "objective_status": "COMPLETE_TO_PRE_EXPERIMENT_BOUNDARY",
+  "g4_evidence": {
+    "gate": "artifacts/workflow/gate.json",
+    "junit": "artifacts/workflow/all-tests.xml",
+    "counts": {
+      "tests": 379,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "implementation_hash": "7d4bc0c77659829733071ecd64ef8efc4518cda988982393bc6d60f2d86122fd"
+  },
+  "preparation": {
+    "dataset": "artifacts/preparation/tasks.jsonl",
+    "plan": "artifacts/preparation/execution_plan.json",
+    "cases": 96,
+    "families": 60,
+    "dataset_hash": "222a31934b02d6cc05efed73c912abf1233177af3d4659c38447c4a0b08b9466",
+    "formal_execution_started": false
+  }
+}

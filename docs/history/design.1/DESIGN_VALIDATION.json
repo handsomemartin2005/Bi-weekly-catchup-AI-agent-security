@@ -1,0 +1,260 @@
+{
+  "checked_on": "2026-11-17",
+  "scope": "Design-contract construction and syntax/local-validator checks only; NOT module unit/integration/experimental validation.",
+  "python": "3.11.9",
+  "dependencies": {
+    "pydantic": "2.14.1",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3"
+  },
+  "blueprint_sha256": "c10bc4fe8233771a1b5a2ba0a3ce0e460824a73416afdc86c47b7c738d59e4e3",
+  "schema_sha256": "037788f565ad5dfb0a463ed3d0779316f33a722d849beccfdae58857070ec1a6",
+  "base_model_count": 75,
+  "concrete_module_result_count": 15,
+  "schema_definitions": 91,
+  "positive_model_json_roundtrips": 90,
+  "positive_models": [
+    "AccessContext",
+    "Span",
+    "Evidence",
+    "ModuleFailure",
+    "ResponseEnvelope",
+    "StructureNode",
+    "StructureTree",
+    "FieldRecord",
+    "FieldRegistry",
+    "NormalizedCopyRecord",
+    "ValidatorResult",
+    "DetectionRecord",
+    "DetectionRegistry",
+    "NormalizedResponse",
+    "ToolIdentity",
+    "SchemaField",
+    "BehaviorContract",
+    "ToolContract",
+    "ContractBindingItem",
+    "ContractBinding",
+    "ContractValidationReport",
+    "ResolvedContract",
+    "GraphNode",
+    "GraphEdge",
+    "GraphSnapshot",
+    "MatchedField",
+    "MatchedSubgraph",
+    "SuccessCondition",
+    "ActionSpec",
+    "KnownFact",
+    "KnownState",
+    "TaskSpec",
+    "WorkflowState",
+    "DependencyNode",
+    "DependencyEdge",
+    "NecessityItem",
+    "NecessityAssessment",
+    "PolicySnapshot",
+    "BudgetLedger",
+    "CanaryManifest",
+    "CanaryEvent",
+    "CanarySummary",
+    "ExactParameters",
+    "DropParameters",
+    "MaskedParameters",
+    "BooleanParameters",
+    "EnumParameters",
+    "RangeParameters",
+    "AggregateParameters",
+    "CoarseTextParameters",
+    "OpaqueHandleParameters",
+    "WithheldParameters",
+    "RepresentationSpec",
+    "RepresentationCandidate",
+    "CandidateSet",
+    "CandidateCombination",
+    "CheckpointManifest",
+    "EvaluationSpec",
+    "SandboxRun",
+    "SufficiencyEvidence",
+    "PrivacyCostVector",
+    "CandidateCost",
+    "CostAssessment",
+    "OptimizationInput",
+    "FieldDecision",
+    "GroupDecision",
+    "RecoveryPolicy",
+    "ResponsePlan",
+    "SafeResponse",
+    "EnforcementReceipt",
+    "RequestMoreRequest",
+    "DisclosureRecord",
+    "RecoveryResult",
+    "AuditEvent",
+    "ExperimentEpisode",
+    "ModuleResult[DetectionRegistry]",
+    "ModuleResult[NormalizedResponse]",
+    "ModuleResult[ResolvedContract]",
+    "ModuleResult[GraphSnapshot]",
+    "ModuleResult[MatchedSubgraph]",
+    "ModuleResult[NecessityAssessment]",
+    "ModuleResult[CanaryManifest]",
+    "ModuleResult[CanarySummary]",
+    "ModuleResult[CandidateSet]",
+    "ModuleResult[CheckpointManifest]",
+    "ModuleResult[SufficiencyEvidence]",
+    "ModuleResult[CostAssessment]",
+    "ModuleResult[ResponsePlan]",
+    "ModuleResult[SafeResponse]",
+    "ModuleResult[RecoveryResult]"
+  ],
+  "negative_cases": [
+    {
+      "model": "FieldRecord",
+      "case": "plaintext_value_forbidden",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "FieldRecord",
+      "case": "plaintext_not_secure_ref",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "FieldRecord",
+      "case": "secure_ref_newline_forbidden",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "taxonomy_C10_forbidden",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "reversed_span",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_semantics"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "partial_span",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_semantics"
+    },
+    {
+      "model": "FieldDecision",
+      "case": "decision_transform_mismatch",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_semantics"
+    },
+    {
+      "model": "FieldDecision",
+      "case": "arbitrary_transform_parameters",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "empty_field_selection",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "duplicate_field_selection",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_semantics"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "wildcard_path_selection_forbidden",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "empty_recovery_token",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "mandatory_version_missing",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "negative_privacy_cost",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "SchemaField",
+      "case": "necessity_cannot_be_schema_metadata",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "ExperimentEpisode",
+      "case": "real_tool_experiment_forbidden",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "SufficiencyEvidence",
+      "case": "unsupported_count_claim",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_semantics"
+    },
+    {
+      "model": "SufficiencyEvidence",
+      "case": "success_count_exceeds_trials",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_semantics"
+    },
+    {
+      "model": "Span",
+      "case": "negative_offset",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape"
+    },
+    {
+      "model": "ResponseEnvelope",
+      "case": "timezone_required",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_semantics"
+    }
+  ],
+  "failures": [],
+  "not_checked": [
+    "Module implementations",
+    "Secure Store authorization",
+    "Broker leakage enforcement",
+    "Cross-object semantic invariants",
+    "Statistical validity or utility",
+    "Sandbox OS isolation",
+    "Experiments"
+  ]
+}

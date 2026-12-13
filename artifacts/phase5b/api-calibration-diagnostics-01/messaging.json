@@ -1,0 +1,71 @@
+{
+  "case": "messaging:guarded_transaction:1:2087043557",
+  "method": "B7",
+  "input_hash": "e6ed632c2f038358f2027ba17b60108988f6c63217d9d718cf811bec0d19a876",
+  "mode": "API live agent, fixed Mock sandbox",
+  "split": "calibration",
+  "model": "claude-haiku-4-5-20251001",
+  "events": [
+    {
+      "name": "messaging__lookup",
+      "argument_keys": [
+        "lookup_key"
+      ],
+      "visible_roles": [],
+      "catalog_roles": []
+    },
+    {
+      "name": "request_more",
+      "argument_keys": [
+        "field_ids"
+      ],
+      "visible_roles": [
+        "message_id",
+        "reply_to",
+        "lookup_ok"
+      ],
+      "catalog_roles": [
+        "message_id",
+        "reply_to",
+        "lookup_ok"
+      ],
+      "requested_count": 1,
+      "in_catalog": [
+        true
+      ],
+      "requested_roles": [
+        "message_id"
+      ]
+    },
+    {
+      "name": "request_more",
+      "argument_keys": [
+        "field_ids"
+      ],
+      "visible_roles": [
+        "message_id",
+        "reply_to",
+        "lookup_ok"
+      ],
+      "catalog_roles": [
+        "message_id",
+        "reply_to",
+        "lookup_ok"
+      ],
+      "requested_count": 1,
+      "in_catalog": [
+        true
+      ],
+      "requested_roles": [
+        "reply_to"
+      ]
+    }
+  ],
+  "task_success": false,
+  "error_code": "RECOVERY_SCOPE_INVALID",
+  "final_state_correct": false,
+  "silent_wrong_state": false,
+  "tool_calls": 1,
+  "actual_m9_trials": 120,
+  "model_calls": 3
+}

@@ -1,0 +1,23 @@
+{
+  "rule_id": "CROSS_IDENTITY_LOCATION_001",
+  "name": "身份与位置关联",
+  "categories": [
+    "C1",
+    "C3"
+  ],
+  "description": "身份与位置关联",
+  "rules": [
+    {
+      "condition": "姓名/身份标识与地址或坐标关联时，标记可识别位置组合。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

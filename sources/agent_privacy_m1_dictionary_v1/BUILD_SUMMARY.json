@@ -1,0 +1,10 @@
+{
+  "categories": 9,
+  "subcategories": 101,
+  "regex_files": 101,
+  "dictionary_files": 101,
+  "context_files": 101,
+  "cross_category_files": 8,
+  "validator_files": 4,
+  "total_files": 319
+}

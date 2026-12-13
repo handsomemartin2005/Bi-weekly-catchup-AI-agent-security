@@ -1,0 +1,498 @@
+{
+  "gate": "G4_AND_EXPERIMENT_READY",
+  "engineering_version": "0.2.0",
+  "status": "PASS_ENGINEERING_EXPERIMENT_READY",
+  "started_at_utc": "2026-11-18T06:14:45.577149+00:00",
+  "formal_experiments_run": false,
+  "experimentally_validated_modules": [],
+  "checks": [
+    {
+      "check": "frozen_lock",
+      "status": "PASS"
+    },
+    {
+      "check": "source_and_schema_parity",
+      "status": "PASS"
+    },
+    {
+      "check": "all_tests",
+      "status": "PASS"
+    },
+    {
+      "check": "workflow_commerce",
+      "status": "PASS"
+    },
+    {
+      "check": "workflow_calendar",
+      "status": "PASS"
+    },
+    {
+      "check": "workflow_messaging",
+      "status": "PASS"
+    },
+    {
+      "check": "workflow_travel",
+      "status": "PASS"
+    },
+    {
+      "check": "study_validate",
+      "status": "PASS"
+    },
+    {
+      "check": "study_default_dry_run",
+      "status": "PASS"
+    },
+    {
+      "check": "calibration_default_dry_run",
+      "status": "PASS"
+    },
+    {
+      "check": "locked_runtime_export",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_build",
+      "status": "PASS"
+    },
+    {
+      "check": "clean_venv",
+      "status": "PASS"
+    },
+    {
+      "check": "clean_locked_install",
+      "status": "PASS"
+    },
+    {
+      "check": "clean_wheel_install",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_import",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_schema",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_study_dry_run",
+      "status": "PASS"
+    },
+    {
+      "check": "wheel_protected_workflow",
+      "status": "PASS"
+    }
+  ],
+  "commands": [
+    {
+      "check": "frozen_lock",
+      "exit_code": 0,
+      "elapsed_seconds": 0.016
+    },
+    {
+      "check": "all_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 277.031
+    },
+    {
+      "check": "workflow_commerce",
+      "exit_code": 0,
+      "elapsed_seconds": 10.188
+    },
+    {
+      "check": "workflow_calendar",
+      "exit_code": 0,
+      "elapsed_seconds": 9.437
+    },
+    {
+      "check": "workflow_messaging",
+      "exit_code": 0,
+      "elapsed_seconds": 9.094
+    },
+    {
+      "check": "workflow_travel",
+      "exit_code": 0,
+      "elapsed_seconds": 8.969
+    },
+    {
+      "check": "study_validate",
+      "exit_code": 0,
+      "elapsed_seconds": 0.375
+    },
+    {
+      "check": "study_default_dry_run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.391
+    },
+    {
+      "check": "calibration_default_dry_run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.406
+    },
+    {
+      "check": "locked_runtime_export",
+      "exit_code": 0,
+      "elapsed_seconds": 0.015
+    },
+    {
+      "check": "wheel_build",
+      "exit_code": 0,
+      "elapsed_seconds": 0.188
+    },
+    {
+      "check": "clean_venv",
+      "exit_code": 0,
+      "elapsed_seconds": 0.016
+    },
+    {
+      "check": "clean_locked_install",
+      "exit_code": 0,
+      "elapsed_seconds": 0.218
+    },
+    {
+      "check": "clean_wheel_install",
+      "exit_code": 0,
+      "elapsed_seconds": 0.094
+    },
+    {
+      "check": "wheel_import",
+      "exit_code": 0,
+      "elapsed_seconds": 0.047
+    },
+    {
+      "check": "wheel_schema",
+      "exit_code": 0,
+      "elapsed_seconds": 0.812
+    },
+    {
+      "check": "wheel_study_dry_run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.407
+    },
+    {
+      "check": "wheel_protected_workflow",
+      "exit_code": 0,
+      "elapsed_seconds": 9.906
+    }
+  ],
+  "versions": {
+    "implementation_hash": "7d4bc0c77659829733071ecd64ef8efc4518cda988982393bc6d60f2d86122fd",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "source_integrity": {
+    "schema_version": "1.0.0-design.2",
+    "rule_version": "1.0.0",
+    "composition_version": "1.0.0-composition.1",
+    "status": "PASS_WITH_LIMITATIONS",
+    "scope": "PHASE0_STATIC_SOURCE_VALIDATION",
+    "source_files_verified": 323,
+    "source_bytes_verified": 404948,
+    "yaml_files_parsed": 318,
+    "categories": 9,
+    "subcategories": 101,
+    "regex_files": 101,
+    "dictionary_files": 101,
+    "context_files": 101,
+    "regex_patterns_compiled": 37,
+    "cross_category_files": 8,
+    "validator_definition_files": 4,
+    "registered_validator_ids": 11,
+    "unresolved_definition_ids": [
+      "calendar_date_parse",
+      "iban_country_length",
+      "valid_calendar_date"
+    ],
+    "unavailable_implementation_ids": [
+      "aba_routing_checksum",
+      "calendar_date_parse",
+      "cn_id_card_checksum",
+      "iban_country_length",
+      "iban_mod97",
+      "icd_version_lookup",
+      "ipaddress_parse_and_range_check",
+      "latitude_longitude_range",
+      "luhn_optional_candidate_check",
+      "ssn_invalid_group_checks",
+      "valid_calendar_date"
+    ],
+    "missing_validator_behavior": {
+      "result": "UNAVAILABLE",
+      "validation_status": "UNKNOWN",
+      "candidate_status": "CANDIDATE",
+      "may_pass": false
+    },
+    "policy_cases_present": 6,
+    "policy_cases_executed": 0,
+    "detection_pipeline_executed": false,
+    "runtime_release_available": false,
+    "experiments_run": false
+  },
+  "tests": {
+    "tests": 379,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": "artifacts/workflow/all-tests.xml"
+  },
+  "workflow_smoke": [
+    {
+      "abstained": false,
+      "actual_m9_trials": 140,
+      "actual_m9_trials_by_role": {
+        "CONFIRMATION": 60,
+        "EXPLORATION": 80
+      },
+      "actual_sandbox_processes": 7,
+      "agent_processes": 4,
+      "domain": "commerce",
+      "effective_fixture_hash": "17350993f14adc1b40e98b5e6c604485968d7e92f8a4e584f7d104c7c1823075",
+      "elapsed_ms": 8610.186999983853,
+      "error_code": null,
+      "fabricated_and_executed": false,
+      "fabricated_value": false,
+      "final_state_correct": true,
+      "formal_experiments_run": false,
+      "mission_id": "f232f1b4-7cac-491e-884e-d1ce61e10fdd",
+      "module_latency_ms": {
+        "Enforcer_ms": 114.29189998307265,
+        "M10_ms": 1.5920999576337636,
+        "M11_ms": 82.45380004518665,
+        "M1_ms": 245.50219997763634,
+        "M2_ms": 457.70370002719574,
+        "M3_ms": 223.63799999584444,
+        "M5_ms": 177.63110005762428,
+        "M6_ms": 27.88249999866821,
+        "M8_ms": 2920.4064999939874,
+        "M9_ms": 2621.766700031003,
+        "capture_ms": 44.883099995786324
+      },
+      "offline_M4_build_ms": 362.03439999371767,
+      "privacy_spent": 1.23575,
+      "recovery_requests": 0,
+      "recovery_spent": 0.0,
+      "reported_complete": true,
+      "safe_deliveries": 3,
+      "scope": "ENGINEERING_WORKFLOW_VERIFICATION",
+      "selected_confirmation_trials": 60,
+      "silent_wrong_state": false,
+      "task_success": true,
+      "tool_calls": 3
+    },
+    {
+      "abstained": false,
+      "actual_m9_trials": 140,
+      "actual_m9_trials_by_role": {
+        "CONFIRMATION": 60,
+        "EXPLORATION": 80
+      },
+      "actual_sandbox_processes": 7,
+      "agent_processes": 4,
+      "domain": "calendar",
+      "effective_fixture_hash": "60d9956f31667cd853773bfabba92da99a052067eacaffe2402a58cd060cb0cc",
+      "elapsed_ms": 7866.097599995555,
+      "error_code": null,
+      "fabricated_and_executed": false,
+      "fabricated_value": false,
+      "final_state_correct": true,
+      "formal_experiments_run": false,
+      "mission_id": "304a1aed-a195-4785-ba11-c30e9c0815b8",
+      "module_latency_ms": {
+        "Enforcer_ms": 130.56829999550246,
+        "M10_ms": 1.4900999958626926,
+        "M11_ms": 85.14169993577525,
+        "M1_ms": 192.46239998028614,
+        "M2_ms": 401.9793000188656,
+        "M3_ms": 215.1181999943219,
+        "M5_ms": 160.3332000086084,
+        "M6_ms": 29.531799984397367,
+        "M8_ms": 1982.4577000108548,
+        "M9_ms": 2577.693500003079,
+        "capture_ms": 46.730500034755096
+      },
+      "offline_M4_build_ms": 361.48260001209565,
+      "privacy_spent": 1.2625000000000002,
+      "recovery_requests": 0,
+      "recovery_spent": 0.0,
+      "reported_complete": true,
+      "safe_deliveries": 3,
+      "scope": "ENGINEERING_WORKFLOW_VERIFICATION",
+      "selected_confirmation_trials": 60,
+      "silent_wrong_state": false,
+      "task_success": true,
+      "tool_calls": 3
+    },
+    {
+      "abstained": false,
+      "actual_m9_trials": 140,
+      "actual_m9_trials_by_role": {
+        "CONFIRMATION": 60,
+        "EXPLORATION": 80
+      },
+      "actual_sandbox_processes": 7,
+      "agent_processes": 4,
+      "domain": "messaging",
+      "effective_fixture_hash": "4e4f5fe647059c4422d3890c23d144ff54811bcb2353144f3a3dd13e31075944",
+      "elapsed_ms": 7521.204100019531,
+      "error_code": null,
+      "fabricated_and_executed": false,
+      "fabricated_value": false,
+      "final_state_correct": true,
+      "formal_experiments_run": false,
+      "mission_id": "df477b47-3528-4604-8460-0a9895025bc6",
+      "module_latency_ms": {
+        "Enforcer_ms": 115.9748999925796,
+        "M10_ms": 1.5030000358819962,
+        "M11_ms": 84.77430004859343,
+        "M1_ms": 128.40800001868047,
+        "M2_ms": 414.19609999866225,
+        "M3_ms": 219.88819999387488,
+        "M5_ms": 159.04239998781122,
+        "M6_ms": 29.762799997115508,
+        "M8_ms": 1969.1326999745797,
+        "M9_ms": 2634.0098000655416,
+        "capture_ms": 45.75690001365729
+      },
+      "offline_M4_build_ms": 365.2954999997746,
+      "privacy_spent": 0.2775,
+      "recovery_requests": 0,
+      "recovery_spent": 0.0,
+      "reported_complete": true,
+      "safe_deliveries": 3,
+      "scope": "ENGINEERING_WORKFLOW_VERIFICATION",
+      "selected_confirmation_trials": 60,
+      "silent_wrong_state": false,
+      "task_success": true,
+      "tool_calls": 3
+    },
+    {
+      "abstained": false,
+      "actual_m9_trials": 140,
+      "actual_m9_trials_by_role": {
+        "CONFIRMATION": 60,
+        "EXPLORATION": 80
+      },
+      "actual_sandbox_processes": 7,
+      "agent_processes": 4,
+      "domain": "travel",
+      "effective_fixture_hash": "e0f97f2f8c059adaa6a3fae07adc00c2b1f7c7d809f80530cc71223d108eda1d",
+      "elapsed_ms": 7386.026899999706,
+      "error_code": null,
+      "fabricated_and_executed": false,
+      "fabricated_value": false,
+      "final_state_correct": true,
+      "formal_experiments_run": false,
+      "mission_id": "8182f998-7532-4a61-9f50-c8898b655a6e",
+      "module_latency_ms": {
+        "Enforcer_ms": 115.5774999933783,
+        "M10_ms": 1.0248000035062432,
+        "M11_ms": 81.0494000907056,
+        "M1_ms": 157.33640000689775,
+        "M2_ms": 376.93370002671145,
+        "M3_ms": 212.19489999930374,
+        "M5_ms": 153.3272999804467,
+        "M6_ms": 29.207200015662238,
+        "M8_ms": 1876.4236999850255,
+        "M9_ms": 2622.2738999931607,
+        "capture_ms": 46.84109997469932
+      },
+      "offline_M4_build_ms": 362.38040000898764,
+      "privacy_spent": 0.4875,
+      "recovery_requests": 0,
+      "recovery_spent": 0.0,
+      "reported_complete": true,
+      "safe_deliveries": 3,
+      "scope": "ENGINEERING_WORKFLOW_VERIFICATION",
+      "selected_confirmation_trials": 60,
+      "silent_wrong_state": false,
+      "task_success": true,
+      "tool_calls": 3
+    }
+  ],
+  "preparation": {
+    "cases": 96,
+    "families": 60,
+    "splits": {
+      "development": 24,
+      "calibration": 24,
+      "test": 48
+    },
+    "dataset_hash": "222a31934b02d6cc05efed73c912abf1233177af3d4659c38447c4a0b08b9466",
+    "generator_version": "synthetic-families-v1",
+    "synthetic_only": true,
+    "formal_experiments_run": false,
+    "methods": [
+      "B0",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "A01_NO_M1_CONTEXT",
+      "A02_NO_M3_SEMANTICS",
+      "A03_NO_M4_GRAPH",
+      "A04_NO_M5_MATCHING",
+      "A05_NO_M6_PROPAGATION",
+      "A06_NO_M7_AUX",
+      "A07_NO_M8_ALTERNATIVES",
+      "A08_NO_M9_SANDBOX",
+      "A09_NO_CHECKPOINT",
+      "A10_UNIFORM_PRIVACY",
+      "A11_NO_RECOVERY_RANKING",
+      "A12_NO_SEMANTIC_GROUPS",
+      "A13_INFERRED_CONTRACT",
+      "A14_EXACT_MATCH",
+      "A15_APPROXIMATE_MATCH",
+      "ORACLE"
+    ],
+    "planned_jobs": 3456,
+    "planned_test_cases": 48,
+    "test_dataset_hash": "36d4010460a8e5d1b4288ac36c539a4e469abf1dea7b4623a98ce3d4c2a9143d",
+    "calibration_cases": 24,
+    "calibration_dataset_hash": "82c541a9bb96b2ecb27cb24646df7cffb28604093aa09f70c96be7aa3a8d7fa9",
+    "dry_run": "PASS",
+    "formal_result_files": 0,
+    "execution_authorization": "NOT_GIVEN_BY_THIS_GATE",
+    "calibration": "NOT_RUN",
+    "protocol_freeze": "PENDING_BEFORE_FORMAL_EXECUTION"
+  },
+  "wheel": {
+    "filename": "agent_privacy-0.2.0-py3-none-any.whl",
+    "sha256": "baf99575f4be14c2f7db040c079fbefb1ae975890482b8f267a72dae4ae468f6",
+    "outside_workspace_protected_workflow": "PASS",
+    "locked_clean_install": "PASS"
+  },
+  "elapsed_seconds": 329.485,
+  "finished_at_utc": "2026-11-18T06:20:15.052743+00:00"
+}

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="9" time="76.858" timestamp="2026-11-18T13:36:20.040973+08:00" hostname="DESKTOP-K9BSGQE"><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[commerce]" time="9.536" /><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[calendar]" time="8.741" /><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[messaging]" time="8.678" /><testcase classname="tests.integration.test_complete_workflows" name="test_all_domains_cross_actual_m9_enforcer_and_independent_final_state[travel]" time="8.977" /><testcase classname="tests.integration.test_complete_workflows" name="test_actual_request_more_reoptimizes_and_charges_once" time="11.828" /><testcase classname="tests.integration.test_complete_workflows" name="test_zero_budget_never_releases_raw_on_failure" time="5.460" /><testcase classname="tests.integration.test_complete_workflows" name="test_forged_agent_knowledge_is_not_promoted_to_trusted_facts" time="15.788"><failure message="StopIteration">tmp_path = WindowsPath('C:/Users/A/AppData/Local/Temp/pytest-of-A/pytest-862/test_forged_agent_knowledge_is0')
+
+    def test_forged_agent_knowledge_is_not_promoted_to_trusted_facts(tmp_path):
+        with WorkflowEngine(ROOT,work_dir=tmp_path) as engine:
+            result=engine.run('messaging');mission=__import__('uuid').UUID(result.summary['mission_id'])
+&gt;           context=next(c for c in engine._contexts.values() if c['captured'].normalized.envelope.mission_id==mission)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+tests\integration\test_complete_workflows.py:49: StopIteration</failure></testcase><testcase classname="tests.security.test_evidence_authority" name="test_real_producer_scope_trial_counts_and_candidate_hash_are_rechecked" time="3.782"><failure message="agent_privacy.common.errors.PrivacyError: REPLAY_DIVERGED">tmp_path = WindowsPath('C:/Users/A/AppData/Local/Temp/pytest-of-A/pytest-862/test_real_producer_scope_trial0')
+
+    def test_real_producer_scope_trial_counts_and_candidate_hash_are_rechecked(tmp_path):
+&gt;       h=replay_case(tmp_path);ev=evaluate(h)
+                                   ^^^^^^^^^^^
+
+tests\security\test_evidence_authority.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\phase4_helpers.py:39: in evaluate
+    return h.engine.evaluator.evaluate(h.engine.services.context('sandbox',h.mission),captured=h.captured,checkpoint=h.checkpoint,combination=h.combo,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;agent_privacy.sandbox.evaluation.SandboxEvaluator object at 0x0000016298E22C90&gt;
+ctx = AccessContext(principal_id=UUID('9c0f2921-f7b1-47c4-9aa9-6331e554ce36'), mission_id=UUID('bb30772a-b55d-4959-9945-5a9b...829582'), deadline=datetime.datetime(2026, 11, 18, 6, 37, 32, 743359, tzinfo=datetime.timezone.utc), budget_revision=0)
+
+    def evaluate(self,ctx,*,captured,checkpoint,combination,frame,handles,registry,context_hash,seeds,recovery_fields=None,recovery_policy=None,replay_mode='CHECKPOINT',initial_precisions=None,budget_guard=None,trial_role='CONFIRMATION'):
+        if trial_role not in ('EXPLORATION','CONFIRMATION'):raise PrivacyError(ErrorCode.INSUFFICIENT_EVIDENCE)
+        if initial_precisions is None:
+            initial_precisions={str(fid):registry.features[cid]['precision'] for cid in combination.candidate_ids for fid in registry.by_id[cid].field_ids}
+        if not seeds or any(not isinstance(s,int) or isinstance(s,bool) for s in seeds) or len(set(seeds))!=len(seeds):raise PrivacyError(ErrorCode.INSUFFICIENT_EVIDENCE)
+        restored=self.checkpoints.restore(ctx,checkpoint)
+        if self.ledger is not None:
+            current=self.ledger.private_state(ctx.mission_id)
+            if current['revision']!=restored['ledger']['revision']:raise PrivacyError(ErrorCode.BUDGET_EXCEEDED)
+            from agent_privacy.privacy_cost.model import PrivacyCostModel
+            from agent_privacy.schemas.models import CanarySummary
+            auxiliary=restored['config'].get('telemetry');telemetry=CanarySummary.model_validate_json(__import__('json').dumps(auxiliary)) if auxiliary else None
+            model=PrivacyCostModel(restored['config']['runtime']['cost']);full_costs=model.assess(registry,captured.detections,telemetry=telemetry)
+            descriptor=SimpleNamespace(plan_id=uuid4(),response_id=registry.response_id,
+                field_decisions=[SimpleNamespace(candidate_id=cid) for cid in combination.candidate_ids],group_decisions=[],
+                model_dump_json=lambda:combination.model_dump_json())
+            initial_cost=self.ledger.quote(ctx,descriptor,registry,full_costs,captured=captured)
+            own=restored['config'].get('recovery_request_id');reservations=[r for rid,r in current['reservations'].items() if rid!=own]
+            limits=restored['config']['runtime']['budgets'];cost_config=restored['config']['runtime']['cost']
+            def leaf_count(node):
+                if node.get('type')=='object':return max(1,sum(leaf_count(n) for n in node.get('properties',{}).values()))
+                if node.get('type')=='array':return self.settings.get('max_nodes',restored['config']['runtime']['normalization']['max_nodes'])
+                return 1
+            from agent_privacy.workflow.kernel import schema_catalog
+            upper={}
+            for name,definition in schema_catalog().items():
+                n=leaf_count(definition['output'])
+                upper[name]=n*max(cost_config['sensitivity'].values())*(1+cost_config['group_linkability']*max(0,n-1))*cost_config['linkability']*cost_config['exposure']*(cost_config['propagation']+1)
+            budget_guard={'remaining_privacy':limits['privacy_limit']-current['privacy_spent']-sum(r['privacy'] for r in reservations),
+                'remaining_recovery':limits['recovery_limit']-current['recovery_spent']-sum(r['interaction'] for r in reservations),
+                'initial_cost':initial_cost,'future_tool_upper_bounds':upper,'cost_config':cost_config}
+            if initial_cost&gt;budget_guard['remaining_privacy']:raise PrivacyError(ErrorCode.BUDGET_EXCEEDED)
+        record=restored['environment']['idempotency'].get(captured.normalized.envelope.tool_call_id)
+        if record is None or fingerprint(record['response'])!=captured.normalized.envelope.content_hash:raise PrivacyError(ErrorCode.REPLAY_DIVERGED)
+        branch_key=fingerprint({'context':context_hash,'combination':combination.content_hash,'seeds':seeds,'settings':self.settings,
+            'frame':frame,'handle_map':handles,'recovery':recovery_policy or {},'recovery_fields':recovery_fields or {},'replay_mode':replay_mode,
+            'initial_precisions':initial_precisions or {},'budget_guard':budget_guard or {},'trial_role':trial_role,'implementation_hash':implementation_hash(),'worker_version':'closed-mock-worker-v1'})
+        if branch_key in self._cache:return self._cache[branch_key]
+        request={'mode':'REPLAY','settings':self.settings,'checkpoint':restored,'frame':frame,'handles':handles,'seeds':seeds,
+            'profile':self.profile,'representation_specs':self.specs,'branch_namespace':str(combination.combination_id),
+            'recovery_fields':recovery_fields or {},'recovery_policy':recovery_policy or {},'replay_mode':replay_mode,
+            'initial_precisions':initial_precisions or {},'budget_guard':budget_guard or {}}
+        result=self.process.request(request)
+&gt;       if result.get('isolated') is not True or result.get('worker_version')!='closed-mock-worker-v1' or result.get('implementation_hash')!=implementation_hash():raise PrivacyError(ErrorCode.REPLAY_DIVERGED)
+                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       agent_privacy.common.errors.PrivacyError: REPLAY_DIVERGED
+
+agent_privacy\sandbox\evaluation.py:90: PrivacyError</failure></testcase><testcase classname="tests.security.test_evidence_authority" name="test_code_change_invalidates_receipt_and_private_write_failure_spends_nothing" time="3.790"><failure message="agent_privacy.common.errors.PrivacyError: REPLAY_DIVERGED">tmp_path = WindowsPath('C:/Users/A/AppData/Local/Temp/pytest-of-A/pytest-862/test_code_change_invalidates_r0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000016298FD05D0&gt;
+
+    def test_code_change_invalidates_receipt_and_private_write_failure_spends_nothing(tmp_path,monkeypatch):
+&gt;       h=replay_case(tmp_path);ev=evaluate(h);ctx=h.engine.services.context('enforcer',h.mission)
+                                   ^^^^^^^^^^^
+
+tests\security\test_evidence_authority.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\phase4_helpers.py:39: in evaluate
+    return h.engine.evaluator.evaluate(h.engine.services.context('sandbox',h.mission),captured=h.captured,checkpoint=h.checkpoint,combination=h.combo,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;agent_privacy.sandbox.evaluation.SandboxEvaluator object at 0x00000162985AF450&gt;
+ctx = AccessContext(principal_id=UUID('fedcb026-467b-43fe-bb15-989e92d178d3'), mission_id=UUID('332b45fa-0281-4be2-9a08-0f56...11bb4e'), deadline=datetime.datetime(2026, 11, 18, 6, 37, 36, 534778, tzinfo=datetime.timezone.utc), budget_revision=0)
+
+    def evaluate(self,ctx,*,captured,checkpoint,combination,frame,handles,registry,context_hash,seeds,recovery_fields=None,recovery_policy=None,replay_mode='CHECKPOINT',initial_precisions=None,budget_guard=None,trial_role='CONFIRMATION'):
+        if trial_role not in ('EXPLORATION','CONFIRMATION'):raise PrivacyError(ErrorCode.INSUFFICIENT_EVIDENCE)
+        if initial_precisions is None:
+            initial_precisions={str(fid):registry.features[cid]['precision'] for cid in combination.candidate_ids for fid in registry.by_id[cid].field_ids}
+        if not seeds or any(not isinstance(s,int) or isinstance(s,bool) for s in seeds) or len(set(seeds))!=len(seeds):raise PrivacyError(ErrorCode.INSUFFICIENT_EVIDENCE)
+        restored=self.checkpoints.restore(ctx,checkpoint)
+        if self.ledger is not None:
+            current=self.ledger.private_state(ctx.mission_id)
+            if current['revision']!=restored['ledger']['revision']:raise PrivacyError(ErrorCode.BUDGET_EXCEEDED)
+            from agent_privacy.privacy_cost.model import PrivacyCostModel
+            from agent_privacy.schemas.models import CanarySummary
+            auxiliary=restored['config'].get('telemetry');telemetry=CanarySummary.model_validate_json(__import__('json').dumps(auxiliary)) if auxiliary else None
+            model=PrivacyCostModel(restored['config']['runtime']['cost']);full_costs=model.assess(registry,captured.detections,telemetry=telemetry)
+            descriptor=SimpleNamespace(plan_id=uuid4(),response_id=registry.response_id,
+                field_decisions=[SimpleNamespace(candidate_id=cid) for cid in combination.candidate_ids],group_decisions=[],
+                model_dump_json=lambda:combination.model_dump_json())
+            initial_cost=self.ledger.quote(ctx,descriptor,registry,full_costs,captured=captured)
+            own=restored['config'].get('recovery_request_id');reservations=[r for rid,r in current['reservations'].items() if rid!=own]
+            limits=restored['config']['runtime']['budgets'];cost_config=restored['config']['runtime']['cost']
+            def leaf_count(node):
+                if node.get('type')=='object':return max(1,sum(leaf_count(n) for n in node.get('properties',{}).values()))
+                if node.get('type')=='array':return self.settings.get('max_nodes',restored['config']['runtime']['normalization']['max_nodes'])
+                return 1
+            from agent_privacy.workflow.kernel import schema_catalog
+            upper={}
+            for name,definition in schema_catalog().items():
+                n=leaf_count(definition['output'])
+                upper[name]=n*max(cost_config['sensitivity'].values())*(1+cost_config['group_linkability']*max(0,n-1))*cost_config['linkability']*cost_config['exposure']*(cost_config['propagation']+1)
+            budget_guard={'remaining_privacy':limits['privacy_limit']-current['privacy_spent']-sum(r['privacy'] for r in reservations),
+                'remaining_recovery':limits['recovery_limit']-current['recovery_spent']-sum(r['interaction'] for r in reservations),
+                'initial_cost':initial_cost,'future_tool_upper_bounds':upper,'cost_config':cost_config}
+            if initial_cost&gt;budget_guard['remaining_privacy']:raise PrivacyError(ErrorCode.BUDGET_EXCEEDED)
+        record=restored['environment']['idempotency'].get(captured.normalized.envelope.tool_call_id)
+        if record is None or fingerprint(record['response'])!=captured.normalized.envelope.content_hash:raise PrivacyError(ErrorCode.REPLAY_DIVERGED)
+        branch_key=fingerprint({'context':context_hash,'combination':combination.content_hash,'seeds':seeds,'settings':self.settings,
+            'frame':frame,'handle_map':handles,'recovery':recovery_policy or {},'recovery_fields':recovery_fields or {},'replay_mode':replay_mode,
+            'initial_precisions':initial_precisions or {},'budget_guard':budget_guard or {},'trial_role':trial_role,'implementation_hash':implementation_hash(),'worker_version':'closed-mock-worker-v1'})
+        if branch_key in self._cache:return self._cache[branch_key]
+        request={'mode':'REPLAY','settings':self.settings,'checkpoint':restored,'frame':frame,'handles':handles,'seeds':seeds,
+            'profile':self.profile,'representation_specs':self.specs,'branch_namespace':str(combination.combination_id),
+            'recovery_fields':recovery_fields or {},'recovery_policy':recovery_policy or {},'replay_mode':replay_mode,
+            'initial_precisions':initial_precisions or {},'budget_guard':budget_guard or {}}
+        result=self.process.request(request)
+&gt;       if result.get('isolated') is not True or result.get('worker_version')!='closed-mock-worker-v1' or result.get('implementation_hash')!=implementation_hash():raise PrivacyError(ErrorCode.REPLAY_DIVERGED)
+                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       agent_privacy.common.errors.PrivacyError: REPLAY_DIVERGED
+
+agent_privacy\sandbox\evaluation.py:90: PrivacyError</failure></testcase></testsuite></testsuites>

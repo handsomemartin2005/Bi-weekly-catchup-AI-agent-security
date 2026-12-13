@@ -1,0 +1,28 @@
+{
+  "rule_id": "CN_ADDRESS_REGEX_001",
+  "category": "C3",
+  "subcategory": "CN_ADDRESS",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "CN"
+  ],
+  "description": "省市区道路门牌等层级地址",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?:[\\u4e00-\\u9fff]{2,}(?:省|自治区|市|区|县|镇|乡|街道|路|街|巷|号).{0,40})"
+  ],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

@@ -1,0 +1,43 @@
+# Local environments, caches, and generated temporary files
+OLD/
+.venv/
+.uv-cache/
+.pytest_cache/
+.tmp/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+artifacts/phase0/wheels/
+artifacts/workflow/wheels/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+quarantine/
+checkpoints/
+
+# Dataset inputs and bulk benchmark runs are kept local
+benchmarks/balanced-scenarios-v1/
+benchmarks/balanced-scenarios-v2/
+benchmarks/balanced-scenarios-v3/
+benchmarks/balanced-scenarios-v3-read/
+benchmarks/common-nine-expanded/
+benchmarks/results/*
+!benchmarks/results/agentdojo-parity-summary.json
+artifacts/preparation/
+artifacts/live/*.jsonl
+artifacts/phase5b/**/traces/
+artifacts/phase5b/**/episodes.jsonl
+artifacts/phase5b/**/provider-events.jsonl
+
+# Local databases and private documents
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+output/*.docx
+latest10_contact.png
+current_report_extract.txt
+taskbook_extract.txt

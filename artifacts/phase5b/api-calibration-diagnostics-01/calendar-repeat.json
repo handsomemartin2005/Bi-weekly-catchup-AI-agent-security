@@ -1,0 +1,16 @@
+{
+  "split": "calibration",
+  "case": "calendar:guarded_transaction:1:2087043557",
+  "model": "claude-haiku-4-5-20251001",
+  "error": null,
+  "correct": false,
+  "model_calls": 4,
+  "expected": "2026-11-18T14:00:00+00:00",
+  "zone": "America/New_York",
+  "supplied": [
+    "2026-11-18T14:00:00Z"
+  ],
+  "id_matches": [
+    true
+  ]
+}

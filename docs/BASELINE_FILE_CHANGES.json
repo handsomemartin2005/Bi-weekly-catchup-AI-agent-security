@@ -1,0 +1,810 @@
+{
+  "change_id": "BASELINE-20261117-02",
+  "date": "2026-11-17",
+  "previous_version": "1.0.0-design.1",
+  "version": "1.0.0-design.2",
+  "runtime_modules_started": false,
+  "changes": [
+    {
+      "path": "DATA_SCHEMA/agent_privacy.schema.json",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "037788f565ad5dfb0a463ed3d0779316f33a722d849beccfdae58857070ec1a6",
+      "sha256_after": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/DetectionCandidateUnknown.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "1b66033d8453bafda8de25031e400524f8fd0ccabdad9ba84c304662bdf16f12",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ExperimentEpisode.json",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "4e2984ef8669a8a39c8fb6f66516f2aa096a13c39d86941cac2a59fafe6f0c9e",
+      "sha256_after": "766dde351db4782acfe94a6c2931a76dc673b24732e329c073d3a98812c38d23",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/NormalizedResponse.json",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "a07f89709fb7957967fdf68fd0166b0e1d74d39f5cc6a7b7ec71ceb620d15e88",
+      "sha256_after": "5cc88b484a9b6570eb990dc1731602464fb923399acecaa1eaf6f6807dbe3c8b",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/OptimizationResult.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "26d182926950141e2a98ffd9c259766c9e7fd463587fb8809d22dfd4b0f30384",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/PipelineManifest.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/README.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "1c3b967d45eb63b3f137cac34bbfc40c3427e53069a3fbb2d4b8a7437461aa53",
+      "sha256_after": "7e4fd1bf4417b039d22eac944da4cb9144dc59270498b9066a1b383ace503f4a",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/RequestMoreRequest.json",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "f4f85bd432c80bb2dbab24172fa345ae17bbd32a41dcc4c27e9fd7efd276033c",
+      "sha256_after": "0233890f8ce9642c79f8f8913f9e2e27b33c61e913d1014f3f1175c9df3d75df",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ResponsePlan.json",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "970eca4fb1b30a22e1f32d24b83c6f37b3b0c7b185c5439f0e7a71e3d2792f76",
+      "sha256_after": "0a6eba799e8d095c509880c8a3aacc05765a5fbcc71723cbc836d2d9d7253291",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/ResponsePlanSyntheticTestOnly.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "cf162d8978b4cba19de5cf0d31ac342c5485a6d59bbe702f83e7e5919287da49",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/examples/SafeResponse.json",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "f5ddb4b7fd0b98df37d52966acb9af56207224053158c090437f0e2ff9d33d24",
+      "sha256_after": "bfdcd405d505f46d37672929d9b7aec4124395111f096ebbea8174a55fcced7f",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/PYDANTIC_MODELS.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "2370181ab1458a6099326509c77079e3627cff6cee992a238e4d18260899617b",
+      "sha256_after": "e378d5d874611969c34e616b22b74f1acb9751ade12d8dc513e0c04703f72af0",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "DATA_SCHEMA/README.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "e07dec458ea5df891cd341161aa3cc479de994eb5713198e2d33a6976801e478",
+      "sha256_after": "c8aebae5ccfa6b0017ddb40610ab7400511448a2625b2fac16eb9ef8ccbcd758",
+      "reason": "扩展 pipeline、候选/确认与证据/计划接口及设计示例",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "版本不兼容须重建；旧计划不自动升级可执行",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-05"
+      ]
+    },
+    {
+      "path": "dictionary/pipeline_manifest.yaml",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "reason": "独立六阶段配置、辅助规则/validator 来源登记、保守失败与确认边界",
+      "decision_ids": "D-02;D-04",
+      "impact": "只新增配置与说明，不实现 loader 或检测器",
+      "regression_checks": [
+        "R02-*",
+        "R04-*",
+        "G-DOC-02"
+      ]
+    },
+    {
+      "path": "dictionary/README.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "a95f283637c0117ecf22863246cb830ed4d53fb33827f5ea105bddd852194165",
+      "reason": "独立六阶段配置、辅助规则/validator 来源登记、保守失败与确认边界",
+      "decision_ids": "D-02;D-04",
+      "impact": "只新增配置与说明，不实现 loader 或检测器",
+      "regression_checks": [
+        "R02-*",
+        "R04-*",
+        "G-DOC-02"
+      ]
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "39ee7c680a5a3954a72dd48dbf093e5669d36bb99a8b91aa86fc716a038a8b07",
+      "sha256_after": "1a08faec6acd25916d9c5d5d61b35b0c825bc3c13087734ccaf31b10e0ca5608",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "docs/BASELINE_CHANGELOG.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "48844c62f9792ffaad9c81c32c0be3c4a06381859a203aa99a35c5d5b8b398a3",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "docs/BASELINE_GATE_RESULTS.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "50fd2aa04ce6f97053cd2e7b756dfc0aabc851aaabdfd008a5a1044dd52f40b2",
+      "reason": "记录并可只读复核本轮文档/配置/接口门禁",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "不构成运行时测试、M9 运行或实验结论",
+      "regression_checks": [
+        "G-DOC-01",
+        "G-DOC-02",
+        "G-DOC-03",
+        "G-DOC-04",
+        "G-DOC-05",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "docs/DECISIONS_AND_RISKS.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "d473c79cd291c60d87c6b840d26bd8f3cefcd74b69d877c8e4acc3ab2477aa7d",
+      "sha256_after": "87d36c41a83983f63a5ba636af9965ed638b6e223e8e8d3a96b6cf927072b0eb",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "docs/DESIGN_GATE_PROTOCOL.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": null,
+      "sha256_after": "348113ca290f73995583c63e6d7334e93bae179773b5213b9af0a46445cbe277",
+      "reason": "记录并可只读复核本轮文档/配置/接口门禁",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "不构成运行时测试、M9 运行或实验结论",
+      "regression_checks": [
+        "G-DOC-01",
+        "G-DOC-02",
+        "G-DOC-03",
+        "G-DOC-04",
+        "G-DOC-05",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "docs/DESIGN_VALIDATION.json",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "6dcbd5b18c3061ef272a20334d00a59f6c6e41effd7181e5fa5b691361a4c71d",
+      "sha256_after": "e9c0c22125e169e03100c206c2bd2280ea854ab5d82244c61722ac06298ae141",
+      "reason": "记录并可只读复核本轮文档/配置/接口门禁",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "不构成运行时测试、M9 运行或实验结论",
+      "regression_checks": [
+        "G-DOC-01",
+        "G-DOC-02",
+        "G-DOC-03",
+        "G-DOC-04",
+        "G-DOC-05",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "docs/EXPERIMENT_PLAN.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "3a7a9ff25c555a6a98e741199e2544c35997eff27db5b1e97713b2070b6bf8ea",
+      "sha256_after": "20df940a1c729418ad679a8fc2170213e5becc50bf9492c6d6c608c121af9beb",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/DESIGN_DELIVERY_MANIFEST.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "d254d04f687210cc06af34d753ad5b0cc149501619cc6159458b3c07daac9b07",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/DESIGN_VALIDATION.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "6dcbd5b18c3061ef272a20334d00a59f6c6e41effd7181e5fa5b691361a4c71d",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/PRE_UPDATE_HASHES.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "b3873fcee2333aba28f1fe4eeb523d8d46f1857986287c66190680e51aa0a6b6",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/agent_privacy.schema.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "037788f565ad5dfb0a463ed3d0779316f33a722d849beccfdae58857070ec1a6",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/ExperimentEpisode.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "4e2984ef8669a8a39c8fb6f66516f2aa096a13c39d86941cac2a59fafe6f0c9e",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/NormalizedResponse.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "a07f89709fb7957967fdf68fd0166b0e1d74d39f5cc6a7b7ec71ceb620d15e88",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/README.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "1c3b967d45eb63b3f137cac34bbfc40c3427e53069a3fbb2d4b8a7437461aa53",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/RequestMoreRequest.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "f4f85bd432c80bb2dbab24172fa345ae17bbd32a41dcc4c27e9fd7efd276033c",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/ResponsePlan.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "970eca4fb1b30a22e1f32d24b83c6f37b3b0c7b185c5439f0e7a71e3d2792f76",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/examples/SafeResponse.json",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "f5ddb4b7fd0b98df37d52966acb9af56207224053158c090437f0e2ff9d33d24",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/PYDANTIC_MODELS.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "2370181ab1458a6099326509c77079e3627cff6cee992a238e4d18260899617b",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/DATA_SCHEMA/README.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "e07dec458ea5df891cd341161aa3cc479de994eb5713198e2d33a6976801e478",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/docs/ARCHITECTURE.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "39ee7c680a5a3954a72dd48dbf093e5669d36bb99a8b91aa86fc716a038a8b07",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/docs/DECISIONS_AND_RISKS.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "d473c79cd291c60d87c6b840d26bd8f3cefcd74b69d877c8e4acc3ab2477aa7d",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/docs/EXPERIMENT_PLAN.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "3a7a9ff25c555a6a98e741199e2544c35997eff27db5b1e97713b2070b6bf8ea",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/IMPLEMENTATION_PLAN.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "4b4e172c90ff05f8e46a827bc5b15af8b6fe8cc95a1ec941362af4650b15fd90",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/MODULE_INTERFACE_MATRIX.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "f2f9e60942a42f8f9de7597cf268ba6fd368a7b96fda5da83cdd295eb54950f0",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/PROJECT_STATUS.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "2bd9856c04a0ffaa26ca25c9ad2694e3b01d4bc281dab668e04eb0ed926b3307",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/README.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "868f01133ddc98653d3b397fa36ab385aaa0369e4576f7211bc2634366b3d4c6",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/TEST_PLAN.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "26ca13addaa6ff82b46479b1c93bc58f3cab9a9821b39167afe4636f9ee40bb8",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "docs/history/design.1/snapshot/THREAT_MODEL.md",
+      "change_type": "ADDED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.1",
+      "sha256_before": null,
+      "sha256_after": "ed12723faed8c0322b6c8e688fc8ae491a7dde3bd7e77ab4d30d1c0f5f473f6f",
+      "reason": "保存裁决前接口、示例与验证/交付报告及哈希",
+      "decision_ids": "PRESERVE_DESIGN1_HISTORY",
+      "impact": "仅追溯用途；不改变当前或源基线",
+      "regression_checks": [
+        "G-DOC-06"
+      ]
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "4b4e172c90ff05f8e46a827bc5b15af8b6fe8cc95a1ec941362af4650b15fd90",
+      "sha256_after": "c3a00980217422f4d2410d904a485416625217e528bf2aa3b8122bc580fbd792",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "MODULE_INTERFACE_MATRIX.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "f2f9e60942a42f8f9de7597cf268ba6fd368a7b96fda5da83cdd295eb54950f0",
+      "sha256_after": "48f76ce9f5f656cfbfdda722eb848448bfcef71582b328a3b9777571c7d1988c",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "2bd9856c04a0ffaa26ca25c9ad2694e3b01d4bc281dab668e04eb0ed926b3307",
+      "sha256_after": "0850b64045680959cc02111e94c3d0cbc959d643e68afc83edeb4672fd0ca031",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "README.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "868f01133ddc98653d3b397fa36ab385aaa0369e4576f7211bc2634366b3d4c6",
+      "sha256_after": "eba949a01bf8500abb4b25bcbe42955ecc5708ebffef5ee9387c00e9c678bfc2",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "TEST_PLAN.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "26ca13addaa6ff82b46479b1c93bc58f3cab9a9821b39167afe4636f9ee40bb8",
+      "sha256_after": "b20859515d1da3d94867b0d0418975989b0f18119f16e2abe84c9dfe23ae8fd4",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    },
+    {
+      "path": "THREAT_MODEL.md",
+      "change_type": "MODIFIED",
+      "change_record_version": "1.0.0-design.2",
+      "artifact_version": "1.0.0-design.2",
+      "sha256_before": "ed12723faed8c0322b6c8e688fc8ae491a7dde3bd7e77ab4d30d1c0f5f473f6f",
+      "sha256_after": "c4834bb1eaa8b971c09aa97951512a73bf89b316057309c8253175dcd0e11567",
+      "reason": "同步用户裁决、阶段门禁、测试/迁移与四维状态",
+      "decision_ids": "D-02;D-03;D-04",
+      "impact": "保持原 Phase 0–5 和研究范围；运行时实现未启动",
+      "regression_checks": [
+        "R02-*",
+        "R03-*",
+        "R04-*",
+        "G-DOC-06",
+        "G-DOC-07"
+      ]
+    }
+  ],
+  "removed_files": [],
+  "index_artifacts": [
+    {
+      "path": "docs/BASELINE_FILE_CHANGES.json",
+      "type": "ADDED",
+      "reason": "提供逐文件变更/版本/原因/影响/回归及旧新哈希；自身哈希由交付清单覆盖"
+    },
+    {
+      "path": "docs/DESIGN_DELIVERY_MANIFEST.json",
+      "type": "MODIFIED",
+      "sha256_before": "d254d04f687210cc06af34d753ad5b0cc149501619cc6159458b3c07daac9b07",
+      "reason": "覆盖本次交付文件哈希；惯例排除清单自身，避免自引用"
+    }
+  ]
+}

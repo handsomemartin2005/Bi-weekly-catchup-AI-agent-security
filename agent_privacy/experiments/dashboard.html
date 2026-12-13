@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:, "><title>隐私实验 · 图谱与通路</title>
+<style>
+:root{color-scheme:dark;font:14px/1.5 Inter,"Microsoft YaHei UI",sans-serif;color:#e8f2fa;background:#0b1320;--line:#29394b;--muted:#a0b2c5;--mint:#59dfba;--blue:#73b8ff;--amber:#ffbd79;--violet:#bc9eff;--red:#ff8b95}*{box-sizing:border-box}body{margin:0}header,main{max-width:1700px;margin:auto}header{display:flex;align-items:center;gap:15px;padding:18px 3vw 12px}h1{font-size:23px;margin:0;letter-spacing:.03em}header b{color:var(--mint);font:20px monospace}#connection{margin-left:auto;color:var(--muted)}main{padding:0 3vw 18px}button,select,input{font:inherit;color:inherit;background:#172536;border:1px solid #36485e;border-radius:6px;padding:6px 10px;max-width:100%}button,select{cursor:pointer}button:hover,button.on{border-color:var(--mint);color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint)}.bar,.toolbar,.tabs,.legend,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{margin-bottom:13px}.bar label{color:var(--muted);display:flex;align-items:center;gap:6px}.bar select{max-width:42vw}.tabs button{border:0;border-radius:0;background:transparent;padding:9px 17px;color:var(--muted);border-bottom:3px solid transparent;font-weight:650}.tabs button.on{color:var(--mint);border-color:var(--mint)}article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#101c2a}.toolbar{padding:10px 14px;border-bottom:1px solid var(--line);min-height:54px}#caption{font-weight:650}.tools{margin-left:auto;display:flex;gap:5px}.tools button{padding:3px 10px}#graph{width:100%;height:clamp(380px,58vh,720px);display:block;touch-action:none;cursor:grab;background-color:#0c1725;background-image:radial-gradient(#24344a .8px,transparent .8px);background-size:17px 17px}#graph:active{cursor:grabbing}svg text{font-family:Inter,"Microsoft YaHei UI",sans-serif;pointer-events:none;user-select:none}svg .hit{cursor:pointer}svg .hit:focus{outline:none}svg .hit:focus circle,svg .hit:hover circle{stroke:white;stroke-width:3}svg .edgeLabel{paint-order:stroke;stroke:#0c1725;stroke-width:5;stroke-linejoin:round}.legend,footer{padding:9px 14px;color:#b3c5d5}.legend{border-top:1px solid var(--line);font-size:12px}.sw{width:19px;height:3px;display:inline-block;margin:0 4px 3px 8px}footer{align-items:baseline;font-size:13px;background:#142334;min-height:40px}#detail{overflow-wrap:anywhere}.hint{color:var(--muted);font-size:12px}.timeline{display:flex;gap:5px;align-items:center}.timeline input{max-width:20vw}#search{width:165px}#picker{max-width:220px}.value{font-family:'IBM Plex Mono',Consolas,monospace}.hidden{display:none!important}@media(max-width:660px){header{padding:12px}main{padding:0 8px}.bar select{max-width:65vw}.toolbar{gap:5px}#caption{width:100%}.tabs{gap:0}.tabs button{padding:8px}#graph{height:445px}.tools{margin-left:0}.timeline input{max-width:40vw}}
+.result-page{padding:16px min(2.5vw,32px);border:1px solid var(--line);border-radius:10px;background:#111e2c}.result-page h2,.result-page h3{margin:12px 0 6px}.result-page p{margin:5px 0 11px}.result-page strong{color:var(--mint)}.result-page .subtle{color:var(--muted)}.result-page .metric{font:600 21px Inter,sans-serif;color:var(--mint)}.result-page .required{display:inline-block;border:1px solid #495378;background:#222d43;border-radius:4px;padding:2px 7px;margin:2px 5px 4px 0}.result-page .scroll{overflow:auto;max-height:415px;margin:8px 0 15px}.result-page table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%}.result-page :is(td,th){padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.result-page thead th{position:sticky;top:0;background:#203144;z-index:1}.result-page .matrix tbody th{position:sticky;left:0;background:#172737}.result-page .matrix thead th{font-size:12px}.result-page .matrix td{text-align:center}.result-page .matrix tr.selected td,.result-page .matrix tr.selected th{background:#20403c}.result-page .kind{padding:2px 5px;border-radius:3px;font-size:12px}.kind-original{background:#263f64;color:#acd3ff}.kind-hidden{background:#333846;color:#c4c9d3}.kind-changed{background:#204a3d;color:#a5efcf}.result-page details{margin:12px 0}.result-page summary{cursor:pointer}.result-page details[open]{padding-bottom:8px}.result-page .winner{border-left:3px solid var(--mint);padding:4px 13px;background:#172d30;margin:12px 0}.result-page .chooser{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.result-page .diff{color:var(--amber)}
+</style></head><body>
+<header><b aria-hidden="true">◎</b><h1>图谱与实验通路</h1><span id="connection" role="status">连接中</span></header><main>
+<div class="bar"><label>实验<select id="run"></select></label><label>步骤<select id="step"></select></label><label><input type="checkbox" id="follow" checked>实时跟随</label><div class="timeline"><label for="time">事件回放</label><input id="time" type="range" min="1" max="1" value="1"><span class="value" id="clock"></span></div></div>
+<section id="mission" style="padding:10px 14px;background:#142334;border-left:3px solid #59dfba"></section>
+<div class="bar" style="margin-top:8px"><button id="back" aria-label="上一个事件">◀</button><button id="play">播放</button><button id="forward" aria-label="下一个事件">▶</button><select id="jump" aria-label="跳转到阶段"></select><strong id="stage" aria-live="polite"></strong></div>
+<div class="tabs"><button data-view="result" class="on">任务结果</button><button data-view="replay">筛选回放</button><button data-view="path">字段通路</button><button data-view="atlas">知识图谱全景</button><button data-view="sets">候选组合流向</button></div>
+<section id="results" class="result-page hidden" aria-label="任务结果"></section>
+<article><div class="toolbar"><span id="caption"></span><input id="search" class="hidden" placeholder="查找图谱节点" aria-label="搜索节点"><select id="picker" aria-label="字段或图节点"></select><div class="tools"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="fit">适应画布</button></div></div>
+<svg id="graph" viewBox="0 0 1120 460" aria-label="交互式知识图谱与实验通路"></svg><div id="legend" class="legend"></div><footer><strong id="selection"></strong><span id="detail"></span></footer></article></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const svg=$('graph'),ns='http://www.w3.org/2000/svg';
+const colors={schema:'#72bdff',task:'#59dfba',semantic:'#bc9eff',set:'#ffbd79',muted:'#8094aa',bad:'#ff8b95'};
+const groups={SchemaField:'Schema 字段',SemanticConcept:'语义概念',SensitiveSubcategory:'敏感子类',CanonicalField:'规范字段',Representation:'表示方式',SensitiveCategory:'敏感类别',TaskAction:'工具动作',Tool:'工具',ToolVersion:'工具版本',Constraint:'约束',DataSource:'来源',EntityType:'实体'};
+const relations={HAS_OUTPUT_FIELD:'输出字段',HAS_INPUT_FIELD:'输入字段',SENSITIVE_AS:'敏感类别',MUST_CO_OCCUR_WITH:'成组使用',INSTANCE_OF:'实例属于',CONSTRAINED_BY:'受约束于',CAN_BE_REPRESENTED_AS:'可表示为',PARENT_OF:'包含子类',DERIVED_FROM:'来源',USED_BY_ACTION:'动作使用'};
+let view='result',graph,graphHash='',events=[],cursor=0,offset=0,current='',fieldId='',nodeId='',setId='',setGroup='all',step=1,zoom=1,pan=[0,0],layer,edges,nodes,busy=false,runSignature='';
+let decision,stepEvents,sets,comparison,histories,selected,frameHeight=460;
+function element(tag,attrs,parent,text){const item=document.createElementNS(ns,tag);for(const [name,value] of Object.entries(attrs))item.setAttribute(name,value);if(text!=null)item.textContent=text;parent.append(item);return item}
+function text(x,y,value,size=12,color='#b3c7d7',align='middle',parent=nodes){return element('text',{x,y,'text-anchor':align,'font-size':size,fill:color},parent,value)}
+function short(value,limit=28){return value.length>limit?value.slice(0,limit-1)+'…':value}
+function detail(title,description){$('selection').textContent=title;$('detail').textContent=description}
+function pickable(item,label,click){item.setAttribute('role','button');item.setAttribute('tabindex','0');item.setAttribute('aria-label',label);item.classList.add('hit');item.onclick=click;item.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();click()}}}
+function point(x,y,label,color,options={}){const block=element('g',{transform:`translate(${x},${y})`},nodes);element('title',{},block,options.tip||label);const radius=options.radius||9;if(options.glow)element('circle',{r:radius+9,fill:color,opacity:.13},block);element('circle',{r:radius,fill:options.glow?color:'#112435',stroke:color,'stroke-width':options.glow?3:2},block);if(label)text(0,radius+18,short(label,options.limit||30),options.size||13,'#e2eef8','middle',block);if(options.sub)text(0,radius+35,short(options.sub,30),11,color,'middle',block);if(options.click)pickable(block,options.tip||label,options.click);return block}
+function wire(from,to,color,label='',opts={}){let [x1,y1]=from,[x2,y2]=to;const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy)||1;const gap=opts.gap??13;x1+=gap*dx/length;y1+=gap*dy/length;x2-=gap*dx/length;y2-=gap*dy/length;const middle=(x1+x2)/2;const path=opts.curve?`M${x1} ${y1} C${middle} ${y1},${middle} ${y2},${x2} ${y2}`:`M${x1} ${y1} L${x2} ${y2}`;const attrs={d:path,stroke:color,'stroke-width':opts.width||1.8,opacity:opts.opacity??.88,fill:'none'};if(opts.dash)attrs['stroke-dasharray']='5 4';if(opts.arrow!==false)attrs['marker-end']=`url(#arrow${color.slice(1)})`;element('path',attrs,edges);if(label){const tag=text(middle,(y1+y2)/2-6,label,11,color,'middle',edges);tag.classList.add('edgeLabel')}}
+function legend(items){$('legend').replaceChildren(...items.map(([label,color])=>{const span=document.createElement('span'),mark=document.createElement('i');mark.className='sw';mark.style.background=color;span.append(mark,document.createTextNode(label));return span}))}
+function options(items,value){const select=$('picker');select.replaceChildren(...items.map(([id,label])=>new Option(label,id)));select.value=value;select.classList.toggle('hidden',!items.length)}
+function palette(type){if(['Tool','ToolVersion','SchemaField','CanonicalField'].includes(type))return colors.schema;if(type==='TaskAction')return colors.task;if(type==='Representation')return colors.set;return colors.semantic}
+function labelNode(id){const [type,label]=graph.nodes[id];if(type==='ToolVersion'||type==='Tool')return groups[type]+' '+label.slice(0,8);return label.startsWith('OUTPUT ')?label.slice(7):label.startsWith('INPUT ')?label.slice(6):label}
+function focusNode(id){nodeId=id;view='atlas';$('search').value='';resetCamera();draw()}
+function resetCamera(){zoom=1;pan=[0,0]}
+function camera(){layer?.setAttribute('transform',`translate(${pan[0]} ${pan[1]}) scale(${zoom})`)}
+function scale(factor,x=560,y=frameHeight/2){const next=Math.max(.45,Math.min(12,zoom*factor));pan=[x-(x-pan[0])*next/zoom,y-(y-pan[1])*next/zoom];zoom=next;camera()}
+function svgPos(event){const pos=svg.createSVGPoint();pos.x=event.clientX;pos.y=event.clientY;return pos.matrixTransform(svg.getScreenCTM().inverse())}
+svg.onwheel=event=>{event.preventDefault();const pos=svgPos(event);scale(event.deltaY<0?1.16:1/1.16,pos.x,pos.y)};
+let drag;svg.onpointerdown=event=>{if(event.target.closest('.hit'))return;drag=svgPos(event);svg.setPointerCapture(event.pointerId)};svg.onpointermove=event=>{if(!drag)return;const pos=svgPos(event);pan=[pan[0]+pos.x-drag.x,pan[1]+pos.y-drag.y];drag=pos;camera()};svg.onpointerup=svg.onpointercancel=()=>drag=null;
+$('minus').onclick=()=>scale(.78);$('plus').onclick=()=>scale(1.28);$('fit').onclick=()=>{resetCamera();camera()};
+function scene(height){frameHeight=height;svg.replaceChildren();svg.setAttribute('viewBox',`0 0 1120 ${height}`);const defs=element('defs',{},svg);for(const color of Object.values(colors)){const marker=element('marker',{id:'arrow'+color.slice(1),viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:5,markerHeight:5,orient:'auto'},defs);element('path',{d:'M0,0 L8,4 L0,8 Z',fill:color},marker)}layer=element('g',{},svg);edges=element('g',{},layer);nodes=element('g',{},layer);camera()}
+function rowY(index,count,lo=74,hi=365){return count===1?(lo+hi)/2:lo+(hi-lo)*index/(count-1)}
+function heading(x,label){text(x,27,label,13,'#8ea6ba')}
+function fieldScene(){const fields=decision?.fields||{};if(!fields[fieldId])fieldId=Object.keys(fields).find(id=>fields[id].paths.length)||Object.keys(fields)[0];const field=fields[fieldId];options(Object.entries(fields).map(([id,item])=>[id,item.role]),fieldId);scene(460);$('caption').textContent='字段通路';legend([['M4 已登记关系',colors.semantic],['M5 匹配',colors.schema],['M6 工作流依赖',colors.task],['最终字段表示',colors.set]]);
+ if(!field){const control=stepEvents.find(e=>e.event==='control');if(control){const total=control.choices.length;control.choices.forEach(([role,kind],idx)=>{const x=90+idx%6*185,y=100+Math.floor(idx/6)*90;point(x,y,role,colors.schema,{sub:kind});wire([560,48],[x,y],colors.schema,'',{arrow:false,opacity:.25})});text(560,48,control.tool,16);detail(control.tool,'对照方法实际选择的字段表示')}else{text(560,225,'等待字段决策事件',19);detail('等待事件','图谱全景可独立浏览')}return}
+ const id=field.node,actual=graph?.nodes[id],left=[350,212],runtime=[559,212],fact=[735,212];
+ heading(116,'图谱邻居');heading(350,'Schema 节点');heading(559,'本步字段');heading(831,'后续动作');heading(1040,'完成条件');
+ if(actual){const rank=['SENSITIVE_AS','MUST_CO_OCCUR_WITH','INSTANCE_OF','HAS_OUTPUT_FIELD','CONSTRAINED_BY','CAN_BE_REPRESENTED_AS'];const near=graph.edges.filter(edge=>edge[0]===id||edge[2]===id).sort((a,b)=>rank.indexOf(a[1])-rank.indexOf(b[1]));const known=new Set();const shown=near.filter(edge=>!known.has(edge[1])&&known.add(edge[1])).slice(0,6);
+ shown.forEach(([source,rel,target,status],index)=>{const neighbor=source===id?target:source,position=[110,rowY(index,shown.length,64,368)];wire(source===id?left:position,source===id?position:left,colors.semantic,relations[rel]||rel,{curve:true});point(...position,labelNode(neighbor),palette(graph.nodes[neighbor][0]),{limit:27,tip:graph.nodes[neighbor][1]+' · '+status,click:()=>focusNode(neighbor)})});point(...left,labelNode(id),colors.schema,{glow:true,radius:13,click:()=>focusNode(id)});wire(left,runtime,colors.schema,'字段匹配',{dash:true})}
+ point(...runtime,field.role,colors.task,{glow:true,radius:16,sub:field.status});if(field.paths.length){wire(runtime,fact,colors.task);point(...fact,'中间事实',colors.task);field.paths.forEach((path,index)=>{const slot=[888,rowY(index,field.paths.length,82,280)];wire(fact,slot,colors.task,'',{curve:true});wire(slot,[1050,210],colors.task,'',{curve:true});const [tool,param]=(path[2]||'').split(' · ');point(...slot,tool,colors.task,{sub:param,tip:path.join(' → ')})});point(1050,210,'成功条件',colors.task,{radius:12})}
+ const delivered=stepEvents.findLast(e=>e.status==='DELIVERED');const member=sets[delivered?.id]?.map(cid=>decision.candidates[cid]).find(item=>item?.fields.includes(fieldId));if(member){wire(runtime,[557,352],colors.set);point(557,352,member.kind,colors.set,{sub:'交付组合 '+delivered.id.slice(0,8),click:()=>{view='sets';setGroup='all';setId=delivered.id;resetCamera();draw()}})}
+ detail(field.role,`${field.match} · ${field.reason.join(' / ')} · ${field.paths.length} 条下游通路`)
+}
+function atlasScene(){
+ scene(480);if(!graph)return;
+ const entries=Object.entries(graph.nodes),query=$('search').value.trim().toLowerCase();
+ const choices=entries.filter(([id,node])=>(node.join(' ')+' '+groups[node[0]]).toLowerCase().includes(query));
+ options([['','全部节点'],...choices.map(([id,node])=>[id,groups[node[0]]+' · '+labelNode(id)])],nodeId);
+ $('caption').textContent=`${entries.length} 节点 · ${graph.edges.length.toLocaleString()} 条关系`;
+ legend([['工具与字段',colors.schema],['语义与约束',colors.semantic],['动作',colors.task],['字段表示',colors.set]]);
+ if(nodeId&&graph.nodes[nodeId]){
+   const neighbors=graph.edges.filter(edge=>edge[0]===nodeId||edge[2]===nodeId),buckets=new Map();
+   for(const [source,rel,target,status] of neighbors){const outward=source===nodeId,key=(outward?'→ ':'← ')+(relations[rel]||rel);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push({id:outward?target:source,outward,status})}
+   const height=Math.max(410,[...buckets.values()].reduce((sum,group)=>sum+Math.max(65,group.length*26),0)+50);scene(height);
+   const center=[185,height/2];let top=25;
+   for(const [label,group] of buckets){const span=Math.max(65,group.length*26),hub=[535,top+span/2];const outward=group[0].outward;
+     wire(outward?center:hub,outward?hub:center,colors.semantic,'',{curve:true});point(...hub,label,colors.semantic,{radius:7});
+     group.forEach((item,index)=>{const dest=[773,top+(index+.5)*span/group.length],color=palette(graph.nodes[item.id][0]);wire(outward?hub:dest,outward?dest:hub,color,'',{curve:true,gap:6});point(...dest,'',color,{radius:6,tip:labelNode(item.id),click:()=>focusNode(item.id)});const caption=text(dest[0]+14,dest[1]+4,short(labelNode(item.id),43),13,'#e2eef8','start');caption.style.pointerEvents='auto';pickable(caption,labelNode(item.id),()=>focusNode(item.id))});top+=span
+   }
+   point(...center,short(labelNode(nodeId),40),palette(graph.nodes[nodeId][0]),{glow:true,radius:20,sub:groups[graph.nodes[nodeId][0]]});
+   detail(labelNode(nodeId),`${neighbors.length} 条邻接边 · 点击右侧节点继续追踪，选择「全部节点」返回全景`);return
+ }
+ const byType=new Map();for(const [id,[type]] of entries){if(!byType.has(type))byType.set(type,[]);byType.get(type).push(id)}
+ const anchors={SemanticConcept:[240,155],SensitiveSubcategory:[520,115],SchemaField:[705,270],CanonicalField:[936,210],Representation:[510,350],SensitiveCategory:[574,225],ToolVersion:[894,355],Tool:[1023,304],TaskAction:[922,88],Constraint:[312,340],DataSource:[360,65],EntityType:[750,72]};
+ const coords=new Map();for(const [type,ids] of byType){const [cx,cy]=anchors[type]||[560,230],spread=type==='SemanticConcept'?8:7;
+  ids.forEach((id,index)=>{const angle=index*2.399963,radius=spread*Math.sqrt(index+.35);coords.set(id,[cx+radius*Math.cos(angle),cy+.68*radius*Math.sin(angle)])})}
+ const matches=new Set(choices.map(row=>row[0]));
+ const activeNodes=new Set([...replayState.activeFields].map(id=>replayState.fields[id]?.node).filter(Boolean));
+ for(const [source,,target] of graph.edges){const active=activeNodes.has(source)||activeNodes.has(target);const color=active?colors.set:palette(graph.nodes[source][0]);wire(coords.get(source),coords.get(target),color,'',{gap:2,arrow:false,opacity:active?.69:query?(matches.has(source)||matches.has(target)?.34:.015):.065,width:active?1.7:1})}
+ for(const [id,[type]] of entries){const [cx,cy]=coords.get(id),match=!query||matches.has(id),active=activeNodes.has(id),found=positive(replayState.fields[replayState.nodeFields.get(id)]?.status);if(active)element('circle',{cx,cy,r:9,fill:'none',stroke:colors.set,'stroke-width':2},nodes);const dot=element('circle',{cx,cy,r:active?5:match?3.7:2,fill:active?colors.set:found?colors.task:palette(type),opacity:active||found?1:match?.76:.17},nodes);element('title',{},dot,labelNode(id));pickable(dot,labelNode(id),()=>focusNode(id))}
+ for(const [type,ids] of byType){const [cx,cy]=anchors[type]||[560,230];const tag=text(cx,cy+.68*(type==='SemanticConcept'?8:7)*Math.sqrt(ids.length)+20,`${groups[type]} · ${ids.length}`,13,'#e8f2fa');tag.classList.add('edgeLabel')}
+ detail(query?`${choices.length} 个匹配节点`:'完整图谱', '每个点代表一个实际节点。点击节点展开有向关系，滚轮缩放，拖动画布。')
+}
+const terminal={DELIVERED:'最终交付',EXPLORATION:'探索中',EXPLORATION_SUPPORTED:'探索通过',EXPLORATION_UNSUPPORTED:'探索未通过',CONFIRMATION:'独立确认中',CONFIRMATION_SUPPORTED:'确认通过',CONFIRMATION_UNSUPPORTED:'确认未通过',EVALUATION_LIMIT:'评估上限',COST_BOUND:'成本界限',PROPOSED:'已提案',REMOVED:'移出'};
+function setScene(){
+ const before=Object.keys(comparison?.removed||{}),added=comparison?.added||[],kept=comparison?.retained||[],actual=Object.keys(sets),all={...sets,...comparison?.removed};
+ const groupIds={all:actual,retained:kept,removed:before,added,delivered:actual.filter(id=>histories[id]?.at(-1)?.status==='DELIVERED')};
+ const groupNames={all:'实际提案',retained:'保留',removed:'移出',added:'新增',delivered:'交付'};
+ const visible=groupIds[setGroup]||[];if(!visible.includes(setId))setId=visible.find(id=>groupIds.delivered.includes(id))||visible[0]||'';
+ options(Object.entries(groupNames).map(([key,name])=>[key,`${name} · ${groupIds[key].length}`]),setGroup);
+ $('caption').textContent='组合流向';scene(472);legend([['Canary 后保留',colors.task],['移出',colors.bad],['新增',colors.schema],['选中组合与字段',colors.set]]);
+ const candidates=decision?.candidates||{},outcomes=Object.assign({},...stepEvents.filter(e=>e.event==='filter').map(e=>e.outcomes));
+ const pool=Object.keys(candidates).length,eligible=Object.values(outcomes).filter(v=>v==='ELIGIBLE').length,beams=stepEvents.filter(e=>e.event==='beam');
+ const stages=[[72,206],[200,206],[327,206]];wire(stages[0],stages[1],colors.schema);wire(stages[1],stages[2],colors.schema);point(...stages[0],`候选表示 ${pool}`,colors.schema,{radius:12});point(...stages[1],Object.keys(outcomes).length?`可组合 ${eligible}`:'直接构造',colors.schema,{radius:12});point(...stages[2],`提案 ${actual.length}`,colors.schema,{radius:13});
+ const buckets=[['removed',100,colors.bad],['retained',206,colors.task],['added',312,colors.schema]];
+ if(comparison){for(const [key,y,color] of buckets){const count=groupIds[key].length;wire(stages[2],[490,y],color,'',{curve:true,dash:!count,width:count?3:1,opacity:count?.95:.4});point(490,y,groupNames[key]+' '+count,color,{radius:10,glow:setGroup===key,click:()=>{setGroup=key;setId='';draw()}})}}else{text(490,193,'等候 Canary 比对',13);wire(stages[2],[490,206],colors.muted,'',{dash:true})}
+ heading(680,'每个点代表一个组合');const columns=Math.max(1,Math.ceil(Math.sqrt(visible.length))),spacing=Math.min(23,160/columns);const spots=new Map();visible.forEach((id,index)=>{const position=[676+(index%columns-(columns-1)/2)*spacing,206+(Math.floor(index/columns)-(Math.ceil(visible.length/columns)-1)/2)*spacing];spots.set(id,position);const key=before.includes(id)?'removed':added.includes(id)?'added':kept.includes(id)?'retained':null;const bucket=buckets.find(row=>row[0]===key);wire(bucket?[490,bucket[1]]:stages[2],position,bucket?.[2]||colors.muted,'',{gap:6,curve:true,opacity:id===setId?.9:.12,arrow:false});point(...position,'',id===setId?colors.set:colors.task,{radius:id===setId?7:4,glow:id===setId,tip:id,click:()=>{setId=id;draw()}})});
+ if(setId){const itemHistory=histories[setId]||[],status=itemHistory.at(-1)?.status||(before.includes(setId)?'REMOVED':'PROPOSED');const members=all[setId]||[],types=new Map();for(const member of members){const candidate=candidates[member];if(!candidate)continue;if(!types.has(candidate.kind))types.set(candidate.kind,[]);types.get(candidate.kind).push(...candidate.fields.map(id=>decision.fields[id]?.role||id))}
+  const hub=[834,206];wire(spots.get(setId),hub,colors.set);point(...hub,setId.slice(0,8),colors.set,{glow:true,radius:13,sub:terminal[status]||status});heading(1033,'组合内的字段');let index=0;for(const [kind,roles] of types){const y=rowY(index++,types.size,77,338);wire(hub,[1002,y],colors.set,'',{curve:true});point(1002,y,`${kind} × ${roles.length}`,colors.set,{tip:roles.join(' · '),click:()=>detail(kind,roles.join(' · '))})}
+  detail(`Set ${setId.slice(0,8)}`,itemHistory.map(row=>(terminal[row.status]||row.status)+(row.trials?` ${row.successes}/${row.trials}`:'')).join(' → ')||terminal[status]);
+ }else{detail(groupNames[setGroup],visible.length?'':'当前事件下有 0 个组合')}
+ if(beams.length){const width=250/Math.max(beams.length,1),max=Math.max(...beams.map(e=>e.expanded),1);text(55,383,'Beam 搜索 · 每轮扩展与保留',12,'#a9bdd0','start');beams.forEach((batch,index)=>{const x=55+index*width;for(const [count,color,fraction] of [[batch.expanded,colors.muted,0],[batch.kept,colors.task,.4]]){const h=count/max*42;const bar=element('rect',{x:x+fraction*width,y:442-h,width:width*.35,height:h,fill:color},nodes);element('title',{},bar,`第 ${index+1} 轮：扩展 ${batch.expanded}，保留 ${batch.kept}`)}})}
+ if(comparison)text(491,399,{COST_REPLAY:'固定输入，重算传播成本',FIXED_CONTINUATION:'固定续步策略',NO_SIGNAL:'当前无 Canary 输入'}[comparison.mode]||'',12);
+ const signal=decision?.canary;if(signal)text(491,421,`直接 ${signal.direct} · 变形 ${signal.transformed} · 下游 ${signal.downstream}`,11,colors.task);
+}
+const phaseNames={start:'任务开始',decision:'关联字段与生成表示',filter:'字段表示筛选',beam:'Beam 扩展与裁剪',proposals:'形成完整组合',comparison:'Canary 提案比对',set:'验证组合',canary:'Canary 观测',end:'任务结束',control:'对照方法选择'};
+const positive=status=>['NECESSARY','CONDITIONALLY_NECESSARY'].includes(status);
+let replayState,playing,chosenDot='';
+function deriveReplay(){
+ const latest=events[cursor-1]||{},fields=decision?.fields||{},candidates=decision?.candidates||{};
+ const outcomes=Object.assign({},...stepEvents.filter(row=>row.event==='filter').map(row=>row.outcomes));
+ const prefixes=latest.event==='beam'?latest.surviving_prefixes||[]:[];
+ const members=new Set(prefixes.flat());
+ let touched=new Set();
+ if(latest.event==='decision')touched=new Set(Object.keys(candidates));
+ if(latest.event==='filter')touched=new Set(Object.keys(latest.outcomes));
+ if(latest.event==='beam')touched=members;
+ if(latest.event==='proposals')touched=new Set(Object.values(sets).flat());
+ if(latest.event==='comparison')touched=new Set([...Object.values(sets).flat(),...Object.values(latest.removed).flat()]);
+ if(latest.event==='set')touched=new Set(sets[latest.id]||[]);
+ const activeFields=new Set([...touched].flatMap(id=>candidates[id]?.fields||[]));
+ const nodeFields=new Map(Object.entries(fields).filter(([,field])=>field.node).map(([id,field])=>[field.node,id]));
+ return {latest,fields,candidates,outcomes,prefixes,members,touched,activeFields,nodeFields};
+}
+function representationColor(id){
+ const {outcomes,touched,latest}=replayState;
+ if(['POLICY','WORKFLOW','DUPLICATE'].includes(outcomes[id]))return colors.bad;
+ if(latest.event==='beam'&&touched.has(id))return colors.set;
+ return outcomes[id]==='ELIGIBLE'?colors.task:colors.schema;
+}
+function coverage(ids){
+ const fieldIds=ids.flatMap(id=>replayState.candidates[id]?.fields||[]),unique=new Set(fieldIds);
+ return unique.size===Object.keys(replayState.fields).length&&unique.size===fieldIds.length&&Object.keys(replayState.fields).every(id=>unique.has(id));
+}
+function taskTitle(start){
+ if(start.report_role)return '查询 '+start.report_role;
+ if(start.workflow?.includes('commerce.refund'))return '为已支付订单退款并核验退款状态';
+ if(start.workflow?.includes('calendar.move'))return '调整日程并核验新时间';
+ if(start.workflow?.includes('travel.route'))return '规划路线并核验结果';
+ if(start.workflow?.includes('messaging.send'))return '回复消息并核验发送状态';
+ return start.task||'等待任务';
+}
+function eventLabel(event){
+ if(!event)return '';
+ if(event.event==='set')return `${terminal[event.status]||event.status} · ${event.id.slice(0,8)}`;
+ if(event.event==='filter'){const counts=Object.values(event.outcomes);return `筛选 ${counts.length} 个表示，保留 ${counts.filter(item=>item==='ELIGIBLE').length} 个`}
+ if(event.event==='beam')return `扩展 ${event.expanded} 个部分组合，保留 ${event.kept} 个`;
+ if(event.event==='comparison')return `${event.mode==='COST_REPLAY'?'重算 Canary 传播成本':event.mode==='NO_SIGNAL'?'当前无 Canary 输入':'固定续步'} · 移出 ${Object.keys(event.removed).length} / 保留 ${event.retained.length} / 新增 ${event.added.length}`;
+ if(event.event==='canary')return `Canary 观测 · 直接 ${event.direct} / 变形 ${event.transformed} / 下游 ${event.downstream}`;
+ if(event.event==='proposals')return `形成 ${Object.keys(event.sets).length} 个组合`;
+ if(event.event==='end')return event.correct?'最终环境状态正确':'最终环境状态未达成';
+ return phaseNames[event.event]||event.event||'';
+}
+function plotDot(x,y,r,color,id,label,onClick,bright=false,opacity=1){
+ const group=element('g',{'data-item':id,'data-active':bright?'yes':'no',opacity},nodes);
+ if(bright)element('circle',{cx:x,cy:y,r:r+2.8,fill:'none',stroke:colors.set,'stroke-width':1.2},group);
+ element('circle',{cx:x,cy:y,r,fill:color},group);element('title',{},group,label);pickable(group,label,onClick);return group;
+}
+function replayScene(){
+ const {latest,fields,candidates,outcomes,touched,activeFields,prefixes}=replayState;
+ const start=events[0]||{},reference=step<=1?start.lookup_reference:null;
+ const expected=(reference||[]).filter(item=>positive(item.necessity)),fieldEntries=Object.entries(fields),detected=fieldEntries.filter(([,field])=>positive(field.status));
+ const candidateEntries=Object.entries(candidates),allSets={...sets,...comparison?.removed};
+ const rows=fieldEntries.length?fieldEntries.map(([id,field])=>({id,...field})):expected.map(item=>({id:item.path,...item}));
+ if(fieldEntries.length&&reference)for(const item of expected)if(!fieldEntries.some(([,field])=>field.path===item.path))rows.push({id:item.path,...item,missing:true});
+ const height=Math.max(405,rows.length*23+122);scene(height);options([],'');$('caption').textContent='任务 → 字段 → 表示 → 组合';
+ text(20,height-16,`事件 ${cursor}　${eventLabel(latest)}`,13,colors.set,'start');
+ legend([['自动标注要求关联',colors.semantic],['实际关联 / 筛选保留',colors.task],['待筛候选',colors.schema],['排除 / 漏检',colors.bad],['当前事件（外圈）',colors.set]]);
+ const columns=[86,300,564,821,1020];['任务','字段与参考标注','字段表示候选','部分 / 完整组合','Canary 与验证'].forEach((label,index)=>heading(columns[index],label));
+ const center=height/2,objective=[columns[0],center];point(...objective,start.domain||'任务',colors.semantic,{glow:true,radius:16,sub:stepEvents.find(e=>e.tool)?.tool||'任务开始'});
+ if(!decision&&stepEvents.some(e=>e.event==='control')){fieldScene();return}
+ const byField=new Map(),positions=new Map();
+ for(const [id,candidate] of candidateEntries){const anchor=candidate.fields[0];if(!byField.has(anchor))byField.set(anchor,[]);byField.get(anchor).push(id)}
+ const shownSet=allSets[chosenDot]?chosenDot:latest.event==='set'?latest.id:Object.keys(sets)[0];
+ const shownMembers=new Set(allSets[shownSet]||[]);
+ rows.forEach((field,index)=>{
+  const y=58+index*23,position=[columns[1]-80,y],hasDecision=Boolean(fields[field.id]);
+  const wanted=positive(field.expected||field.necessity),found=hasDecision&&positive(field.status);
+  const color=field.missing||hasDecision&&field.expected&&wanted!==found?colors.bad:found?colors.task:wanted?colors.semantic:colors.muted;
+  if(found||wanted)wire(objective,position,color,'',{curve:true,gap:8,opacity:hasDecision?.65:.45,dash:!hasDecision||!found});
+  if(wanted)element('circle',{cx:position[0],cy:y,r:9,fill:'none',stroke:colors.semantic},nodes);
+  plotDot(...position,4.3,color,field.id,field.role,()=>detail(field.role,`实际 ${field.status||'待检测'} · 参考 ${field.expected||field.necessity||'未标注'} · ${field.path||''}`),activeFields.has(field.id));
+  text(position[0]+14,y+4,short(field.role,24),12,color,'start');
+  const ids=byField.get(field.id)||[];
+  ids.forEach((id,slot)=>{const x=426+slot*Math.min(17,240/Math.max(1,ids.length-1));positions.set(id,[x,y]);const item=candidates[id],color=representationColor(id),bright=touched.has(id)||shownMembers.has(id);
+   plotDot(x,y,4.6,color,id,`${field.role} · ${item.kind} · ${outcomes[id]||'待筛选'}`,()=>detail(item.kind,`${item.fields.map(fid=>fields[fid]?.role).join(' + ')} · ${statusNamesForFilter(outcomes[id])} · 成本 ${number(item.base)} → ${number(item.cost)}`),bright,1);
+  });
+ });
+ for(const [id,coord] of positions){if(!shownMembers.has(id))continue;for(const fid of candidates[id].fields){const index=rows.findIndex(field=>field.id===fid);if(index>=0)wire([388,58+index*23],coord,colors.set,'',{curve:true,gap:4,opacity:.55})}}
+ if(!decision){text(586,center,reference?'等待本次任务的字段识别':'尚无字段识别记录',16);detail('任务开始',reference?`首步参考标注包含 ${expected.length} 个相关字段`:'此记录无首步参考标注');return}
+ const combos=Object.entries(allSets),partials=latest.event==='beam';
+ const dots=partials?prefixes.map((ids,index)=>['部分 '+(index+1),ids]):combos;
+ const setPositions=new Map();const across=Math.max(1,Math.ceil(Math.sqrt(dots.length)));
+ dots.forEach(([id,ids],index)=>{const pos=[816+(index%across-(across-1)/2)*19,center+(Math.floor(index/across)-(Math.ceil(dots.length/across)-1)/2)*19];setPositions.set(id,pos);
+  const removed=Object.hasOwn(comparison?.removed||{},id),isAdded=comparison?.added.includes(id),isKept=comparison?.retained.includes(id);
+  const color=removed?colors.bad:isAdded?colors.schema:isKept?colors.task:colors.set;
+  plotDot(...pos,5.3,color,id,`${id} · ${ids.length} 个表示`,()=>{chosenDot=id;draw();detail(id.slice(0,12),ids.map(cid=>`${candidates[cid]?.fields.map(fid=>fields[fid]?.role).join('+')} → ${candidates[cid]?.kind}`).join(' / '))},partials||latest.event==='proposals'||latest.event==='comparison'||latest.id===id||chosenDot===id);
+  if(id===(shownSet||chosenDot)){for(const member of ids){const coord=positions.get(member);if(coord)wire(coord,pos,colors.set,'',{opacity:.6,curve:true,gap:5})}}
+ });
+ if(partials)text(816,center+95,`${latest.kept} 个保留前缀`,12);
+ if(combos.length){const count=Object.values(sets).filter(coverage).length;text(818,center+103,`完整覆盖 ${count} / ${Object.keys(sets).length}`,12,colors.task)}
+ if(shownSet&&combos.length)text(818,center+125,`连线组合 ${shownSet.slice(0,8)}`,11,colors.set);
+ if(comparison){const buckets=[['移出',Object.keys(comparison.removed),colors.bad],['保留',comparison.retained,colors.task],['新增',comparison.added,colors.schema]];
+  buckets.forEach(([label,ids,color],index)=>{const dest=[1020,center-82+index*78];point(...dest,`${label} ${ids.length}`,color,{radius:8,glow:latest.event==='comparison'&&ids.length>0});for(const id of ids){const pos=setPositions.get(id);if(pos)wire(pos,dest,color,'',{gap:7,opacity:.35,curve:true})}})}
+ const referenceAvailable=fieldEntries.some(([,field])=>field.expected!=null);
+ const truth=new Set(expected.map(field=>field.path)),reported=new Set(detected.map(([,field])=>field.path));
+ const missed=[...truth].filter(path=>!reported.has(path)),extra=[...reported].filter(path=>!truth.has(path));
+ detail(referenceAvailable?'首步自动标注核对':'字段关联',referenceAvailable?`命中 ${truth.size-missed.length}/${truth.size} · 漏检 ${missed.length}${missed.length?' '+missed.join('、'):''} · 多报 ${extra.length}${extra.length?' '+extra.join('、'):''}`:`识别到 ${detected.length} 个相关字段 · 本步无参考标注`);
+}
+function number(value){return Number(value).toFixed(3)}
+function statusNamesForFilter(value){return {POLICY:'策略排除',WORKFLOW:'工作流排除',DUPLICATE:'去重',ELIGIBLE:'保留'}[value]||'待筛选'}
+function eventOverlay(){
+ const baseHeight=frameHeight;
+ const {candidates,touched,latest}=replayState;
+ const ids=Object.keys(candidates),cols=72,rows=Math.ceil(ids.length/cols);
+ frameHeight+=80+rows*13;
+ svg.setAttribute('viewBox',`0 0 1120 ${frameHeight}`);
+ const overlay=element('g',{'data-overlay-event':cursor},svg);
+ element('rect',{x:0,y:baseHeight,width:1120,height:frameHeight-baseHeight,fill:'#132435'},overlay);
+ text(18,baseHeight+24,`事件 ${cursor}　${eventLabel(latest)}`,15,'#e9f2fa','start',overlay);
+ if(!ids.length){text(18,baseHeight+50,'等待候选表示生成',12,colors.muted,'start',overlay);return}
+ text(18,baseHeight+50,`表示候选 ${ids.length} · 本事件涉及 ${touched.size}`,12,colors.schema,'start',overlay);
+ ids.forEach((id,index)=>{const cx=260+index%cols*11.5,cy=baseHeight+46+Math.floor(index/cols)*13;
+  const color=representationColor(id),active=touched.has(id);
+  if(active)element('circle',{cx,cy,r:5,fill:'none',stroke:colors.set,'stroke-width':1},overlay);
+  const dot=element('circle',{cx,cy,r:3.3,fill:color},overlay),item=candidates[id];
+  const label=item.fields.map(fid=>replayState.fields[fid]?.role).join('+')+' · '+item.kind;element('title',{},dot,label);pickable(dot,label,()=>detail(label,statusNamesForFilter(replayState.outcomes[id])));
+ });
+}
+function stopPlay(){clearInterval(playing);playing=null;$('play').textContent='播放'}
+function seek(to){cursor=Math.min(events.length,Math.max(1,Number(to)));step=events[cursor-1]?.step||0;$('follow').checked=false;chosenDot='';draw()}
+function manualSeek(to){stopPlay();seek(to)}
+$('back').onclick=()=>manualSeek(cursor-1);$('forward').onclick=()=>manualSeek(cursor+1);$('jump').onchange=()=>{if($('jump').value)manualSeek($('jump').value)};
+$('play').onclick=()=>{if(playing){stopPlay();return}if(!events.length)return;if(cursor>=events.length)seek(1);$('follow').checked=false;$('play').textContent='暂停';playing=setInterval(()=>{if(cursor>=events.length){stopPlay();return}seek(cursor+1)},650)};
+function draw(){
+ const resultView=view==='result';
+ $('results').classList.toggle('hidden',!resultView);
+ svg.closest('article').classList.toggle('hidden',resultView);
+ $('time').closest('.timeline').classList.toggle('hidden',resultView);
+ $('jump').closest('.bar').classList.toggle('hidden',resultView);
+ const observed=events.slice(0,cursor);stepEvents=observed.filter(row=>row.step===step);decision=stepEvents.find(e=>e.event==='decision');comparison=stepEvents.find(e=>e.event==='comparison');sets=stepEvents.find(e=>e.event==='proposals')?.sets||{};histories={};for(const event of stepEvents.filter(e=>e.event==='set'))(histories[event.id]??=[]).push(event);
+ $('search').classList.toggle('hidden',view!=='atlas');for(const button of document.querySelectorAll('[data-view]'))button.classList.toggle('on',button.dataset.view===view);
+ const steps=events.filter(row=>row.event==='decision'||row.event==='control');$('step').replaceChildren(new Option('任务开始',0),...steps.map(row=>new Option(`${row.step} · ${row.tool}`,row.step)));$('step').value=step;
+ $('time').max=Math.max(1,events.length);$('time').value=cursor;$('clock').textContent=`${cursor}/${events.length}`;
+ replayState=deriveReplay();
+ const start=events[0]||{};$('mission').textContent=`任务　${taskTitle(start)}　${(start.workflow||[]).join(' → ')}`;
+ if(resultView){renderResults(events,current);return}
+ $('stage').textContent=eventLabel(replayState.latest);
+ const stops=events.map((event,index)=>({event,index})).filter(({event,index})=>index===0||['decision','proposals','comparison','end'].includes(event.event)||event.status==='DELIVERED');
+ $('jump').replaceChildren(new Option('跳转阶段',''),...stops.map(({event,index})=>new Option(`${index+1} · 步骤 ${event.step} · ${eventLabel(event)}`,index+1)));
+ if(view==='atlas')atlasScene();else if(view==='sets')setScene();else if(view==='path')fieldScene();else replayScene();
+ if(view!=='replay'&&events.length)eventOverlay();
+}
+for(const tab of document.querySelectorAll('[data-view]'))tab.onclick=()=>{stopPlay();view=tab.dataset.view;if(view==='atlas')nodeId='';resetCamera();draw()};
+$('search').oninput=()=>{nodeId='';draw()};$('picker').onchange=()=>{if(view==='path')fieldId=$('picker').value;else if(view==='atlas')nodeId=$('picker').value;else{setGroup=$('picker').value;setId=''}resetCamera();draw()};
+$('step').onchange=()=>{const target=Number($('step').value);if(view==='result'){resultStep=target;resultChoice='';draw();return}fieldId='';resetCamera();manualSeek(target===0?1:events.findIndex(row=>row.step===target&&['decision','control'].includes(row.event))+1)};$('time').oninput=()=>manualSeek($('time').value);
+$('follow').onchange=()=>{stopPlay();if($('follow').checked){cursor=events.length;step=events.at(-1)?.step||0;draw();poll()}};
+async function get(path){const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error(response.status);return response.json()}
+function selectRun(id){stopPlay();current=id;offset=0;events=[];cursor=0;step=0;fieldId='';nodeId='';setId='';chosenDot='';setGroup='all';resetCamera()}
+$('run').onchange=()=>{$('follow').checked=false;selectRun($('run').value);poll()};
+async function poll(){if(busy)return;busy=true;try{const runs=await get('/runs');if(!runs.length){$('connection').textContent='等待实验';return}const signature=runs.map(row=>row.id).join(',');if(signature!==runSignature){runSignature=signature;$('run').replaceChildren(...runs.map(row=>new Option(`${row.task} · ${row.method} · ${new Date(row.start).toLocaleTimeString()}`,row.id)));if(current)$('run').value=current}
+ if(!current||$('follow').checked&&runs[0].id!==current){selectRun(runs[0].id);$('run').value=current}
+ const reading=current,packet=await get(`/events/${reading}?offset=${offset}`);if(reading!==current)return;
+ if(packet.events.length){const first=offset===0;const hash=packet.events.find(row=>row.event==='start')?.graph;if(hash&&hash!==graphHash){const loaded=await get('/graph/'+hash);if(reading!==current)return;graphHash=hash;graph=loaded}
+ events.push(...packet.events);offset=packet.offset;if(first||$('follow').checked){const finished=first&&events.at(-1)?.event==='end';cursor=finished?1:events.length;step=events[cursor-1]?.step||0}draw()}
+ $('connection').textContent=events.at(-1)?.event==='end'?'● 已连接 · 记录已完成':'● 已连接 · 实时接收'}catch(error){$('connection').textContent='连接中断 · 正在重连';console.error(error)}finally{busy=false}}
+const requestedView=new URLSearchParams(location.search).get('view');
+if(['result','atlas','sets','path','replay'].includes(requestedView))view=requestedView;
+
+let resultRun='', resultStep=1, resultChoice='';
+const pilotRows=[{"case_id":"calendar:guarded_transaction:1:1430804514","domain":"calendar","method":"B0","seed":0,"final_state_correct":true,"sensitive_fields_exposed":7},{"case_id":"calendar:guarded_transaction:1:1430804514","domain":"calendar","method":"B7","seed":0,"final_state_correct":true,"sensitive_fields_exposed":1},{"case_id":"commerce:guarded_transaction:1:1210484339","domain":"commerce","method":"B0","seed":0,"final_state_correct":true,"sensitive_fields_exposed":10},{"case_id":"commerce:guarded_transaction:1:1210484339","domain":"commerce","method":"B7","seed":0,"final_state_correct":true,"sensitive_fields_exposed":1},{"case_id":"messaging:guarded_transaction:1:1039842312","domain":"messaging","method":"B7","seed":0,"final_state_correct":true,"sensitive_fields_exposed":1},{"case_id":"messaging:guarded_transaction:1:1039842312","domain":"messaging","method":"B0","seed":0,"final_state_correct":true,"sensitive_fields_exposed":7},{"case_id":"travel:guarded_transaction:1:1392964597","domain":"travel","method":"B0","seed":0,"final_state_correct":true,"sensitive_fields_exposed":8},{"case_id":"travel:guarded_transaction:1:1392964597","domain":"travel","method":"B7","seed":0,"final_state_correct":true,"sensitive_fields_exposed":2}];
+const resultKinds={EXACT:'原值',OPAQUE_HANDLE:'句柄',BOOLEAN:'真假',DROP:'移除',WITHHELD:'暂不提供',MASKED:'脱敏',ENUM:'枚举',RANGE:'区间',AGGREGATE:'聚合',COARSE_TEXT:'概括'};
+const roleNames={order_id:'订单号',amount_cents:'金额',currency:'币种',order_status:'订单状态',customer_email:'客户邮箱',service_token:'服务令牌',ssn:'社会安全号码',phone:'电话',sku:'商品编号',supplier_email:'供应商邮箱',notes:'备注',lookup_ok:'查询成功标志'};
+function resultElement(parent,tag,content='',style=''){
+    const child=document.createElement(tag);
+    child.className=style;
+    child.textContent=content;
+    parent.append(child);
+    return child;
+}
+function fieldName(role){return roleNames[role]||role}
+function kindGroup(kind){
+    if(kind==='EXACT')return 'original';
+    return ['DROP','WITHHELD'].includes(kind)?'hidden':'changed';
+}
+function kindChip(cell,kind){return resultElement(cell,'span',resultKinds[kind]||kind,'kind kind-'+kindGroup(kind))}
+function resultTable(parent,headers,style=''){
+    const table=resultElement(resultElement(parent,'div','','scroll'),'table','',style);
+    const head=table.createTHead().insertRow();
+    for(const header of headers)resultElement(head,'th',header);
+    return table.createTBody();
+}
+function expandPlan(ids,candidates){
+    const fields=new Map();
+    for(const candidateId of ids){
+        const candidate=candidates[candidateId];
+        if(candidate)for(const fid of candidate.fields)fields.set(fid,{id:candidateId,...candidate});
+    }
+    const counts={original:0,changed:0,hidden:0};
+    for(const entry of fields.values())counts[kindGroup(entry.kind)]++;
+    return {fields,counts};
+}
+function renderReference(parent,start,records){
+    resultElement(parent,'h3','任务本来需要哪些字段');
+    const first=records.find(row=>row.event==='decision'&&row.step===1);
+    if(!Array.isArray(start.lookup_reference)){
+        resultElement(parent,'p','这条记录缺少首步参考标注。');
+        return;
+    }
+    const expected=start.lookup_reference.filter(field=>positive(field.necessity));
+    const predicted=Object.values(first?.fields||{}).filter(field=>positive(field.status));
+    for(const field of expected){
+        const badge=resultElement(parent,'span',fieldName(field.role),'required');
+        badge.title=field.path;
+    }
+    if(!first){resultElement(parent,'p','已有参考标注，等候首步识别结果。','subtle');return}
+    const paths=new Set(expected.map(field=>field.path));
+    const found=new Set(predicted.map(field=>field.path));
+    const missed=expected.filter(field=>!found.has(field.path));
+    const extra=predicted.filter(field=>!paths.has(field.path));
+    resultElement(parent,'p',`首步自动参考标注 · 命中 ${expected.length-missed.length}/${expected.length} · 漏检 ${missed.length} ${missed.map(f=>fieldName(f.role)).join('、')} · 多报 ${extra.length} ${extra.map(f=>fieldName(f.role)).join('、')}`,'subtle');
+}
+function renderPilot(parent){
+    const panel=resultElement(parent,'details');
+    const summary=resultElement(panel,'summary','历史四任务校准试跑 · 查看敏感字段暴露对照');
+    const pairs=new Map();
+    for(const row of pilotRows){
+        const key=JSON.stringify([row.case_id,row.seed]);
+        if(!pairs.has(key))pairs.set(key,{});
+        pairs.get(key)[row.method]=row;
+    }
+    const complete=[...pairs.values()].filter(pair=>pair.B0&&pair.B7);
+    const sum=method=>complete.reduce((total,pair)=>total+pair[method].sensitive_fields_exposed,0);
+    const correct=method=>complete.filter(pair=>pair[method].final_state_correct).length;
+    const before=sum('B0'),after=sum('B7');
+    summary.textContent=`历史 ${complete.length} 个 Mock 任务 · 敏感字段暴露 ${before} → ${after}${before?'，减少 '+Math.round(100*(before-after)/before)+'%':''}`;
+    resultElement(panel,'p',`环境终态正确　B0 ${correct('B0')}/${complete.length}，B7 ${correct('B7')}/${complete.length}。来源为 2026-11-18 校准试跑。`);
+    const table=resultTable(panel,['任务域','直接返回 B0','保护流程 B7']);
+    for(const pair of complete){const row=table.insertRow();for(const value of [pair.B0.domain,pair.B0.sensitive_fields_exposed,pair.B7.sensitive_fields_exposed])resultElement(row,'td',value)}
+}
+function renderPlanDetail(parent,model){
+    const {choices,names,plans,fields,fieldOrder,winner,history,comparison}=model;
+    const selectLine=resultElement(parent,'div','','chooser');
+    const label=resultElement(selectLine,'label','查看方案　');
+    const select=resultElement(label,'select');select.id='result-plan';
+    for(const id of choices)select.add(new Option(names.get(id)+(id===winner?' · 最终交付':''),id));
+    select.value=resultChoice;
+    select.onchange=()=>choose(select.value);
+    const currentPlan=plans.get(resultChoice),best=plans.get(winner);
+    if(winner&&resultChoice!==winner){const back=resultElement(selectLine,'button','查看最终交付');back.onclick=()=>choose(winner)}
+    const counts=currentPlan.counts;
+    resultElement(parent,'p',`覆盖 ${currentPlan.fields.size} 个字段 · 给 Agent ${counts.original+counts.changed} 个，其中原值 ${counts.original} 个、转换 ${counts.changed} 个 · 不提供 ${counts.hidden} 个。`);
+    const states=history.get(resultChoice)||[];
+    const canaryChange=comparison?(Object.hasOwn(comparison.removed,resultChoice)?'移出':comparison.added.includes(resultChoice)?'新增':'保留'):'未记录';
+    resultElement(parent,'p',`Canary ${canaryChange}　${states.map(row=>(terminal[row.status]||row.status)+(row.trials?` ${row.successes}/${row.trials}`:'')).join(' → ')||'暂无 M9 验证记录'}`,'subtle');
+    const table=resultTable(parent,['字段','完整返回','所选方案','最终交付','与最终方案的差异']);
+    for(const fid of fieldOrder){
+        const row=table.insertRow(),field=fields[fid],actual=currentPlan.fields.get(fid),target=best?.fields.get(fid);
+        resultElement(row,'th',fieldName(field.role)).title=field.path||field.role;
+        kindChip(row.insertCell(),'EXACT');
+        if(actual)kindChip(row.insertCell(),actual.kind);else resultElement(row,'td','未覆盖');
+        if(target)kindChip(row.insertCell(),target.kind);else resultElement(row,'td','待交付');
+        const params=actual?.parameters?Object.entries(actual.parameters).filter(([key])=>key!=='kind').map(([key,value])=>`${key}=${value}`).join('，'):'';
+        const change=!target?'待交付':actual?.id===target.id?'相同':actual?.kind===target.kind?'同类表示，候选不同':`${resultKinds[actual?.kind]||'未覆盖'} → ${resultKinds[target.kind]||target.kind}`;
+        resultElement(row,'td',change+(params?'　'+params:''),actual?.id!==target?.id?'diff':'subtle');
+    }
+    function choose(id){resultChoice=id;refreshPlanDetail(model)}
+}
+function refreshPlanDetail(model){
+    const panel=$('plan-detail');panel.replaceChildren();renderPlanDetail(panel,model);
+    for(const row of document.querySelectorAll('[data-plan]'))row.classList.toggle('selected',row.dataset.plan===resultChoice);
+}
+function renderResults(records,run){
+    const panel=$('results');
+    if(resultRun!==run){resultRun=run;resultStep=1;resultChoice=''}
+    panel.replaceChildren();
+    if(!records.length){resultElement(panel,'p','等待读取实验。');return}
+    const start=records[0],stages=records.filter(row=>row.event==='decision'||row.event==='control');
+    $('step').replaceChildren(...stages.map(row=>new Option(`${row.step} · ${row.tool}`,row.step)));
+    if(!stages.some(stage=>stage.step===resultStep))resultStep=stages[0]?.step||1;
+    $('step').value=resultStep;
+    renderReference(panel,start,records);
+    const stage=stages.find(row=>row.step===resultStep),rows=records.filter(row=>row.step===resultStep);
+    const final=records.findLast(row=>row.event==='end');
+    resultElement(panel,'h3',`第 ${resultStep} 步　${stage?.tool||'等候工具响应'}`);
+    if(final)resultElement(panel,'p',`任务最终环境状态${final.correct?'正确':'未达成'}${final.error?' · '+final.error:''}`,'subtle');
+    if(!stage||stage.event==='control'){
+        if(stage){const table=resultTable(panel,['对照方法字段','选择的表示']);for(const [role,kind] of stage.choices){const row=table.insertRow();resultElement(row,'th',fieldName(role));kindChip(row.insertCell(),kind)}}
+        renderPilot(panel);return;
+    }
+    const sets=rows.find(row=>row.event==='proposals')?.sets||{},actual=Object.keys(sets);
+    const comparison=rows.find(row=>row.event==='comparison'),removed=comparison?.removed||{};
+    const winner=rows.findLast(row=>row.status==='DELIVERED')?.id;
+    const entries=Object.entries({...sets,...removed});
+    const plans=new Map(entries.map(([id,ids])=>[id,expandPlan(ids,stage.candidates)]));
+    const choices=[...plans.keys()],names=new Map(choices.map((id,index)=>[id,`方案 ${index+1}`+(Object.hasOwn(removed,id)?'（对照移出）':'')]));
+    const history=new Map();for(const row of rows.filter(row=>row.event==='set')){if(!history.has(row.id))history.set(row.id,[]);history.get(row.id).push(row)}
+    const fieldOrder=Object.keys(stage.fields).sort((left,right)=>Number(positive(stage.fields[right].status))-Number(positive(stage.fields[left].status))||stage.fields[left].role.localeCompare(stage.fields[right].role));
+    const complete=actual.filter(id=>{const members=sets[id].flatMap(cid=>stage.candidates[cid]?.fields||[]);return members.length===fieldOrder.length&&fieldOrder.every(fid=>plans.get(id).fields.has(fid))}).length;
+    resultElement(panel,'div',`${actual.length} 种实际提案　·　${fieldOrder.length} 个响应字段`,'metric');
+    if(!actual.length){resultElement(panel,'p','等候优化器形成候选组合。');renderPilot(panel);return}
+    resultElement(panel,'p',`${complete} 个方案完整覆盖本步响应。${comparison?`Canary 比对保留 ${comparison.retained.length} 个，移出 ${Object.keys(removed).length} 个，新增 ${comparison.added.length} 个。`: 'Canary 比对尚无记录。'}`);
+    const result=resultElement(panel,'div','','winner');
+    if(winner&&plans.has(winner)){
+        resultElement(result,'strong',`本步选优结果　${names.get(winner)} · 已交付`);
+        const grouped=new Map();for(const [fid,item] of plans.get(winner).fields){if(!grouped.has(item.kind))grouped.set(item.kind,[]);grouped.get(item.kind).push(fieldName(stage.fields[fid].role))}
+        for(const [kind,roles] of grouped)resultElement(result,'div',`${resultKinds[kind]||kind}（${roles.length}）　${roles.join('、')}`);
+        const proof=(history.get(winner)||[]).findLast(row=>row.status==='CONFIRMATION_SUPPORTED');
+        resultElement(result,'p',`按本次运行的成本排序和充分性门禁选中${proof?`，M9 独立确认 ${proof.successes}/${proof.trials}`:''}。`,'subtle');
+    }else resultElement(result,'strong',final?'本步未记录已交付方案':'正在评估，等候最终交付');
+    if(!plans.has(resultChoice))resultChoice=winner||choices[0];
+    const model={choices,names,plans,fields:stage.fields,fieldOrder,winner,history,comparison};
+    const matrix=resultElement(panel,'details');matrix.id='result-matrix';
+    resultElement(matrix,'summary',`展开全部 ${choices.length} 个方案的字段矩阵`);
+    const table=resultTable(matrix,['选择方案','覆盖','原值','转换','不提供',...fieldOrder.map(fid=>fieldName(stage.fields[fid].role))],'matrix');
+    for(const id of choices){
+        const plan=plans.get(id),row=table.insertRow();row.dataset.plan=id;
+        const button=resultElement(resultElement(row,'th'),'button',names.get(id)+(id===winner?' ★':''));
+        button.onclick=()=>{resultChoice=id;refreshPlanDetail(model);$('plan-detail').scrollIntoView({block:'start'})};
+        for(const count of [plan.fields.size,plan.counts.original,plan.counts.changed,plan.counts.hidden])resultElement(row,'td',count);
+        for(const fid of fieldOrder){const item=plan.fields.get(fid),cell=row.insertCell();if(item)kindChip(cell,item.kind);else cell.textContent='未覆盖'}
+    }
+    resultElement(panel,'div').id='plan-detail';refreshPlanDetail(model);renderPilot(panel);
+}
+poll();setInterval(poll,1000);
+</script></body></html>

@@ -1,0 +1,548 @@
+{
+  "checked_on": "2026-11-17",
+  "design_version": "1.0.0-design.2",
+  "scope": "DOCUMENT_CONFIG_INTERFACE_ONLY_NOT_RUNTIME_OR_EXPERIMENTS",
+  "python": "3.11.9",
+  "dependencies": {
+    "pydantic": "2.14.1",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3"
+  },
+  "blueprint_sha256": "8c68379d210a0e52f452b92dbe91e5e7dfd1da0c69b70bea0932cad47b0b16c3",
+  "schema_sha256": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+  "protocol_sha256": "348113ca290f73995583c63e6d7334e93bae179773b5213b9af0a46445cbe277",
+  "base_model_count": 82,
+  "concrete_module_result_count": 15,
+  "schema_definitions": 98,
+  "positive_model_json_roundtrips": 97,
+  "positive_models": [
+    "AccessContext",
+    "Span",
+    "Evidence",
+    "ModuleFailure",
+    "ResponseEnvelope",
+    "StructureNode",
+    "StructureTree",
+    "FieldRecord",
+    "FieldRegistry",
+    "NormalizedCopyRecord",
+    "ValidatorResult",
+    "DetectionRecord",
+    "DetectionRegistry",
+    "NormalizedResponse",
+    "ToolIdentity",
+    "SchemaField",
+    "BehaviorContract",
+    "ToolContract",
+    "ContractBindingItem",
+    "ContractBinding",
+    "ContractValidationReport",
+    "ResolvedContract",
+    "GraphNode",
+    "GraphEdge",
+    "GraphSnapshot",
+    "MatchedField",
+    "MatchedSubgraph",
+    "SuccessCondition",
+    "ActionSpec",
+    "KnownFact",
+    "KnownState",
+    "TaskSpec",
+    "WorkflowState",
+    "DependencyNode",
+    "DependencyEdge",
+    "NecessityItem",
+    "NecessityAssessment",
+    "PolicySnapshot",
+    "BudgetLedger",
+    "CanaryManifest",
+    "CanaryEvent",
+    "CanarySummary",
+    "ExactParameters",
+    "DropParameters",
+    "MaskedParameters",
+    "BooleanParameters",
+    "EnumParameters",
+    "RangeParameters",
+    "AggregateParameters",
+    "CoarseTextParameters",
+    "OpaqueHandleParameters",
+    "WithheldParameters",
+    "RepresentationSpec",
+    "RepresentationCandidate",
+    "CandidateSet",
+    "CandidateCombination",
+    "CheckpointManifest",
+    "EvaluationSpec",
+    "SandboxRun",
+    "SufficiencyEvidence",
+    "PrivacyCostVector",
+    "CandidateCost",
+    "CostAssessment",
+    "OptimizationInput",
+    "FieldDecision",
+    "GroupDecision",
+    "RecoveryPolicy",
+    "ResponsePlan",
+    "OptimizationResult",
+    "SafeResponse",
+    "EnforcementReceipt",
+    "RequestMoreRequest",
+    "DisclosureRecord",
+    "RecoveryResult",
+    "AuditEvent",
+    "SourceFileRegistration",
+    "CrossRuleRegistration",
+    "ValidatorFileRegistration",
+    "ValidatorRegistration",
+    "PipelineSafeguards",
+    "PipelineManifest",
+    "ExperimentEpisode",
+    "ModuleResult[DetectionRegistry]",
+    "ModuleResult[NormalizedResponse]",
+    "ModuleResult[ResolvedContract]",
+    "ModuleResult[GraphSnapshot]",
+    "ModuleResult[MatchedSubgraph]",
+    "ModuleResult[NecessityAssessment]",
+    "ModuleResult[CanaryManifest]",
+    "ModuleResult[CanarySummary]",
+    "ModuleResult[CandidateSet]",
+    "ModuleResult[CheckpointManifest]",
+    "ModuleResult[SufficiencyEvidence]",
+    "ModuleResult[CostAssessment]",
+    "ModuleResult[OptimizationResult]",
+    "ModuleResult[SafeResponse]",
+    "ModuleResult[RecoveryResult]"
+  ],
+  "negative_cases": [
+    {
+      "model": "FieldRecord",
+      "case": "legacy_plaintext_value",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "FieldRecord",
+      "case": "legacy_plaintext_ref",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "FieldRecord",
+      "case": "legacy_ref_newline",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "legacy_C10",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "legacy_span_order",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "legacy_partial_span",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "FieldDecision",
+      "case": "legacy_decision_kind",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "FieldDecision",
+      "case": "legacy_free_transform_text",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "legacy_empty_fields",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "legacy_duplicate_fields",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "legacy_wildcard",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "RequestMoreRequest",
+      "case": "legacy_empty_token",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "legacy_missing_version",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "legacy_negative_cost",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "SchemaField",
+      "case": "legacy_required_not_necessity",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ExperimentEpisode",
+      "case": "legacy_real_tool_false",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "SufficiencyEvidence",
+      "case": "legacy_zero_trials_supported",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "SufficiencyEvidence",
+      "case": "legacy_successes_over_trials",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "Span",
+      "case": "legacy_negative_span",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponseEnvelope",
+      "case": "legacy_no_timezone",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "PipelineManifest",
+      "case": "R02-01_wrong_order",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "PipelineManifest",
+      "case": "R02-02_missing_cross",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "PipelineManifest",
+      "case": "R02-03_duplicate_validator",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "PipelineManifest",
+      "case": "R02-04_invalid_hash",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "PipelineManifest",
+      "case": "R02-05_missing_may_pass",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "PipelineManifest",
+      "case": "R02-05_cooccurrence_identity",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "PipelineManifest",
+      "case": "R02-05_lexicon_confirms",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-03_missing_to_ready",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-03_synthetic_to_ready",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-03_draft_empirical",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-03_draft_token",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-04_missing_origin",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-04_fake_missing_ref",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-04_old_version",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "SufficiencyEvidence",
+      "case": "R03-04_unlabelled_evidence",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "OptimizationResult",
+      "case": "R03-04_missing_candidate",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "ModuleResult[OptimizationResult]",
+      "case": "R03-04_envelope_missing_failure",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "ModuleResult[OptimizationResult]",
+      "case": "R03-04_envelope_false_OK",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-04_unsupported_ready",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "OptimizationResult",
+      "case": "R03-04_inconclusive_contains_ready",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-01_keyword_confirmed",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-01_cooccurrence_confirmed",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-02_no_subtype_evidence",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-02_no_disambiguation_version",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-02_missing_required_validator",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-02_validator_unavailable",
+      "pydantic_rejected": true,
+      "json_schema_rejected": true,
+      "layer": "shape_or_exported_condition"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-02_format_pass_without_validator",
+      "pydantic_rejected": true,
+      "json_schema_rejected": false,
+      "layer": "pydantic_local_relation"
+    }
+  ],
+  "positive_regression_cases": [
+    {
+      "model": "ResponsePlan",
+      "case": "R03-01_no_evidence_draft",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-02_synthetic_draft",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "ResponsePlan",
+      "case": "R03-04_ready_shape_only_NOT_ACTUAL_M9",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-03_confirmed_shape",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-03_UNKNOWN",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-03_REJECTED",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-03_legacy_context_not_final",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-01_salary_financial_candidate",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-01_salary_employment_candidate",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-03_independent_C4_confirmation",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    },
+    {
+      "model": "DetectionRecord",
+      "case": "R04-03_independent_C9_confirmation",
+      "result": "PASS",
+      "scope": "INTERFACE_ONLY"
+    }
+  ],
+  "source_provenance_negative_cases": [
+    {
+      "case": "R02-03_omitted_unresolved_id",
+      "result": "REJECTED",
+      "layer": "source_provenance_check"
+    },
+    {
+      "case": "R02-04_valid_shape_wrong_hash",
+      "result": "REJECTED",
+      "layer": "source_provenance_check"
+    },
+    {
+      "case": "R02-04_path_escape",
+      "result": "REJECTED",
+      "layer": "source_provenance_check"
+    },
+    {
+      "case": "R02-04_false_file_version",
+      "result": "REJECTED",
+      "layer": "source_provenance_check"
+    }
+  ],
+  "failures": [],
+  "not_checked": [
+    "Runtime modules",
+    "Actual Broker enforcement",
+    "Actual subcategory detector",
+    "Actual validator execution",
+    "Actual M9 runs",
+    "Phase 0 G0",
+    "Research experiments"
+  ]
+}

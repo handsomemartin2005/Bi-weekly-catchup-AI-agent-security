@@ -1,0 +1,45 @@
+{
+  "dictionary_id": "SIBLING_RELATION_DICT_001",
+  "category": "C7",
+  "subcategory": "SIBLING_RELATION",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "兄弟姐妹关系相关词汇与别名；词项仅作为候选证据。",
+  "terms": [
+    "父亲",
+    "母亲",
+    "配偶",
+    "妻子",
+    "丈夫",
+    "子女",
+    "监护人",
+    "朋友",
+    "同事",
+    "father",
+    "mother",
+    "spouse",
+    "wife",
+    "husband",
+    "guardian",
+    "friend"
+  ],
+  "normalization": {
+    "casefold": true,
+    "unicode_nfkc": true,
+    "trim_whitespace": true
+  },
+  "matching": {
+    "boundary_aware": true,
+    "exact_or_phrase": true
+  },
+  "enabled": true,
+  "notes": [
+    "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+    "Extend with domain-specific lexicons and locale variants."
+  ]
+}

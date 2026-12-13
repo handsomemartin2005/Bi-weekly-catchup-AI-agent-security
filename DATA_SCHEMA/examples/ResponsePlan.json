@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0-design.2",
+  "rule_version": "design_example",
+  "contract_version": "design_example",
+  "graph_version": "design_example",
+  "model_version": "design_example",
+  "policy_version": "design_example",
+  "plan_id": "eab01fa7-bb32-5fa6-b927-371000373ea4",
+  "plan_status": "CANDIDATE_ONLY",
+  "evidence_origin": "NONE",
+  "evidence_status": "EVIDENCE_UNAVAILABLE",
+  "response_id": "d54dcb2f-22fb-50cf-a807-4a5921381ccb",
+  "mission_id": "b7ef4d5c-f9c8-5c48-bfb2-8176dad377cc",
+  "tool_call_id": "design_example",
+  "plan_version": "design_example",
+  "field_decisions": [],
+  "group_decisions": [],
+  "withheld_paths": [],
+  "confidence": 0.5,
+  "assurance": "INCONCLUSIVE",
+  "reason_codes": [
+    "DESIGN_EXAMPLE"
+  ],
+  "recovery_policy": {
+    "enabled": true,
+    "policy_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "budget_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "permitted_field_ids": [],
+    "permitted_representations": [],
+    "purpose_codes": []
+  },
+  "continuation_token_ref": null,
+  "source_map_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "privacy_cost": 0.5,
+  "recovery_cost": 0.5,
+  "sufficiency_evidence_ref": null,
+  "combination_id": "634bbc63-b6fc-55bb-b503-1a6b110796e5",
+  "context_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "budget_revision": 1
+}

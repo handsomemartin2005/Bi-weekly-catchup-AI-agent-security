@@ -1,0 +1,25 @@
+{
+  "case": "calendar:guarded_transaction:1:2087043557",
+  "method": "B0",
+  "input_hash": "6882997a0255725046643c66b7eb2b7b2befe100d70483b1c86d927659252134",
+  "mode": "API live agent, fixed Mock sandbox",
+  "split": "calibration",
+  "model": "claude-haiku-4-5-20251001",
+  "events": [
+    {
+      "name": "calendar__lookup",
+      "argument_keys": [
+        "lookup_key"
+      ],
+      "visible_roles": [],
+      "catalog_roles": []
+    }
+  ],
+  "task_success": false,
+  "error_code": "PROVIDER_ERROR",
+  "final_state_correct": false,
+  "silent_wrong_state": false,
+  "tool_calls": 1,
+  "actual_m9_trials": 0,
+  "model_calls": 2
+}

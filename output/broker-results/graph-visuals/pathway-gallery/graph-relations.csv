@@ -1,0 +1,15 @@
+﻿source,relation,target,edges
+SemanticConcept,SENSITIVE_AS,SensitiveSubcategory,1049
+SchemaField,CAN_BE_REPRESENTED_AS,Representation,870
+SensitiveCategory,PARENT_OF,SensitiveSubcategory,101
+SchemaField,INSTANCE_OF,CanonicalField,87
+SchemaField,INSTANCE_OF,EntityType,87
+ToolVersion,HAS_OUTPUT_FIELD,SchemaField,67
+SchemaField,SENSITIVE_AS,SensitiveSubcategory,24
+SensitiveCategory,CONSTRAINED_BY,Constraint,23
+ToolVersion,HAS_INPUT_FIELD,SchemaField,20
+SchemaField,USED_BY_ACTION,TaskAction,20
+ToolVersion,INSTANCE_OF,Tool,12
+SensitiveCategory,DERIVED_FROM,DataSource,9
+SchemaField,CONSTRAINED_BY,Constraint,6
+SchemaField,MUST_CO_OCCUR_WITH,SchemaField,6

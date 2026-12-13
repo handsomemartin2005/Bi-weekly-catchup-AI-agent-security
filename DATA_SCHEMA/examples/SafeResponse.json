@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0-design.2",
+  "rule_version": "design_example",
+  "contract_version": "design_example",
+  "graph_version": "design_example",
+  "model_version": "design_example",
+  "policy_version": "design_example",
+  "response_id": "5a086b97-9fbb-56cd-96b8-59df2dd7930f",
+  "plan_id": "3342d0cf-8de7-53e3-aaa5-1439c85dba5e",
+  "status": "SAFE",
+  "payload": {
+    "order_status": "PENDING"
+  },
+  "safe_contract_id": "0d45e1f0-886e-5a31-ba24-00b4b4dcd1c1",
+  "withheld_field_ids": [],
+  "continuation_token": null,
+  "reason_codes": []
+}

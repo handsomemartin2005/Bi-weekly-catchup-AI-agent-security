@@ -1,0 +1,60 @@
+{
+  "rule_id": "INSTANT_MESSAGING_ID_CTX_001",
+  "category": "C2",
+  "subcategory": "INSTANT_MESSAGING_ID",
+  "description": "识别即时通讯账号与具体个人、账户或活动的上下文关联。",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "rules": [
+    {
+      "rule_name": "personal_association",
+      "trigger_terms": [
+        "手机号",
+        "手机号码",
+        "电话号码",
+        "邮箱",
+        "电子邮件",
+        "传真",
+        "微信号",
+        "Telegram username"
+      ],
+      "positive_context": [
+        "my",
+        "mine",
+        "本人",
+        "我的",
+        "患者",
+        "用户",
+        "账户持有人",
+        "belongs to",
+        "associated with"
+      ],
+      "negative_context": [
+        "example",
+        "sample",
+        "placeholder",
+        "示例",
+        "虚构",
+        "测试数据",
+        "public hotline",
+        "客服电话"
+      ],
+      "decision": "mark_candidate_if_personal_association",
+      "confidence": "medium",
+      "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+    }
+  ],
+  "cross_category_links": [],
+  "decision_policy": {
+    "do_not_infer_from_keyword_alone": true,
+    "require_person_or_account_linkage": true,
+    "preserve_evidence_spans": true,
+    "allow_multi_label": true
+  },
+  "enabled": true
+}

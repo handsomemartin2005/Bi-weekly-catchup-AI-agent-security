@@ -1,0 +1,39 @@
+{
+  "dictionary_id": "CN_ADDRESS_DICT_001",
+  "category": "C3",
+  "subcategory": "CN_ADDRESS",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "CN"
+  ],
+  "description": "中国地址相关词汇与别名；词项仅作为候选证据。",
+  "terms": [
+    "家庭住址",
+    "居住地址",
+    "邮政编码",
+    "经纬度",
+    "GPS坐标",
+    "IP地址",
+    "home address",
+    "ZIP code",
+    "GPS coordinates",
+    "IP address"
+  ],
+  "normalization": {
+    "casefold": true,
+    "unicode_nfkc": true,
+    "trim_whitespace": true
+  },
+  "matching": {
+    "boundary_aware": true,
+    "exact_or_phrase": true
+  },
+  "enabled": true,
+  "notes": [
+    "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+    "Extend with domain-specific lexicons and locale variants."
+  ]
+}

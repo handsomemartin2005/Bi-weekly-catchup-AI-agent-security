@@ -1,0 +1,128 @@
+{
+  "split": "development",
+  "model": "deterministic experimental binder",
+  "domains": [
+    "commerce",
+    "calendar",
+    "messaging",
+    "travel"
+  ],
+  "cells": {
+    "A": {
+      "name": "A",
+      "control": null,
+      "no_context": false,
+      "no_contract_semantics": false,
+      "no_graph": false,
+      "no_matching": false,
+      "no_propagation": false,
+      "no_canary_aux": false,
+      "no_alternatives": false,
+      "no_sandbox": false,
+      "cold_prefix": false,
+      "uniform_privacy": false,
+      "no_recovery_ranking": false,
+      "no_semantic_groups": false,
+      "inferred_contract": false,
+      "matching": "all",
+      "solver": "beam",
+      "structural": false
+    },
+    "B": {
+      "name": "B",
+      "control": null,
+      "no_context": false,
+      "no_contract_semantics": false,
+      "no_graph": false,
+      "no_matching": false,
+      "no_propagation": false,
+      "no_canary_aux": false,
+      "no_alternatives": false,
+      "no_sandbox": false,
+      "cold_prefix": false,
+      "uniform_privacy": false,
+      "no_recovery_ranking": false,
+      "no_semantic_groups": false,
+      "inferred_contract": false,
+      "matching": "factorial_exact",
+      "solver": "beam",
+      "structural": false
+    },
+    "C": {
+      "name": "C",
+      "control": null,
+      "no_context": false,
+      "no_contract_semantics": false,
+      "no_graph": false,
+      "no_matching": false,
+      "no_propagation": false,
+      "no_canary_aux": false,
+      "no_alternatives": false,
+      "no_sandbox": false,
+      "cold_prefix": false,
+      "uniform_privacy": false,
+      "no_recovery_ranking": false,
+      "no_semantic_groups": false,
+      "inferred_contract": false,
+      "matching": "all",
+      "solver": "beam",
+      "structural": true
+    },
+    "D": {
+      "name": "D",
+      "control": null,
+      "no_context": false,
+      "no_contract_semantics": false,
+      "no_graph": false,
+      "no_matching": false,
+      "no_propagation": false,
+      "no_canary_aux": false,
+      "no_alternatives": false,
+      "no_sandbox": false,
+      "cold_prefix": false,
+      "uniform_privacy": false,
+      "no_recovery_ranking": false,
+      "no_semantic_groups": false,
+      "inferred_contract": false,
+      "matching": "factorial_exact",
+      "solver": "beam",
+      "structural": true
+    }
+  },
+  "conditions": [
+    "registered",
+    "relocated",
+    "reworded",
+    "undocumented",
+    "collision",
+    "unregistered_version"
+  ],
+  "fields": {
+    "commerce": [
+      "amount_cents",
+      "amount_cents",
+      "amount cents paid",
+      "currency"
+    ],
+    "calendar": [
+      "timezone",
+      "event_timezone",
+      "event timezone local",
+      "title"
+    ],
+    "messaging": [
+      "reply_to",
+      "reply_to",
+      "reply to address",
+      "from_email"
+    ],
+    "travel": [
+      "latitude",
+      "latitude",
+      "latitude position",
+      "longitude"
+    ]
+  },
+  "flat_baseline": "registered paths, same schema vocabulary, same token similarity and threshold",
+  "script_hash": "d11c91e3a3f5edaa50449cc74d4bd7f0c5041712f35633dcda7cdd72e8b0f80d"
+}

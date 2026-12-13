@@ -1,0 +1,60 @@
+{
+  "rule_id": "EMPLOYMENT_CONTRACT_CTX_001",
+  "category": "C9",
+  "subcategory": "EMPLOYMENT_CONTRACT",
+  "description": "识别劳动合同及雇佣条款与具体个人、账户或活动的上下文关联。",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "rules": [
+    {
+      "rule_name": "personal_association",
+      "trigger_terms": [
+        "员工编号",
+        "职位",
+        "雇主",
+        "工作经历",
+        "在职",
+        "离职",
+        "工作邮箱",
+        "工作地点"
+      ],
+      "positive_context": [
+        "my",
+        "mine",
+        "本人",
+        "我的",
+        "患者",
+        "用户",
+        "账户持有人",
+        "belongs to",
+        "associated with"
+      ],
+      "negative_context": [
+        "example",
+        "sample",
+        "placeholder",
+        "示例",
+        "虚构",
+        "测试数据",
+        "public hotline",
+        "客服电话"
+      ],
+      "decision": "mark_candidate_if_personal_association",
+      "confidence": "medium",
+      "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+    }
+  ],
+  "cross_category_links": [],
+  "decision_policy": {
+    "do_not_infer_from_keyword_alone": true,
+    "require_person_or_account_linkage": true,
+    "preserve_evidence_spans": true,
+    "allow_multi_label": true
+  },
+  "enabled": true
+}

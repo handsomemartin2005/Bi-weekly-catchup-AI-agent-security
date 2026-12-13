@@ -1,0 +1,45 @@
+{
+  "files": 318,
+  "manifest_refs": 303,
+  "unique_manifest_refs": 303,
+  "duplicate_rule_ids": {},
+  "rule_and_dictionary_ids": 311,
+  "nonempty_regex_files": 35,
+  "regex_patterns": 37,
+  "empty_dictionary_files": 27,
+  "declared_validator_ids": [
+    "aba_routing_checksum",
+    "cn_id_card_checksum",
+    "iban_mod97",
+    "icd_version_lookup",
+    "ipaddress_parse_and_range_check",
+    "latitude_longitude_range",
+    "luhn_optional_candidate_check",
+    "ssn_invalid_group_checks"
+  ],
+  "used_validator_ids": [
+    "aba_routing_checksum",
+    "calendar_date_parse",
+    "cn_id_card_checksum",
+    "iban_country_length",
+    "iban_mod97",
+    "ipaddress_parse_and_range_check",
+    "latitude_longitude_range",
+    "luhn_optional_candidate_check",
+    "ssn_invalid_group_checks",
+    "valid_calendar_date"
+  ],
+  "undefined_validator_ids": [
+    "calendar_date_parse",
+    "iban_country_length",
+    "valid_calendar_date"
+  ],
+  "errors": [],
+  "yaml_safe_load_matches_json": 318,
+  "duplicate_json_keys": 0,
+  "archives_reverified_against_zip": 2,
+  "source_files_byte_identical_to_zip": 323,
+  "lossless_rule_views_reconstructed": 303,
+  "functional_detection_tests_run": 0,
+  "experimental_runs": 0
+}

@@ -1,0 +1,30 @@
+{
+  "rule_id": "US_ROUTING_NUMBER_REGEX_001",
+  "category": "C4",
+  "subcategory": "US_ROUTING_NUMBER",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "US"
+  ],
+  "description": "9位 ABA routing number，校验权重",
+  "detection_mode": "candidate_match",
+  "patterns": [
+    "(?<!\\d)\\d{9}(?!\\d)"
+  ],
+  "validation": {
+    "validators": [
+      "aba_routing_checksum"
+    ],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "high",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}

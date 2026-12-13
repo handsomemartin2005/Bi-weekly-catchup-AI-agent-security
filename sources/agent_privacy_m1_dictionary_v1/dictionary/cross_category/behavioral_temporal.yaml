@@ -1,0 +1,23 @@
+{
+  "rule_id": "CROSS_BEHAVIORAL_TEMPORAL_001",
+  "name": "行为与时间关联",
+  "categories": [
+    "C8",
+    "C6"
+  ],
+  "description": "行为与时间关联",
+  "rules": [
+    {
+      "condition": "周期性行为与时间模式组合时识别可预测习惯。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

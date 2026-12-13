@@ -1,0 +1,12 @@
+{
+  "config_version": "0.1.0",
+  "parser_limits": {
+    "max_file_bytes": 1048576,
+    "max_total_bytes": 4194304,
+    "max_depth": 64,
+    "max_nodes": 50000
+  },
+  "rule_version": "1.0.0",
+  "schema_version": "1.0.0-design.2",
+  "composition_version": "1.0.0-composition.1"
+}

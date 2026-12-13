@@ -1,0 +1,23 @@
+{
+  "rule_id": "CROSS_FINANCIAL_EMPLOYMENT_001",
+  "name": "财务与就业关联",
+  "categories": [
+    "C4",
+    "C9"
+  ],
+  "description": "财务与就业关联",
+  "rules": [
+    {
+      "condition": "薪资/奖金/雇主/岗位等共同出现时，分别保留财务与就业标签。",
+      "action": "emit_multi_label_relation_candidate",
+      "confidence": "medium"
+    }
+  ],
+  "safeguards": [
+    "Co-occurrence alone does not prove common identity.",
+    "Keep source field IDs and evidence spans.",
+    "Do not merge distinct people or accounts.",
+    "Do not infer sensitive attributes without evidence."
+  ],
+  "enabled": true
+}

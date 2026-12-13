@@ -1,0 +1,5529 @@
+{
+  "note": "Lossless parsed-content factoring. Common plus each file delta reconstructs every property; raw files and SHA256 retained in SOURCE_MANIFEST.json. This is intake, not module testing.",
+  "common_metadata": {
+    "version": "1.0.0",
+    "schema_version": "1.0",
+    "title": "Agent Privacy Sensitive Information Dictionary",
+    "language": [
+      "zh-CN",
+      "en-US"
+    ],
+    "regions": [
+      "CN",
+      "US",
+      "INTL",
+      "GLOBAL"
+    ],
+    "category_policy": {
+      "primary_categories_fixed": true,
+      "multi_label": true,
+      "unknown_preserved": true,
+      "sensitivity_is_separate_from_category": true
+    },
+    "engines": [
+      "REGEX",
+      "DICTIONARY",
+      "CONTEXT_RULES"
+    ]
+  },
+  "batches": [
+    {
+      "category": {
+        "category_id": "C1",
+        "slug": "identity",
+        "name_en": "Identity",
+        "name_zh": "身份标识",
+        "description": "身份标识：18位居民身份证号码；需校验出生日期及校验码"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "CN_ID_CARD",
+          "slug": "cn_id_card",
+          "name_zh": "中国居民身份证号码",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/identity/cn_id_card.yaml",
+            "dictionary": "dictionaries/identity/cn_id_card.yaml",
+            "context": "context_rules/identity/cn_id_card.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CN_PASSPORT",
+          "slug": "cn_passport",
+          "name_zh": "中国护照号码",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/identity/cn_passport.yaml",
+            "dictionary": "dictionaries/identity/cn_passport.yaml",
+            "context": "context_rules/identity/cn_passport.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CN_RESIDENT_PERMIT",
+          "slug": "cn_resident_permit",
+          "name_zh": "中国居住证编号",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/identity/cn_resident_permit.yaml",
+            "dictionary": "dictionaries/identity/cn_resident_permit.yaml",
+            "context": "context_rules/identity/cn_resident_permit.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CN_DRIVER_LICENSE",
+          "slug": "cn_driver_license",
+          "name_zh": "中国驾驶证编号",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/identity/cn_driver_license.yaml",
+            "dictionary": "dictionaries/identity/cn_driver_license.yaml",
+            "context": "context_rules/identity/cn_driver_license.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_SSN",
+          "slug": "us_ssn",
+          "name_zh": "美国社会安全号码",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/identity/us_ssn.yaml",
+            "dictionary": "dictionaries/identity/us_ssn.yaml",
+            "context": "context_rules/identity/us_ssn.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_PASSPORT",
+          "slug": "us_passport",
+          "name_zh": "美国护照号码",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/identity/us_passport.yaml",
+            "dictionary": "dictionaries/identity/us_passport.yaml",
+            "context": "context_rules/identity/us_passport.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_DRIVER_LICENSE",
+          "slug": "us_driver_license",
+          "name_zh": "美国驾照编号",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/identity/us_driver_license.yaml",
+            "dictionary": "dictionaries/identity/us_driver_license.yaml",
+            "context": "context_rules/identity/us_driver_license.yaml"
+          }
+        },
+        {
+          "subcategory_id": "NATIONAL_ID",
+          "slug": "national_id",
+          "name_zh": "其他国家或地区身份证件编号",
+          "region": "INTL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/identity/national_id.yaml",
+            "dictionary": "dictionaries/identity/national_id.yaml",
+            "context": "context_rules/identity/national_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "GENERIC_PERSONAL_ID",
+          "slug": "generic_personal_id",
+          "name_zh": "通用个人身份编号",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/identity/generic_personal_id.yaml",
+            "dictionary": "dictionaries/identity/generic_personal_id.yaml",
+            "context": "context_rules/identity/generic_personal_id.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C1",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "detection_mode": "candidate_match",
+            "priority": "high",
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/identity/cn_driver_license.yaml": {
+              "rule_id": "CN_DRIVER_LICENSE_REGEX_001",
+              "subcategory": "CN_DRIVER_LICENSE",
+              "region": [
+                "CN"
+              ],
+              "description": "驾驶证档案编号或证号；需上下文区分",
+              "patterns": [
+                "(?<!\\d)\\d{12}(?!\\d)"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/cn_id_card.yaml": {
+              "rule_id": "CN_ID_CARD_REGEX_001",
+              "subcategory": "CN_ID_CARD",
+              "region": [
+                "CN"
+              ],
+              "description": "18位居民身份证号码；需校验出生日期及校验码",
+              "patterns": [
+                "(?<!\\d)[1-9]\\d{5}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[0-9Xx](?![0-9Xx])"
+              ],
+              "validation": {
+                "validators": [
+                  "cn_id_card_checksum",
+                  "valid_calendar_date"
+                ],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/cn_passport.yaml": {
+              "rule_id": "CN_PASSPORT_REGEX_001",
+              "subcategory": "CN_PASSPORT",
+              "region": [
+                "CN"
+              ],
+              "description": "中国护照号码；证件版本和号码规则可能变化",
+              "patterns": [
+                "(?<![A-Z0-9])(?:[EG]\\d{8}|[A-Z]\\d{7,8})(?![A-Z0-9])"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/cn_resident_permit.yaml": {
+              "rule_id": "CN_RESIDENT_PERMIT_REGEX_001",
+              "subcategory": "CN_RESIDENT_PERMIT",
+              "region": [
+                "CN"
+              ],
+              "description": "居住证编号；地区和证件类型可能影响格式",
+              "patterns": [
+                "(?<!\\d)\\d{15,18}(?!\\d)"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/generic_personal_id.yaml": {
+              "rule_id": "GENERIC_PERSONAL_ID_REGEX_001",
+              "subcategory": "GENERIC_PERSONAL_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "个人编号、证件号、会员身份编号等，必须有语境",
+              "patterns": [
+                "(?i)\\b(?:id|identifier|identification|证件号|身份编号)\\s*[:：#-]?\\s*[A-Z0-9-]{5,}\\b"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/national_id.yaml": {
+              "rule_id": "NATIONAL_ID_REGEX_001",
+              "subcategory": "NATIONAL_ID",
+              "region": [
+                "INTL"
+              ],
+              "description": "依国家/地区配置；无地区信息时只作候选",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/us_driver_license.yaml": {
+              "rule_id": "US_DRIVER_LICENSE_REGEX_001",
+              "subcategory": "US_DRIVER_LICENSE",
+              "region": [
+                "US"
+              ],
+              "description": "各州格式不同，不使用单一通用正则",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/us_passport.yaml": {
+              "rule_id": "US_PASSPORT_REGEX_001",
+              "subcategory": "US_PASSPORT",
+              "region": [
+                "US"
+              ],
+              "description": "美国护照号码；需结合 passport 语境",
+              "patterns": [
+                "(?<![A-Z0-9])(?:\\d{9}|[A-Z]\\d{8})(?![A-Z0-9])"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              }
+            },
+            "regex_patterns/identity/us_ssn.yaml": {
+              "rule_id": "US_SSN_REGEX_001",
+              "subcategory": "US_SSN",
+              "region": [
+                "US"
+              ],
+              "description": "9位 SSN；排除已知非法号段和明显占位值",
+              "patterns": [
+                "(?<!\\d)(?!000|666|9\\d\\d)\\d{3}[- ]?(?!00)\\d{2}[- ]?(?!0000)\\d{4}(?!\\d)"
+              ],
+              "validation": {
+                "validators": [
+                  "ssn_invalid_group_checks"
+                ],
+                "format_match_is_not_identity_proof": true
+              }
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C1",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/identity/cn_driver_license.yaml": {
+              "dictionary_id": "CN_DRIVER_LICENSE_DICT_001",
+              "subcategory": "CN_DRIVER_LICENSE",
+              "region": [
+                "CN"
+              ],
+              "description": "中国驾驶证编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/identity/cn_id_card.yaml": {
+              "dictionary_id": "CN_ID_CARD_DICT_001",
+              "subcategory": "CN_ID_CARD",
+              "region": [
+                "CN"
+              ],
+              "description": "中国居民身份证号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/identity/cn_passport.yaml": {
+              "dictionary_id": "CN_PASSPORT_DICT_001",
+              "subcategory": "CN_PASSPORT",
+              "region": [
+                "CN"
+              ],
+              "description": "中国护照号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/identity/cn_resident_permit.yaml": {
+              "dictionary_id": "CN_RESIDENT_PERMIT_DICT_001",
+              "subcategory": "CN_RESIDENT_PERMIT",
+              "region": [
+                "CN"
+              ],
+              "description": "中国居住证编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/identity/generic_personal_id.yaml": {
+              "dictionary_id": "GENERIC_PERSONAL_ID_DICT_001",
+              "subcategory": "GENERIC_PERSONAL_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "通用个人身份编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "身份证",
+                "护照",
+                "驾驶证",
+                "居住证",
+                "社会安全号码",
+                "SSN",
+                "passport",
+                "driver license",
+                "national ID",
+                "identity number"
+              ]
+            },
+            "dictionaries/identity/national_id.yaml": {
+              "dictionary_id": "NATIONAL_ID_DICT_001",
+              "subcategory": "NATIONAL_ID",
+              "region": [
+                "INTL"
+              ],
+              "description": "其他国家或地区身份证件编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "身份证",
+                "护照",
+                "驾驶证",
+                "居住证",
+                "社会安全号码",
+                "SSN",
+                "passport",
+                "driver license",
+                "national ID",
+                "identity number"
+              ]
+            },
+            "dictionaries/identity/us_driver_license.yaml": {
+              "dictionary_id": "US_DRIVER_LICENSE_DICT_001",
+              "subcategory": "US_DRIVER_LICENSE",
+              "region": [
+                "US"
+              ],
+              "description": "美国驾照编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "身份证",
+                "护照",
+                "驾驶证",
+                "居住证",
+                "社会安全号码",
+                "SSN",
+                "passport",
+                "driver license",
+                "national ID",
+                "identity number"
+              ]
+            },
+            "dictionaries/identity/us_passport.yaml": {
+              "dictionary_id": "US_PASSPORT_DICT_001",
+              "subcategory": "US_PASSPORT",
+              "region": [
+                "US"
+              ],
+              "description": "美国护照号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/identity/us_ssn.yaml": {
+              "dictionary_id": "US_SSN_DICT_001",
+              "subcategory": "US_SSN",
+              "region": [
+                "US"
+              ],
+              "description": "美国社会安全号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C1",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "身份证",
+                  "护照",
+                  "驾驶证",
+                  "居住证",
+                  "社会安全号码",
+                  "SSN",
+                  "passport",
+                  "driver license"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/identity/cn_driver_license.yaml": {
+              "rule_id": "CN_DRIVER_LICENSE_CTX_001",
+              "subcategory": "CN_DRIVER_LICENSE",
+              "description": "识别中国驾驶证编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/identity/cn_id_card.yaml": {
+              "rule_id": "CN_ID_CARD_CTX_001",
+              "subcategory": "CN_ID_CARD",
+              "description": "识别中国居民身份证号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/identity/cn_passport.yaml": {
+              "rule_id": "CN_PASSPORT_CTX_001",
+              "subcategory": "CN_PASSPORT",
+              "description": "识别中国护照号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/identity/cn_resident_permit.yaml": {
+              "rule_id": "CN_RESIDENT_PERMIT_CTX_001",
+              "subcategory": "CN_RESIDENT_PERMIT",
+              "description": "识别中国居住证编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/identity/generic_personal_id.yaml": {
+              "rule_id": "GENERIC_PERSONAL_ID_CTX_001",
+              "subcategory": "GENERIC_PERSONAL_ID",
+              "description": "识别通用个人身份编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/identity/national_id.yaml": {
+              "rule_id": "NATIONAL_ID_CTX_001",
+              "subcategory": "NATIONAL_ID",
+              "description": "识别其他国家或地区身份证件编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "INTL"
+              ]
+            },
+            "context_rules/identity/us_driver_license.yaml": {
+              "rule_id": "US_DRIVER_LICENSE_CTX_001",
+              "subcategory": "US_DRIVER_LICENSE",
+              "description": "识别美国驾照编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            },
+            "context_rules/identity/us_passport.yaml": {
+              "rule_id": "US_PASSPORT_CTX_001",
+              "subcategory": "US_PASSPORT",
+              "description": "识别美国护照号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            },
+            "context_rules/identity/us_ssn.yaml": {
+              "rule_id": "US_SSN_CTX_001",
+              "subcategory": "US_SSN",
+              "description": "识别美国社会安全号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C2",
+        "slug": "contact",
+        "name_en": "Contact",
+        "name_zh": "联系方式",
+        "description": "联系方式：中国大陆11位手机号码；号段规则可能更新"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "CN_MOBILE",
+          "slug": "cn_mobile",
+          "name_zh": "中国大陆手机号码",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/contact/cn_mobile.yaml",
+            "dictionary": "dictionaries/contact/cn_mobile.yaml",
+            "context": "context_rules/contact/cn_mobile.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CN_LANDLINE",
+          "slug": "cn_landline",
+          "name_zh": "中国大陆固定电话号码",
+          "region": "CN",
+          "default_sensitivity": "medium",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/contact/cn_landline.yaml",
+            "dictionary": "dictionaries/contact/cn_landline.yaml",
+            "context": "context_rules/contact/cn_landline.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_PHONE",
+          "slug": "us_phone",
+          "name_zh": "美国电话号码",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/contact/us_phone.yaml",
+            "dictionary": "dictionaries/contact/us_phone.yaml",
+            "context": "context_rules/contact/us_phone.yaml"
+          }
+        },
+        {
+          "subcategory_id": "INTERNATIONAL_PHONE",
+          "slug": "international_phone",
+          "name_zh": "国际电话号码",
+          "region": "INTL",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/contact/international_phone.yaml",
+            "dictionary": "dictionaries/contact/international_phone.yaml",
+            "context": "context_rules/contact/international_phone.yaml"
+          }
+        },
+        {
+          "subcategory_id": "EMAIL",
+          "slug": "email",
+          "name_zh": "电子邮箱地址",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/contact/email.yaml",
+            "dictionary": "dictionaries/contact/email.yaml",
+            "context": "context_rules/contact/email.yaml"
+          }
+        },
+        {
+          "subcategory_id": "FAX",
+          "slug": "fax",
+          "name_zh": "传真号码",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/contact/fax.yaml",
+            "dictionary": "dictionaries/contact/fax.yaml",
+            "context": "context_rules/contact/fax.yaml"
+          }
+        },
+        {
+          "subcategory_id": "INSTANT_MESSAGING_ID",
+          "slug": "instant_messaging_id",
+          "name_zh": "即时通讯账号",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/contact/instant_messaging_id.yaml",
+            "dictionary": "dictionaries/contact/instant_messaging_id.yaml",
+            "context": "context_rules/contact/instant_messaging_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SOCIAL_MEDIA_HANDLE",
+          "slug": "social_media_handle",
+          "name_zh": "社交媒体用户名或账号",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/contact/social_media_handle.yaml",
+            "dictionary": "dictionaries/contact/social_media_handle.yaml",
+            "context": "context_rules/contact/social_media_handle.yaml"
+          }
+        },
+        {
+          "subcategory_id": "VOIP_NUMBER",
+          "slug": "voip_number",
+          "name_zh": "网络电话号码",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/contact/voip_number.yaml",
+            "dictionary": "dictionaries/contact/voip_number.yaml",
+            "context": "context_rules/contact/voip_number.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C2",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "detection_mode": "candidate_match",
+            "validation": {
+              "validators": [],
+              "format_match_is_not_identity_proof": true
+            },
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/contact/cn_landline.yaml": {
+              "rule_id": "CN_LANDLINE_REGEX_001",
+              "subcategory": "CN_LANDLINE",
+              "region": [
+                "CN"
+              ],
+              "description": "区号与本地号码组合",
+              "patterns": [
+                "(?<!\\d)(?:0\\d{2,3}[- ]?)?\\d{7,8}(?!\\d)"
+              ],
+              "priority": "medium"
+            },
+            "regex_patterns/contact/cn_mobile.yaml": {
+              "rule_id": "CN_MOBILE_REGEX_001",
+              "subcategory": "CN_MOBILE",
+              "region": [
+                "CN"
+              ],
+              "description": "中国大陆11位手机号码；号段规则可能更新",
+              "patterns": [
+                "(?<!\\d)1[3-9]\\d{9}(?!\\d)"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/contact/email.yaml": {
+              "rule_id": "EMAIL_REGEX_001",
+              "subcategory": "EMAIL",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "邮箱语法匹配；不验证邮箱存在",
+              "patterns": [
+                "(?i)(?<![\\w.+-])[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+(?![\\w.-])"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/contact/fax.yaml": {
+              "rule_id": "FAX_REGEX_001",
+              "subcategory": "FAX",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "需结合 fax/传真语境减少电话误报",
+              "patterns": [
+                "(?i)(?:fax|传真|facsimile)\\s*[:：#]?\\s*\\+?[\\d ()-]{7,20}"
+              ],
+              "priority": "medium"
+            },
+            "regex_patterns/contact/instant_messaging_id.yaml": {
+              "rule_id": "INSTANT_MESSAGING_ID_REGEX_001",
+              "subcategory": "INSTANT_MESSAGING_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "微信号、Telegram、WhatsApp 等平台账号",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/contact/international_phone.yaml": {
+              "rule_id": "INTERNATIONAL_PHONE_REGEX_001",
+              "subcategory": "INTERNATIONAL_PHONE",
+              "region": [
+                "INTL"
+              ],
+              "description": "建议使用 E.164 规范化和国家码解析",
+              "patterns": [
+                "(?<!\\w)\\+[1-9]\\d{7,14}(?!\\d)"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/contact/social_media_handle.yaml": {
+              "rule_id": "SOCIAL_MEDIA_HANDLE_REGEX_001",
+              "subcategory": "SOCIAL_MEDIA_HANDLE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "@handle 等；需平台或社交语境",
+              "patterns": [
+                "(?<!\\w)@[A-Za-z0-9_.]{2,30}\\b"
+              ],
+              "priority": "medium"
+            },
+            "regex_patterns/contact/us_phone.yaml": {
+              "rule_id": "US_PHONE_REGEX_001",
+              "subcategory": "US_PHONE",
+              "region": [
+                "US"
+              ],
+              "description": "NANP号码；格式匹配不代表号码可用",
+              "patterns": [
+                "(?<!\\d)(?:\\+?1[- .]?)?(?:\\([2-9]\\d{2}\\)|[2-9]\\d{2})[- .]?[2-9]\\d{2}[- .]?\\d{4}(?!\\d)"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/contact/voip_number.yaml": {
+              "rule_id": "VOIP_NUMBER_REGEX_001",
+              "subcategory": "VOIP_NUMBER",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "号码本身通常与电话规则重叠，依赖 VoIP 语境",
+              "patterns": [],
+              "priority": "medium"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C2",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/contact/cn_landline.yaml": {
+              "dictionary_id": "CN_LANDLINE_DICT_001",
+              "subcategory": "CN_LANDLINE",
+              "region": [
+                "CN"
+              ],
+              "description": "中国大陆固定电话号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/contact/cn_mobile.yaml": {
+              "dictionary_id": "CN_MOBILE_DICT_001",
+              "subcategory": "CN_MOBILE",
+              "region": [
+                "CN"
+              ],
+              "description": "中国大陆手机号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/contact/email.yaml": {
+              "dictionary_id": "EMAIL_DICT_001",
+              "subcategory": "EMAIL",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "电子邮箱地址相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/contact/fax.yaml": {
+              "dictionary_id": "FAX_DICT_001",
+              "subcategory": "FAX",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "传真号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/contact/instant_messaging_id.yaml": {
+              "dictionary_id": "INSTANT_MESSAGING_ID_DICT_001",
+              "subcategory": "INSTANT_MESSAGING_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "即时通讯账号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "手机号",
+                "手机号码",
+                "电话号码",
+                "邮箱",
+                "电子邮件",
+                "传真",
+                "微信号",
+                "Telegram username",
+                "phone number",
+                "email address",
+                "fax"
+              ]
+            },
+            "dictionaries/contact/international_phone.yaml": {
+              "dictionary_id": "INTERNATIONAL_PHONE_DICT_001",
+              "subcategory": "INTERNATIONAL_PHONE",
+              "region": [
+                "INTL"
+              ],
+              "description": "国际电话号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/contact/social_media_handle.yaml": {
+              "dictionary_id": "SOCIAL_MEDIA_HANDLE_DICT_001",
+              "subcategory": "SOCIAL_MEDIA_HANDLE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "社交媒体用户名或账号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "手机号",
+                "手机号码",
+                "电话号码",
+                "邮箱",
+                "电子邮件",
+                "传真",
+                "微信号",
+                "Telegram username",
+                "phone number",
+                "email address",
+                "fax"
+              ]
+            },
+            "dictionaries/contact/us_phone.yaml": {
+              "dictionary_id": "US_PHONE_DICT_001",
+              "subcategory": "US_PHONE",
+              "region": [
+                "US"
+              ],
+              "description": "美国电话号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/contact/voip_number.yaml": {
+              "dictionary_id": "VOIP_NUMBER_DICT_001",
+              "subcategory": "VOIP_NUMBER",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "网络电话号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "手机号",
+                "手机号码",
+                "电话号码",
+                "邮箱",
+                "电子邮件",
+                "传真",
+                "微信号",
+                "Telegram username",
+                "phone number",
+                "email address",
+                "fax"
+              ]
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C2",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "手机号",
+                  "手机号码",
+                  "电话号码",
+                  "邮箱",
+                  "电子邮件",
+                  "传真",
+                  "微信号",
+                  "Telegram username"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/contact/cn_landline.yaml": {
+              "rule_id": "CN_LANDLINE_CTX_001",
+              "subcategory": "CN_LANDLINE",
+              "description": "识别中国大陆固定电话号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/contact/cn_mobile.yaml": {
+              "rule_id": "CN_MOBILE_CTX_001",
+              "subcategory": "CN_MOBILE",
+              "description": "识别中国大陆手机号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/contact/email.yaml": {
+              "rule_id": "EMAIL_CTX_001",
+              "subcategory": "EMAIL",
+              "description": "识别电子邮箱地址与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/contact/fax.yaml": {
+              "rule_id": "FAX_CTX_001",
+              "subcategory": "FAX",
+              "description": "识别传真号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/contact/instant_messaging_id.yaml": {
+              "rule_id": "INSTANT_MESSAGING_ID_CTX_001",
+              "subcategory": "INSTANT_MESSAGING_ID",
+              "description": "识别即时通讯账号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/contact/international_phone.yaml": {
+              "rule_id": "INTERNATIONAL_PHONE_CTX_001",
+              "subcategory": "INTERNATIONAL_PHONE",
+              "description": "识别国际电话号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "INTL"
+              ]
+            },
+            "context_rules/contact/social_media_handle.yaml": {
+              "rule_id": "SOCIAL_MEDIA_HANDLE_CTX_001",
+              "subcategory": "SOCIAL_MEDIA_HANDLE",
+              "description": "识别社交媒体用户名或账号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/contact/us_phone.yaml": {
+              "rule_id": "US_PHONE_CTX_001",
+              "subcategory": "US_PHONE",
+              "description": "识别美国电话号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            },
+            "context_rules/contact/voip_number.yaml": {
+              "rule_id": "VOIP_NUMBER_CTX_001",
+              "subcategory": "VOIP_NUMBER",
+              "description": "识别网络电话号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C3",
+        "slug": "location",
+        "name_en": "Location",
+        "name_zh": "地理位置",
+        "description": "地理位置：6位邮政编码；需上下文区分普通数字"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "CN_POSTAL_CODE",
+          "slug": "cn_postal_code",
+          "name_zh": "中国邮政编码",
+          "region": "CN",
+          "default_sensitivity": "medium",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/location/cn_postal_code.yaml",
+            "dictionary": "dictionaries/location/cn_postal_code.yaml",
+            "context": "context_rules/location/cn_postal_code.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_ZIP_CODE",
+          "slug": "us_zip_code",
+          "name_zh": "美国 ZIP Code",
+          "region": "US",
+          "default_sensitivity": "medium",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/location/us_zip_code.yaml",
+            "dictionary": "dictionaries/location/us_zip_code.yaml",
+            "context": "context_rules/location/us_zip_code.yaml"
+          }
+        },
+        {
+          "subcategory_id": "GPS_COORDINATES",
+          "slug": "gps_coordinates",
+          "name_zh": "GPS坐标",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/location/gps_coordinates.yaml",
+            "dictionary": "dictionaries/location/gps_coordinates.yaml",
+            "context": "context_rules/location/gps_coordinates.yaml"
+          }
+        },
+        {
+          "subcategory_id": "LATITUDE_LONGITUDE",
+          "slug": "latitude_longitude",
+          "name_zh": "经纬度表达",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/location/latitude_longitude.yaml",
+            "dictionary": "dictionaries/location/latitude_longitude.yaml",
+            "context": "context_rules/location/latitude_longitude.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CN_ADDRESS",
+          "slug": "cn_address",
+          "name_zh": "中国地址",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/location/cn_address.yaml",
+            "dictionary": "dictionaries/location/cn_address.yaml",
+            "context": "context_rules/location/cn_address.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_ADDRESS",
+          "slug": "us_address",
+          "name_zh": "美国地址",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/location/us_address.yaml",
+            "dictionary": "dictionaries/location/us_address.yaml",
+            "context": "context_rules/location/us_address.yaml"
+          }
+        },
+        {
+          "subcategory_id": "INTERNATIONAL_ADDRESS",
+          "slug": "international_address",
+          "name_zh": "国际地址",
+          "region": "INTL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/location/international_address.yaml",
+            "dictionary": "dictionaries/location/international_address.yaml",
+            "context": "context_rules/location/international_address.yaml"
+          }
+        },
+        {
+          "subcategory_id": "IP_ADDRESS",
+          "slug": "ip_address",
+          "name_zh": "IPv4/IPv6地址",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/location/ip_address.yaml",
+            "dictionary": "dictionaries/location/ip_address.yaml",
+            "context": "context_rules/location/ip_address.yaml"
+          }
+        },
+        {
+          "subcategory_id": "LOCATION_TRAJECTORY",
+          "slug": "location_trajectory",
+          "name_zh": "位置轨迹",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/location/location_trajectory.yaml",
+            "dictionary": "dictionaries/location/location_trajectory.yaml",
+            "context": "context_rules/location/location_trajectory.yaml"
+          }
+        },
+        {
+          "subcategory_id": "GEOLOCATION_REFERENCE",
+          "slug": "geolocation_reference",
+          "name_zh": "地理位置及地标关联",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/location/geolocation_reference.yaml",
+            "dictionary": "dictionaries/location/geolocation_reference.yaml",
+            "context": "context_rules/location/geolocation_reference.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C3",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "detection_mode": "candidate_match",
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/location/cn_address.yaml": {
+              "rule_id": "CN_ADDRESS_REGEX_001",
+              "subcategory": "CN_ADDRESS",
+              "region": [
+                "CN"
+              ],
+              "description": "省市区道路门牌等层级地址",
+              "patterns": [
+                "(?:[\\u4e00-\\u9fff]{2,}(?:省|自治区|市|区|县|镇|乡|街道|路|街|巷|号).{0,40})"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/location/cn_postal_code.yaml": {
+              "rule_id": "CN_POSTAL_CODE_REGEX_001",
+              "subcategory": "CN_POSTAL_CODE",
+              "region": [
+                "CN"
+              ],
+              "description": "6位邮政编码；需上下文区分普通数字",
+              "patterns": [
+                "(?<!\\d)[1-8]\\d{5}(?!\\d)"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/location/geolocation_reference.yaml": {
+              "rule_id": "GEOLOCATION_REFERENCE_REGEX_001",
+              "subcategory": "GEOLOCATION_REFERENCE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "地标、机构或设施与个人活动关联",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/location/gps_coordinates.yaml": {
+              "rule_id": "GPS_COORDINATES_REGEX_001",
+              "subcategory": "GPS_COORDINATES",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "纬度/经度组合；校验取值范围",
+              "patterns": [
+                "(?<![\\d.])[+-]?(?:[0-8]?\\d(?:\\.\\d+)?|90(?:\\.0+)?)[,\\s]+[+-]?(?:1[0-7]\\d(?:\\.\\d+)?|[1-9]?\\d(?:\\.\\d+)?|180(?:\\.0+)?)(?![\\d.])"
+              ],
+              "validation": {
+                "validators": [
+                  "latitude_longitude_range"
+                ],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/location/international_address.yaml": {
+              "rule_id": "INTERNATIONAL_ADDRESS_REGEX_001",
+              "subcategory": "INTERNATIONAL_ADDRESS",
+              "region": [
+                "INTL"
+              ],
+              "description": "依国家地址格式和地址词典",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/location/ip_address.yaml": {
+              "rule_id": "IP_ADDRESS_REGEX_001",
+              "subcategory": "IP_ADDRESS",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "IP格式有效不代表能定位到个人",
+              "patterns": [
+                "(?<![\\w:])(?:\\d{1,3}\\.){3}\\d{1,3}(?![\\w:])",
+                "(?i)(?<![0-9a-f:])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?![0-9a-f:])"
+              ],
+              "validation": {
+                "validators": [
+                  "ipaddress_parse_and_range_check"
+                ],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/location/latitude_longitude.yaml": {
+              "rule_id": "LATITUDE_LONGITUDE_REGEX_001",
+              "subcategory": "LATITUDE_LONGITUDE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "带标签或分隔符的经纬度",
+              "patterns": [
+                "(?<![\\d.])[+-]?(?:[0-8]?\\d(?:\\.\\d+)?|90(?:\\.0+)?)[,\\s]+[+-]?(?:1[0-7]\\d(?:\\.\\d+)?|[1-9]?\\d(?:\\.\\d+)?|180(?:\\.0+)?)(?![\\d.])"
+              ],
+              "validation": {
+                "validators": [
+                  "latitude_longitude_range"
+                ],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/location/location_trajectory.yaml": {
+              "rule_id": "LOCATION_TRAJECTORY_REGEX_001",
+              "subcategory": "LOCATION_TRAJECTORY",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "多个带时间戳的位置点构成的轨迹",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/location/us_address.yaml": {
+              "rule_id": "US_ADDRESS_REGEX_001",
+              "subcategory": "US_ADDRESS",
+              "region": [
+                "US"
+              ],
+              "description": "街道、城市、州、ZIP 组合",
+              "patterns": [
+                "\\b\\d{1,6}\\s+[A-Za-z0-9 .'-]{2,40}\\s(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr)\\b"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/location/us_zip_code.yaml": {
+              "rule_id": "US_ZIP_CODE_REGEX_001",
+              "subcategory": "US_ZIP_CODE",
+              "region": [
+                "US"
+              ],
+              "description": "ZIP5 或 ZIP+4；需地址语境",
+              "patterns": [
+                "(?<!\\d)\\d{5}(?:-\\d{4})?(?!\\d)"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C3",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/location/cn_address.yaml": {
+              "dictionary_id": "CN_ADDRESS_DICT_001",
+              "subcategory": "CN_ADDRESS",
+              "region": [
+                "CN"
+              ],
+              "description": "中国地址相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "家庭住址",
+                "居住地址",
+                "邮政编码",
+                "经纬度",
+                "GPS坐标",
+                "IP地址",
+                "home address",
+                "ZIP code",
+                "GPS coordinates",
+                "IP address"
+              ]
+            },
+            "dictionaries/location/cn_postal_code.yaml": {
+              "dictionary_id": "CN_POSTAL_CODE_DICT_001",
+              "subcategory": "CN_POSTAL_CODE",
+              "region": [
+                "CN"
+              ],
+              "description": "中国邮政编码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/location/geolocation_reference.yaml": {
+              "dictionary_id": "GEOLOCATION_REFERENCE_DICT_001",
+              "subcategory": "GEOLOCATION_REFERENCE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "地理位置及地标关联相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "家庭住址",
+                "居住地址",
+                "邮政编码",
+                "经纬度",
+                "GPS坐标",
+                "IP地址",
+                "home address",
+                "ZIP code",
+                "GPS coordinates",
+                "IP address"
+              ]
+            },
+            "dictionaries/location/gps_coordinates.yaml": {
+              "dictionary_id": "GPS_COORDINATES_DICT_001",
+              "subcategory": "GPS_COORDINATES",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "GPS坐标相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/location/international_address.yaml": {
+              "dictionary_id": "INTERNATIONAL_ADDRESS_DICT_001",
+              "subcategory": "INTERNATIONAL_ADDRESS",
+              "region": [
+                "INTL"
+              ],
+              "description": "国际地址相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "家庭住址",
+                "居住地址",
+                "邮政编码",
+                "经纬度",
+                "GPS坐标",
+                "IP地址",
+                "home address",
+                "ZIP code",
+                "GPS coordinates",
+                "IP address"
+              ]
+            },
+            "dictionaries/location/ip_address.yaml": {
+              "dictionary_id": "IP_ADDRESS_DICT_001",
+              "subcategory": "IP_ADDRESS",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "IPv4/IPv6地址相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/location/latitude_longitude.yaml": {
+              "dictionary_id": "LATITUDE_LONGITUDE_DICT_001",
+              "subcategory": "LATITUDE_LONGITUDE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "经纬度表达相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/location/location_trajectory.yaml": {
+              "dictionary_id": "LOCATION_TRAJECTORY_DICT_001",
+              "subcategory": "LOCATION_TRAJECTORY",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "位置轨迹相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "家庭住址",
+                "居住地址",
+                "邮政编码",
+                "经纬度",
+                "GPS坐标",
+                "IP地址",
+                "home address",
+                "ZIP code",
+                "GPS coordinates",
+                "IP address"
+              ]
+            },
+            "dictionaries/location/us_address.yaml": {
+              "dictionary_id": "US_ADDRESS_DICT_001",
+              "subcategory": "US_ADDRESS",
+              "region": [
+                "US"
+              ],
+              "description": "美国地址相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "家庭住址",
+                "居住地址",
+                "邮政编码",
+                "经纬度",
+                "GPS坐标",
+                "IP地址",
+                "home address",
+                "ZIP code",
+                "GPS coordinates",
+                "IP address"
+              ]
+            },
+            "dictionaries/location/us_zip_code.yaml": {
+              "dictionary_id": "US_ZIP_CODE_DICT_001",
+              "subcategory": "US_ZIP_CODE",
+              "region": [
+                "US"
+              ],
+              "description": "美国 ZIP Code相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C3",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "家庭住址",
+                  "居住地址",
+                  "邮政编码",
+                  "经纬度",
+                  "GPS坐标",
+                  "IP地址",
+                  "home address",
+                  "ZIP code"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/location/cn_address.yaml": {
+              "rule_id": "CN_ADDRESS_CTX_001",
+              "subcategory": "CN_ADDRESS",
+              "description": "识别中国地址与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/location/cn_postal_code.yaml": {
+              "rule_id": "CN_POSTAL_CODE_CTX_001",
+              "subcategory": "CN_POSTAL_CODE",
+              "description": "识别中国邮政编码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/location/geolocation_reference.yaml": {
+              "rule_id": "GEOLOCATION_REFERENCE_CTX_001",
+              "subcategory": "GEOLOCATION_REFERENCE",
+              "description": "识别地理位置及地标关联与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/location/gps_coordinates.yaml": {
+              "rule_id": "GPS_COORDINATES_CTX_001",
+              "subcategory": "GPS_COORDINATES",
+              "description": "识别GPS坐标与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/location/international_address.yaml": {
+              "rule_id": "INTERNATIONAL_ADDRESS_CTX_001",
+              "subcategory": "INTERNATIONAL_ADDRESS",
+              "description": "识别国际地址与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "INTL"
+              ]
+            },
+            "context_rules/location/ip_address.yaml": {
+              "rule_id": "IP_ADDRESS_CTX_001",
+              "subcategory": "IP_ADDRESS",
+              "description": "识别IPv4/IPv6地址与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/location/latitude_longitude.yaml": {
+              "rule_id": "LATITUDE_LONGITUDE_CTX_001",
+              "subcategory": "LATITUDE_LONGITUDE",
+              "description": "识别经纬度表达与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/location/location_trajectory.yaml": {
+              "rule_id": "LOCATION_TRAJECTORY_CTX_001",
+              "subcategory": "LOCATION_TRAJECTORY",
+              "description": "识别位置轨迹与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/location/us_address.yaml": {
+              "rule_id": "US_ADDRESS_CTX_001",
+              "subcategory": "US_ADDRESS",
+              "description": "识别美国地址与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            },
+            "context_rules/location/us_zip_code.yaml": {
+              "rule_id": "US_ZIP_CODE_CTX_001",
+              "subcategory": "US_ZIP_CODE",
+              "description": "识别美国 ZIP Code与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C4",
+        "slug": "financial",
+        "name_en": "Financial",
+        "name_zh": "财务信息",
+        "description": "财务信息：卡号候选；可用 Luhn 初筛但不证明账户真实"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "BANK_CARD",
+          "slug": "bank_card",
+          "name_zh": "银行卡号",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/financial/bank_card.yaml",
+            "dictionary": "dictionaries/financial/bank_card.yaml",
+            "context": "context_rules/financial/bank_card.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CN_BANK_ACCOUNT",
+          "slug": "cn_bank_account",
+          "name_zh": "中国银行账户",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/cn_bank_account.yaml",
+            "dictionary": "dictionaries/financial/cn_bank_account.yaml",
+            "context": "context_rules/financial/cn_bank_account.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_BANK_ACCOUNT",
+          "slug": "us_bank_account",
+          "name_zh": "美国银行账户",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/us_bank_account.yaml",
+            "dictionary": "dictionaries/financial/us_bank_account.yaml",
+            "context": "context_rules/financial/us_bank_account.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_ROUTING_NUMBER",
+          "slug": "us_routing_number",
+          "name_zh": "美国银行 Routing Number",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/financial/us_routing_number.yaml",
+            "dictionary": "dictionaries/financial/us_routing_number.yaml",
+            "context": "context_rules/financial/us_routing_number.yaml"
+          }
+        },
+        {
+          "subcategory_id": "IBAN",
+          "slug": "iban",
+          "name_zh": "国际银行账户号码",
+          "region": "INTL",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/financial/iban.yaml",
+            "dictionary": "dictionaries/financial/iban.yaml",
+            "context": "context_rules/financial/iban.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SWIFT_BIC",
+          "slug": "swift_bic",
+          "name_zh": "SWIFT/BIC代码",
+          "region": "INTL",
+          "default_sensitivity": "medium",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/financial/swift_bic.yaml",
+            "dictionary": "dictionaries/financial/swift_bic.yaml",
+            "context": "context_rules/financial/swift_bic.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CURRENCY_AMOUNT",
+          "slug": "currency_amount",
+          "name_zh": "金额与币种",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/currency_amount.yaml",
+            "dictionary": "dictionaries/financial/currency_amount.yaml",
+            "context": "context_rules/financial/currency_amount.yaml"
+          }
+        },
+        {
+          "subcategory_id": "FINANCIAL_TRANSACTION_ID",
+          "slug": "financial_transaction_id",
+          "name_zh": "金融交易编号",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/financial_transaction_id.yaml",
+            "dictionary": "dictionaries/financial/financial_transaction_id.yaml",
+            "context": "context_rules/financial/financial_transaction_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "INCOME",
+          "slug": "income",
+          "name_zh": "个人收入",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/income.yaml",
+            "dictionary": "dictionaries/financial/income.yaml",
+            "context": "context_rules/financial/income.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SALARY",
+          "slug": "salary",
+          "name_zh": "个人薪资",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/salary.yaml",
+            "dictionary": "dictionaries/financial/salary.yaml",
+            "context": "context_rules/financial/salary.yaml"
+          }
+        },
+        {
+          "subcategory_id": "INVESTMENT",
+          "slug": "investment",
+          "name_zh": "投资及持仓信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/investment.yaml",
+            "dictionary": "dictionaries/financial/investment.yaml",
+            "context": "context_rules/financial/investment.yaml"
+          }
+        },
+        {
+          "subcategory_id": "DEBT",
+          "slug": "debt",
+          "name_zh": "债务及负债信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/debt.yaml",
+            "dictionary": "dictionaries/financial/debt.yaml",
+            "context": "context_rules/financial/debt.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CREDIT_STATUS",
+          "slug": "credit_status",
+          "name_zh": "个人信用状况",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/credit_status.yaml",
+            "dictionary": "dictionaries/financial/credit_status.yaml",
+            "context": "context_rules/financial/credit_status.yaml"
+          }
+        },
+        {
+          "subcategory_id": "TAX_INFORMATION",
+          "slug": "tax_information",
+          "name_zh": "个人税务信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/financial/tax_information.yaml",
+            "dictionary": "dictionaries/financial/tax_information.yaml",
+            "context": "context_rules/financial/tax_information.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C4",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "detection_mode": "candidate_match",
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/financial/bank_card.yaml": {
+              "rule_id": "BANK_CARD_REGEX_001",
+              "subcategory": "BANK_CARD",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "卡号候选；可用 Luhn 初筛但不证明账户真实",
+              "patterns": [
+                "(?<!\\d)(?:\\d[ -]?){12,18}\\d(?!\\d)"
+              ],
+              "validation": {
+                "validators": [
+                  "luhn_optional_candidate_check"
+                ],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/cn_bank_account.yaml": {
+              "rule_id": "CN_BANK_ACCOUNT_REGEX_001",
+              "subcategory": "CN_BANK_ACCOUNT",
+              "region": [
+                "CN"
+              ],
+              "description": "账户号码格式因银行而异",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/credit_status.yaml": {
+              "rule_id": "CREDIT_STATUS_REGEX_001",
+              "subcategory": "CREDIT_STATUS",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "信用评分、信用等级、逾期记录",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/currency_amount.yaml": {
+              "rule_id": "CURRENCY_AMOUNT_REGEX_001",
+              "subcategory": "CURRENCY_AMOUNT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "金额需与个人/账户/交易语境关联",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/financial/debt.yaml": {
+              "rule_id": "DEBT_REGEX_001",
+              "subcategory": "DEBT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "贷款、欠款、债务余额",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/financial_transaction_id.yaml": {
+              "rule_id": "FINANCIAL_TRANSACTION_ID_REGEX_001",
+              "subcategory": "FINANCIAL_TRANSACTION_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "交易号、支付流水号、转账参考号",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/iban.yaml": {
+              "rule_id": "IBAN_REGEX_001",
+              "subcategory": "IBAN",
+              "region": [
+                "INTL"
+              ],
+              "description": "国家长度规则与 MOD-97 校验",
+              "patterns": [
+                "(?i)\\b[A-Z]{2}\\d{2}[A-Z0-9]{11,30}\\b"
+              ],
+              "validation": {
+                "validators": [
+                  "iban_country_length",
+                  "iban_mod97"
+                ],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/income.yaml": {
+              "rule_id": "INCOME_REGEX_001",
+              "subcategory": "INCOME",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "收入、年收入、月收入等",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/investment.yaml": {
+              "rule_id": "INVESTMENT_REGEX_001",
+              "subcategory": "INVESTMENT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "证券、基金、持仓、投资收益",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/salary.yaml": {
+              "rule_id": "SALARY_REGEX_001",
+              "subcategory": "SALARY",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "工资、薪水、薪酬及具体金额",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/swift_bic.yaml": {
+              "rule_id": "SWIFT_BIC_REGEX_001",
+              "subcategory": "SWIFT_BIC",
+              "region": [
+                "INTL"
+              ],
+              "description": "8或11位机构代码；不一定是个人信息",
+              "patterns": [
+                "(?i)\\b[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\\b"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/financial/tax_information.yaml": {
+              "rule_id": "TAX_INFORMATION_REGEX_001",
+              "subcategory": "TAX_INFORMATION",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "个人报税、税额、退税、税务记录；税号另行按身份规则",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/us_bank_account.yaml": {
+              "rule_id": "US_BANK_ACCOUNT_REGEX_001",
+              "subcategory": "US_BANK_ACCOUNT",
+              "region": [
+                "US"
+              ],
+              "description": "账户号长度不统一，需语境",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/financial/us_routing_number.yaml": {
+              "rule_id": "US_ROUTING_NUMBER_REGEX_001",
+              "subcategory": "US_ROUTING_NUMBER",
+              "region": [
+                "US"
+              ],
+              "description": "9位 ABA routing number，校验权重",
+              "patterns": [
+                "(?<!\\d)\\d{9}(?!\\d)"
+              ],
+              "validation": {
+                "validators": [
+                  "aba_routing_checksum"
+                ],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C4",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/financial/bank_card.yaml": {
+              "dictionary_id": "BANK_CARD_DICT_001",
+              "subcategory": "BANK_CARD",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "银行卡号相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/financial/cn_bank_account.yaml": {
+              "dictionary_id": "CN_BANK_ACCOUNT_DICT_001",
+              "subcategory": "CN_BANK_ACCOUNT",
+              "region": [
+                "CN"
+              ],
+              "description": "中国银行账户相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/credit_status.yaml": {
+              "dictionary_id": "CREDIT_STATUS_DICT_001",
+              "subcategory": "CREDIT_STATUS",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "个人信用状况相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/currency_amount.yaml": {
+              "dictionary_id": "CURRENCY_AMOUNT_DICT_001",
+              "subcategory": "CURRENCY_AMOUNT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "金额与币种相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/debt.yaml": {
+              "dictionary_id": "DEBT_DICT_001",
+              "subcategory": "DEBT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "债务及负债信息相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/financial_transaction_id.yaml": {
+              "dictionary_id": "FINANCIAL_TRANSACTION_ID_DICT_001",
+              "subcategory": "FINANCIAL_TRANSACTION_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "金融交易编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/iban.yaml": {
+              "dictionary_id": "IBAN_DICT_001",
+              "subcategory": "IBAN",
+              "region": [
+                "INTL"
+              ],
+              "description": "国际银行账户号码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/financial/income.yaml": {
+              "dictionary_id": "INCOME_DICT_001",
+              "subcategory": "INCOME",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "个人收入相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/investment.yaml": {
+              "dictionary_id": "INVESTMENT_DICT_001",
+              "subcategory": "INVESTMENT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "投资及持仓信息相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/salary.yaml": {
+              "dictionary_id": "SALARY_DICT_001",
+              "subcategory": "SALARY",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "个人薪资相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/swift_bic.yaml": {
+              "dictionary_id": "SWIFT_BIC_DICT_001",
+              "subcategory": "SWIFT_BIC",
+              "region": [
+                "INTL"
+              ],
+              "description": "SWIFT/BIC代码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/financial/tax_information.yaml": {
+              "dictionary_id": "TAX_INFORMATION_DICT_001",
+              "subcategory": "TAX_INFORMATION",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "个人税务信息相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/us_bank_account.yaml": {
+              "dictionary_id": "US_BANK_ACCOUNT_DICT_001",
+              "subcategory": "US_BANK_ACCOUNT",
+              "region": [
+                "US"
+              ],
+              "description": "美国银行账户相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "银行卡",
+                "银行账户",
+                "收入",
+                "工资",
+                "薪资",
+                "投资",
+                "负债",
+                "信用评分",
+                "bank account",
+                "salary",
+                "income",
+                "investment",
+                "debt"
+              ]
+            },
+            "dictionaries/financial/us_routing_number.yaml": {
+              "dictionary_id": "US_ROUTING_NUMBER_DICT_001",
+              "subcategory": "US_ROUTING_NUMBER",
+              "region": [
+                "US"
+              ],
+              "description": "美国银行 Routing Number相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C4",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "银行卡",
+                  "银行账户",
+                  "收入",
+                  "工资",
+                  "薪资",
+                  "投资",
+                  "负债",
+                  "信用评分"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/financial/bank_card.yaml": {
+              "rule_id": "BANK_CARD_CTX_001",
+              "subcategory": "BANK_CARD",
+              "description": "识别银行卡号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/cn_bank_account.yaml": {
+              "rule_id": "CN_BANK_ACCOUNT_CTX_001",
+              "subcategory": "CN_BANK_ACCOUNT",
+              "description": "识别中国银行账户与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/financial/credit_status.yaml": {
+              "rule_id": "CREDIT_STATUS_CTX_001",
+              "subcategory": "CREDIT_STATUS",
+              "description": "识别个人信用状况与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/currency_amount.yaml": {
+              "rule_id": "CURRENCY_AMOUNT_CTX_001",
+              "subcategory": "CURRENCY_AMOUNT",
+              "description": "识别金额与币种与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/debt.yaml": {
+              "rule_id": "DEBT_CTX_001",
+              "subcategory": "DEBT",
+              "description": "识别债务及负债信息与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/financial_transaction_id.yaml": {
+              "rule_id": "FINANCIAL_TRANSACTION_ID_CTX_001",
+              "subcategory": "FINANCIAL_TRANSACTION_ID",
+              "description": "识别金融交易编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/iban.yaml": {
+              "rule_id": "IBAN_CTX_001",
+              "subcategory": "IBAN",
+              "description": "识别国际银行账户号码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "INTL"
+              ]
+            },
+            "context_rules/financial/income.yaml": {
+              "rule_id": "INCOME_CTX_001",
+              "subcategory": "INCOME",
+              "description": "识别个人收入与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/investment.yaml": {
+              "rule_id": "INVESTMENT_CTX_001",
+              "subcategory": "INVESTMENT",
+              "description": "识别投资及持仓信息与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/salary.yaml": {
+              "rule_id": "SALARY_CTX_001",
+              "subcategory": "SALARY",
+              "description": "识别个人薪资与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/swift_bic.yaml": {
+              "rule_id": "SWIFT_BIC_CTX_001",
+              "subcategory": "SWIFT_BIC",
+              "description": "识别SWIFT/BIC代码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "INTL"
+              ]
+            },
+            "context_rules/financial/tax_information.yaml": {
+              "rule_id": "TAX_INFORMATION_CTX_001",
+              "subcategory": "TAX_INFORMATION",
+              "description": "识别个人税务信息与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/financial/us_bank_account.yaml": {
+              "rule_id": "US_BANK_ACCOUNT_CTX_001",
+              "subcategory": "US_BANK_ACCOUNT",
+              "description": "识别美国银行账户与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            },
+            "context_rules/financial/us_routing_number.yaml": {
+              "rule_id": "US_ROUTING_NUMBER_CTX_001",
+              "subcategory": "US_ROUTING_NUMBER",
+              "description": "识别美国银行 Routing Number与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C5",
+        "slug": "medical",
+        "name_en": "Medical",
+        "name_zh": "医疗健康信息",
+        "description": "医疗健康信息：ICD-10/ICD-11 编码；需版本化代码表"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "ICD_CODES",
+          "slug": "icd_codes",
+          "name_zh": "ICD疾病编码",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/medical/icd_codes.yaml",
+            "dictionary": "dictionaries/medical/icd_codes.yaml",
+            "context": "context_rules/medical/icd_codes.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CN_MEDICAL_INSURANCE_ID",
+          "slug": "cn_medical_insurance_id",
+          "name_zh": "中国医保个人编号",
+          "region": "CN",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/cn_medical_insurance_id.yaml",
+            "dictionary": "dictionaries/medical/cn_medical_insurance_id.yaml",
+            "context": "context_rules/medical/cn_medical_insurance_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_MEDICARE_ID",
+          "slug": "us_medicare_id",
+          "name_zh": "美国 Medicare 编号",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/medical/us_medicare_id.yaml",
+            "dictionary": "dictionaries/medical/us_medicare_id.yaml",
+            "context": "context_rules/medical/us_medicare_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "US_MEDICAID_ID",
+          "slug": "us_medicaid_id",
+          "name_zh": "美国 Medicaid 受益人编号",
+          "region": "US",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/us_medicaid_id.yaml",
+            "dictionary": "dictionaries/medical/us_medicaid_id.yaml",
+            "context": "context_rules/medical/us_medicaid_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "PRESCRIPTION_ID",
+          "slug": "prescription_id",
+          "name_zh": "处方编号",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/prescription_id.yaml",
+            "dictionary": "dictionaries/medical/prescription_id.yaml",
+            "context": "context_rules/medical/prescription_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "MEDICAL_RECORD_ID",
+          "slug": "medical_record_id",
+          "name_zh": "病历编号",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/medical_record_id.yaml",
+            "dictionary": "dictionaries/medical/medical_record_id.yaml",
+            "context": "context_rules/medical/medical_record_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "MEDICAL_TERM",
+          "slug": "medical_term",
+          "name_zh": "医疗术语和疾病名称",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "dictionary",
+          "files": {
+            "regex": "regex_patterns/medical/medical_term.yaml",
+            "dictionary": "dictionaries/medical/medical_term.yaml",
+            "context": "context_rules/medical/medical_term.yaml"
+          }
+        },
+        {
+          "subcategory_id": "DIAGNOSIS",
+          "slug": "diagnosis",
+          "name_zh": "诊断信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/diagnosis.yaml",
+            "dictionary": "dictionaries/medical/diagnosis.yaml",
+            "context": "context_rules/medical/diagnosis.yaml"
+          }
+        },
+        {
+          "subcategory_id": "MEDICATION",
+          "slug": "medication",
+          "name_zh": "药物及用药信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/medication.yaml",
+            "dictionary": "dictionaries/medical/medication.yaml",
+            "context": "context_rules/medical/medication.yaml"
+          }
+        },
+        {
+          "subcategory_id": "TREATMENT",
+          "slug": "treatment",
+          "name_zh": "治疗及医疗操作",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/treatment.yaml",
+            "dictionary": "dictionaries/medical/treatment.yaml",
+            "context": "context_rules/medical/treatment.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SYMPTOM",
+          "slug": "symptom",
+          "name_zh": "症状信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/symptom.yaml",
+            "dictionary": "dictionaries/medical/symptom.yaml",
+            "context": "context_rules/medical/symptom.yaml"
+          }
+        },
+        {
+          "subcategory_id": "MEDICAL_FACILITY",
+          "slug": "medical_facility",
+          "name_zh": "与个人医疗活动关联的医疗机构",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/medical_facility.yaml",
+            "dictionary": "dictionaries/medical/medical_facility.yaml",
+            "context": "context_rules/medical/medical_facility.yaml"
+          }
+        },
+        {
+          "subcategory_id": "HEALTH_INSURANCE",
+          "slug": "health_insurance",
+          "name_zh": "医疗保险及保障信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/health_insurance.yaml",
+            "dictionary": "dictionaries/medical/health_insurance.yaml",
+            "context": "context_rules/medical/health_insurance.yaml"
+          }
+        },
+        {
+          "subcategory_id": "BIOMETRIC_HEALTH",
+          "slug": "biometric_health",
+          "name_zh": "健康检测及生理指标",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/medical/biometric_health.yaml",
+            "dictionary": "dictionaries/medical/biometric_health.yaml",
+            "context": "context_rules/medical/biometric_health.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C5",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "detection_mode": "candidate_match",
+            "validation": {
+              "validators": [],
+              "format_match_is_not_identity_proof": true
+            },
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/medical/biometric_health.yaml": {
+              "rule_id": "BIOMETRIC_HEALTH_REGEX_001",
+              "subcategory": "BIOMETRIC_HEALTH",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "血压、血糖、心率、化验指标等",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/cn_medical_insurance_id.yaml": {
+              "rule_id": "CN_MEDICAL_INSURANCE_ID_REGEX_001",
+              "subcategory": "CN_MEDICAL_INSURANCE_ID",
+              "region": [
+                "CN"
+              ],
+              "description": "医保凭证/个人编号格式依地区与制度变化",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/diagnosis.yaml": {
+              "rule_id": "DIAGNOSIS_REGEX_001",
+              "subcategory": "DIAGNOSIS",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "确诊、诊断为、患有等表达",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/health_insurance.yaml": {
+              "rule_id": "HEALTH_INSURANCE_REGEX_001",
+              "subcategory": "HEALTH_INSURANCE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "保险计划、保障、理赔、承保信息",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/icd_codes.yaml": {
+              "rule_id": "ICD_CODES_REGEX_001",
+              "subcategory": "ICD_CODES",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "ICD-10/ICD-11 编码；需版本化代码表",
+              "patterns": [
+                "(?i)\\b[A-TV-Z][0-9][0-9A-Z](?:\\.[0-9A-Z]{1,4})?\\b"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/medical/medical_facility.yaml": {
+              "rule_id": "MEDICAL_FACILITY_REGEX_001",
+              "subcategory": "MEDICAL_FACILITY",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "医院/诊所名称需与就诊或治疗关联",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/medical/medical_record_id.yaml": {
+              "rule_id": "MEDICAL_RECORD_ID_REGEX_001",
+              "subcategory": "MEDICAL_RECORD_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "MRN、病历号、患者编号语境",
+              "patterns": [
+                "(?i)\\b(?:MRN|medical record(?: number)?|病历号|病案号)\\s*[:：#-]?\\s*[A-Z0-9-]{4,}\\b"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/medical/medical_term.yaml": {
+              "rule_id": "MEDICAL_TERM_REGEX_001",
+              "subcategory": "MEDICAL_TERM",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "医疗术语本身需与个人关联",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/medication.yaml": {
+              "rule_id": "MEDICATION_REGEX_001",
+              "subcategory": "MEDICATION",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "药物词典 + 服用/处方语境",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/prescription_id.yaml": {
+              "rule_id": "PRESCRIPTION_ID_REGEX_001",
+              "subcategory": "PRESCRIPTION_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "Rx、prescription、处方号语境",
+              "patterns": [
+                "(?i)\\b(?:rx|prescription)\\s*(?:id|no\\.?|number|#)?\\s*[:#-]?\\s*[A-Z0-9-]{5,}\\b"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/medical/symptom.yaml": {
+              "rule_id": "SYMPTOM_REGEX_001",
+              "subcategory": "SYMPTOM",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "症状词典 + 个人归属语境",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/treatment.yaml": {
+              "rule_id": "TREATMENT_REGEX_001",
+              "subcategory": "TREATMENT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "治疗、手术、化疗、康复等",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/us_medicaid_id.yaml": {
+              "rule_id": "US_MEDICAID_ID_REGEX_001",
+              "subcategory": "US_MEDICAID_ID",
+              "region": [
+                "US"
+              ],
+              "description": "各州编号格式不同",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/medical/us_medicare_id.yaml": {
+              "rule_id": "US_MEDICARE_ID_REGEX_001",
+              "subcategory": "US_MEDICARE_ID",
+              "region": [
+                "US"
+              ],
+              "description": "MBI 规则；排除易混淆字符",
+              "patterns": [
+                "\\b[1-9AC-HJ-NP-RT-Y]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}[A-HJ-NP-Z]{1}[0-9]{1}\\b"
+              ],
+              "priority": "high"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C5",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/medical/biometric_health.yaml": {
+              "dictionary_id": "BIOMETRIC_HEALTH_DICT_001",
+              "subcategory": "BIOMETRIC_HEALTH",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "健康检测及生理指标相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/cn_medical_insurance_id.yaml": {
+              "dictionary_id": "CN_MEDICAL_INSURANCE_ID_DICT_001",
+              "subcategory": "CN_MEDICAL_INSURANCE_ID",
+              "region": [
+                "CN"
+              ],
+              "description": "中国医保个人编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/diagnosis.yaml": {
+              "dictionary_id": "DIAGNOSIS_DICT_001",
+              "subcategory": "DIAGNOSIS",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "诊断信息相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/health_insurance.yaml": {
+              "dictionary_id": "HEALTH_INSURANCE_DICT_001",
+              "subcategory": "HEALTH_INSURANCE",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "医疗保险及保障信息相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/icd_codes.yaml": {
+              "dictionary_id": "ICD_CODES_DICT_001",
+              "subcategory": "ICD_CODES",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "ICD疾病编码相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/medical/medical_facility.yaml": {
+              "dictionary_id": "MEDICAL_FACILITY_DICT_001",
+              "subcategory": "MEDICAL_FACILITY",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "与个人医疗活动关联的医疗机构相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/medical_record_id.yaml": {
+              "dictionary_id": "MEDICAL_RECORD_ID_DICT_001",
+              "subcategory": "MEDICAL_RECORD_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "病历编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/medical_term.yaml": {
+              "dictionary_id": "MEDICAL_TERM_DICT_001",
+              "subcategory": "MEDICAL_TERM",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "医疗术语和疾病名称相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/medication.yaml": {
+              "dictionary_id": "MEDICATION_DICT_001",
+              "subcategory": "MEDICATION",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "药物及用药信息相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/prescription_id.yaml": {
+              "dictionary_id": "PRESCRIPTION_ID_DICT_001",
+              "subcategory": "PRESCRIPTION_ID",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "处方编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/symptom.yaml": {
+              "dictionary_id": "SYMPTOM_DICT_001",
+              "subcategory": "SYMPTOM",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "症状信息相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/treatment.yaml": {
+              "dictionary_id": "TREATMENT_DICT_001",
+              "subcategory": "TREATMENT",
+              "region": [
+                "GLOBAL"
+              ],
+              "description": "治疗及医疗操作相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/us_medicaid_id.yaml": {
+              "dictionary_id": "US_MEDICAID_ID_DICT_001",
+              "subcategory": "US_MEDICAID_ID",
+              "region": [
+                "US"
+              ],
+              "description": "美国 Medicaid 受益人编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "疾病",
+                "诊断",
+                "处方",
+                "病历",
+                "药物",
+                "症状",
+                "治疗",
+                "医保",
+                "diabetes",
+                "diagnosis",
+                "prescription",
+                "medication",
+                "symptom",
+                "treatment"
+              ]
+            },
+            "dictionaries/medical/us_medicare_id.yaml": {
+              "dictionary_id": "US_MEDICARE_ID_DICT_001",
+              "subcategory": "US_MEDICARE_ID",
+              "region": [
+                "US"
+              ],
+              "description": "美国 Medicare 编号相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C5",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "疾病",
+                  "诊断",
+                  "处方",
+                  "病历",
+                  "药物",
+                  "症状",
+                  "治疗",
+                  "医保"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/medical/biometric_health.yaml": {
+              "rule_id": "BIOMETRIC_HEALTH_CTX_001",
+              "subcategory": "BIOMETRIC_HEALTH",
+              "description": "识别健康检测及生理指标与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/cn_medical_insurance_id.yaml": {
+              "rule_id": "CN_MEDICAL_INSURANCE_ID_CTX_001",
+              "subcategory": "CN_MEDICAL_INSURANCE_ID",
+              "description": "识别中国医保个人编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "CN"
+              ]
+            },
+            "context_rules/medical/diagnosis.yaml": {
+              "rule_id": "DIAGNOSIS_CTX_001",
+              "subcategory": "DIAGNOSIS",
+              "description": "识别诊断信息与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/health_insurance.yaml": {
+              "rule_id": "HEALTH_INSURANCE_CTX_001",
+              "subcategory": "HEALTH_INSURANCE",
+              "description": "识别医疗保险及保障信息与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/icd_codes.yaml": {
+              "rule_id": "ICD_CODES_CTX_001",
+              "subcategory": "ICD_CODES",
+              "description": "识别ICD疾病编码与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/medical_facility.yaml": {
+              "rule_id": "MEDICAL_FACILITY_CTX_001",
+              "subcategory": "MEDICAL_FACILITY",
+              "description": "识别与个人医疗活动关联的医疗机构与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/medical_record_id.yaml": {
+              "rule_id": "MEDICAL_RECORD_ID_CTX_001",
+              "subcategory": "MEDICAL_RECORD_ID",
+              "description": "识别病历编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/medical_term.yaml": {
+              "rule_id": "MEDICAL_TERM_CTX_001",
+              "subcategory": "MEDICAL_TERM",
+              "description": "识别医疗术语和疾病名称与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/medication.yaml": {
+              "rule_id": "MEDICATION_CTX_001",
+              "subcategory": "MEDICATION",
+              "description": "识别药物及用药信息与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/prescription_id.yaml": {
+              "rule_id": "PRESCRIPTION_ID_CTX_001",
+              "subcategory": "PRESCRIPTION_ID",
+              "description": "识别处方编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/symptom.yaml": {
+              "rule_id": "SYMPTOM_CTX_001",
+              "subcategory": "SYMPTOM",
+              "description": "识别症状信息与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/treatment.yaml": {
+              "rule_id": "TREATMENT_CTX_001",
+              "subcategory": "TREATMENT",
+              "description": "识别治疗及医疗操作与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "GLOBAL"
+              ]
+            },
+            "context_rules/medical/us_medicaid_id.yaml": {
+              "rule_id": "US_MEDICAID_ID_CTX_001",
+              "subcategory": "US_MEDICAID_ID",
+              "description": "识别美国 Medicaid 受益人编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            },
+            "context_rules/medical/us_medicare_id.yaml": {
+              "rule_id": "US_MEDICARE_ID_CTX_001",
+              "subcategory": "US_MEDICARE_ID",
+              "description": "识别美国 Medicare 编号与具体个人、账户或活动的上下文关联。",
+              "region": [
+                "US"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C6",
+        "slug": "temporal",
+        "name_en": "Temporal",
+        "name_zh": "时间信息",
+        "description": "时间信息：日期格式；默认不自动判为敏感"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "DATE",
+          "slug": "date",
+          "name_zh": "日期表达",
+          "region": "GLOBAL",
+          "default_sensitivity": "low",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/temporal/date.yaml",
+            "dictionary": "dictionaries/temporal/date.yaml",
+            "context": "context_rules/temporal/date.yaml"
+          }
+        },
+        {
+          "subcategory_id": "TIME",
+          "slug": "time",
+          "name_zh": "时间表达",
+          "region": "GLOBAL",
+          "default_sensitivity": "low",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/temporal/time.yaml",
+            "dictionary": "dictionaries/temporal/time.yaml",
+            "context": "context_rules/temporal/time.yaml"
+          }
+        },
+        {
+          "subcategory_id": "DATETIME",
+          "slug": "datetime",
+          "name_zh": "日期时间组合",
+          "region": "GLOBAL",
+          "default_sensitivity": "low",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/temporal/datetime.yaml",
+            "dictionary": "dictionaries/temporal/datetime.yaml",
+            "context": "context_rules/temporal/datetime.yaml"
+          }
+        },
+        {
+          "subcategory_id": "DATE_OF_BIRTH",
+          "slug": "date_of_birth",
+          "name_zh": "出生日期",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/temporal/date_of_birth.yaml",
+            "dictionary": "dictionaries/temporal/date_of_birth.yaml",
+            "context": "context_rules/temporal/date_of_birth.yaml"
+          }
+        },
+        {
+          "subcategory_id": "APPOINTMENT_TIME",
+          "slug": "appointment_time",
+          "name_zh": "预约时间",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/temporal/appointment_time.yaml",
+            "dictionary": "dictionaries/temporal/appointment_time.yaml",
+            "context": "context_rules/temporal/appointment_time.yaml"
+          }
+        },
+        {
+          "subcategory_id": "DURATION",
+          "slug": "duration",
+          "name_zh": "持续时间",
+          "region": "GLOBAL",
+          "default_sensitivity": "low",
+          "primary_method": "format",
+          "files": {
+            "regex": "regex_patterns/temporal/duration.yaml",
+            "dictionary": "dictionaries/temporal/duration.yaml",
+            "context": "context_rules/temporal/duration.yaml"
+          }
+        },
+        {
+          "subcategory_id": "RECURRING_SCHEDULE",
+          "slug": "recurring_schedule",
+          "name_zh": "重复日程",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/temporal/recurring_schedule.yaml",
+            "dictionary": "dictionaries/temporal/recurring_schedule.yaml",
+            "context": "context_rules/temporal/recurring_schedule.yaml"
+          }
+        },
+        {
+          "subcategory_id": "DAILY_ROUTINE",
+          "slug": "daily_routine",
+          "name_zh": "日常活动规律",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/temporal/daily_routine.yaml",
+            "dictionary": "dictionaries/temporal/daily_routine.yaml",
+            "context": "context_rules/temporal/daily_routine.yaml"
+          }
+        },
+        {
+          "subcategory_id": "TRAVEL_TIME",
+          "slug": "travel_time",
+          "name_zh": "出行时间记录",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/temporal/travel_time.yaml",
+            "dictionary": "dictionaries/temporal/travel_time.yaml",
+            "context": "context_rules/temporal/travel_time.yaml"
+          }
+        },
+        {
+          "subcategory_id": "EVENT_HISTORY",
+          "slug": "event_history",
+          "name_zh": "个人事件时间记录",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/temporal/event_history.yaml",
+            "dictionary": "dictionaries/temporal/event_history.yaml",
+            "context": "context_rules/temporal/event_history.yaml"
+          }
+        },
+        {
+          "subcategory_id": "TEMPORAL_PATTERN",
+          "slug": "temporal_pattern",
+          "name_zh": "长期时间规律",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/temporal/temporal_pattern.yaml",
+            "dictionary": "dictionaries/temporal/temporal_pattern.yaml",
+            "context": "context_rules/temporal/temporal_pattern.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C6",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "detection_mode": "candidate_match",
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/temporal/appointment_time.yaml": {
+              "rule_id": "APPOINTMENT_TIME_REGEX_001",
+              "subcategory": "APPOINTMENT_TIME",
+              "description": "医疗/服务/会议预约时间",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/temporal/daily_routine.yaml": {
+              "rule_id": "DAILY_ROUTINE_REGEX_001",
+              "subcategory": "DAILY_ROUTINE",
+              "description": "起床、通勤、离家等规律",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/temporal/date.yaml": {
+              "rule_id": "DATE_REGEX_001",
+              "subcategory": "DATE",
+              "description": "日期格式；默认不自动判为敏感",
+              "patterns": [
+                "\\b(?:\\d{4}[-/年]\\d{1,2}[-/月]\\d{1,2}日?|\\d{1,2}[-/]\\d{1,2}[-/]\\d{2,4})\\b"
+              ],
+              "validation": {
+                "validators": [
+                  "calendar_date_parse"
+                ],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "low"
+            },
+            "regex_patterns/temporal/date_of_birth.yaml": {
+              "rule_id": "DATE_OF_BIRTH_REGEX_001",
+              "subcategory": "DATE_OF_BIRTH",
+              "description": "生日、出生日期语境",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "high"
+            },
+            "regex_patterns/temporal/datetime.yaml": {
+              "rule_id": "DATETIME_REGEX_001",
+              "subcategory": "DATETIME",
+              "description": "日期与时间组合",
+              "patterns": [
+                "\\b\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}[ T]\\d{1,2}:\\d{2}(?::\\d{2})?\\b"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "low"
+            },
+            "regex_patterns/temporal/duration.yaml": {
+              "rule_id": "DURATION_REGEX_001",
+              "subcategory": "DURATION",
+              "description": "时长表达；需个人活动关联",
+              "patterns": [
+                "(?i)\\b\\d+(?:\\.\\d+)?\\s?(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\\b",
+                "\\d+(?:秒|分钟|小时|天|周|个月|年)"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "low"
+            },
+            "regex_patterns/temporal/event_history.yaml": {
+              "rule_id": "EVENT_HISTORY_REGEX_001",
+              "subcategory": "EVENT_HISTORY",
+              "description": "个人事件及发生时间",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/temporal/recurring_schedule.yaml": {
+              "rule_id": "RECURRING_SCHEDULE_REGEX_001",
+              "subcategory": "RECURRING_SCHEDULE",
+              "description": "每周、每天、固定时间等规律",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/temporal/temporal_pattern.yaml": {
+              "rule_id": "TEMPORAL_PATTERN_REGEX_001",
+              "subcategory": "TEMPORAL_PATTERN",
+              "description": "长期、周期性、可预测的时间模式",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            },
+            "regex_patterns/temporal/time.yaml": {
+              "rule_id": "TIME_REGEX_001",
+              "subcategory": "TIME",
+              "description": "时间格式；默认不自动判为敏感",
+              "patterns": [
+                "(?<!\\d)(?:[01]?\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?(?:\\s?[AP]M)?(?!\\d)"
+              ],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "low"
+            },
+            "regex_patterns/temporal/travel_time.yaml": {
+              "rule_id": "TRAVEL_TIME_REGEX_001",
+              "subcategory": "TRAVEL_TIME",
+              "description": "航班、出发、到达、通勤时间",
+              "patterns": [],
+              "validation": {
+                "validators": [],
+                "format_match_is_not_identity_proof": true
+              },
+              "priority": "medium"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C6",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/temporal/appointment_time.yaml": {
+              "dictionary_id": "APPOINTMENT_TIME_DICT_001",
+              "subcategory": "APPOINTMENT_TIME",
+              "description": "预约时间相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "出生日期",
+                "预约时间",
+                "日程",
+                "每天",
+                "每周",
+                "固定时间",
+                "date of birth",
+                "appointment",
+                "schedule",
+                "daily routine",
+                "recurring"
+              ]
+            },
+            "dictionaries/temporal/daily_routine.yaml": {
+              "dictionary_id": "DAILY_ROUTINE_DICT_001",
+              "subcategory": "DAILY_ROUTINE",
+              "description": "日常活动规律相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "出生日期",
+                "预约时间",
+                "日程",
+                "每天",
+                "每周",
+                "固定时间",
+                "date of birth",
+                "appointment",
+                "schedule",
+                "daily routine",
+                "recurring"
+              ]
+            },
+            "dictionaries/temporal/date.yaml": {
+              "dictionary_id": "DATE_DICT_001",
+              "subcategory": "DATE",
+              "description": "日期表达相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/temporal/date_of_birth.yaml": {
+              "dictionary_id": "DATE_OF_BIRTH_DICT_001",
+              "subcategory": "DATE_OF_BIRTH",
+              "description": "出生日期相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "出生日期",
+                "预约时间",
+                "日程",
+                "每天",
+                "每周",
+                "固定时间",
+                "date of birth",
+                "appointment",
+                "schedule",
+                "daily routine",
+                "recurring"
+              ]
+            },
+            "dictionaries/temporal/datetime.yaml": {
+              "dictionary_id": "DATETIME_DICT_001",
+              "subcategory": "DATETIME",
+              "description": "日期时间组合相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/temporal/duration.yaml": {
+              "dictionary_id": "DURATION_DICT_001",
+              "subcategory": "DURATION",
+              "description": "持续时间相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/temporal/event_history.yaml": {
+              "dictionary_id": "EVENT_HISTORY_DICT_001",
+              "subcategory": "EVENT_HISTORY",
+              "description": "个人事件时间记录相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "出生日期",
+                "预约时间",
+                "日程",
+                "每天",
+                "每周",
+                "固定时间",
+                "date of birth",
+                "appointment",
+                "schedule",
+                "daily routine",
+                "recurring"
+              ]
+            },
+            "dictionaries/temporal/recurring_schedule.yaml": {
+              "dictionary_id": "RECURRING_SCHEDULE_DICT_001",
+              "subcategory": "RECURRING_SCHEDULE",
+              "description": "重复日程相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "出生日期",
+                "预约时间",
+                "日程",
+                "每天",
+                "每周",
+                "固定时间",
+                "date of birth",
+                "appointment",
+                "schedule",
+                "daily routine",
+                "recurring"
+              ]
+            },
+            "dictionaries/temporal/temporal_pattern.yaml": {
+              "dictionary_id": "TEMPORAL_PATTERN_DICT_001",
+              "subcategory": "TEMPORAL_PATTERN",
+              "description": "长期时间规律相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "出生日期",
+                "预约时间",
+                "日程",
+                "每天",
+                "每周",
+                "固定时间",
+                "date of birth",
+                "appointment",
+                "schedule",
+                "daily routine",
+                "recurring"
+              ]
+            },
+            "dictionaries/temporal/time.yaml": {
+              "dictionary_id": "TIME_DICT_001",
+              "subcategory": "TIME",
+              "description": "时间表达相关词汇与别名；词项仅作为候选证据。",
+              "terms": []
+            },
+            "dictionaries/temporal/travel_time.yaml": {
+              "dictionary_id": "TRAVEL_TIME_DICT_001",
+              "subcategory": "TRAVEL_TIME",
+              "description": "出行时间记录相关词汇与别名；词项仅作为候选证据。",
+              "terms": [
+                "出生日期",
+                "预约时间",
+                "日程",
+                "每天",
+                "每周",
+                "固定时间",
+                "date of birth",
+                "appointment",
+                "schedule",
+                "daily routine",
+                "recurring"
+              ]
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C6",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "出生日期",
+                  "预约时间",
+                  "日程",
+                  "每天",
+                  "每周",
+                  "固定时间",
+                  "date of birth",
+                  "appointment"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/temporal/appointment_time.yaml": {
+              "rule_id": "APPOINTMENT_TIME_CTX_001",
+              "subcategory": "APPOINTMENT_TIME",
+              "description": "识别预约时间与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/daily_routine.yaml": {
+              "rule_id": "DAILY_ROUTINE_CTX_001",
+              "subcategory": "DAILY_ROUTINE",
+              "description": "识别日常活动规律与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/date.yaml": {
+              "rule_id": "DATE_CTX_001",
+              "subcategory": "DATE",
+              "description": "识别日期表达与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/date_of_birth.yaml": {
+              "rule_id": "DATE_OF_BIRTH_CTX_001",
+              "subcategory": "DATE_OF_BIRTH",
+              "description": "识别出生日期与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/datetime.yaml": {
+              "rule_id": "DATETIME_CTX_001",
+              "subcategory": "DATETIME",
+              "description": "识别日期时间组合与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/duration.yaml": {
+              "rule_id": "DURATION_CTX_001",
+              "subcategory": "DURATION",
+              "description": "识别持续时间与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/event_history.yaml": {
+              "rule_id": "EVENT_HISTORY_CTX_001",
+              "subcategory": "EVENT_HISTORY",
+              "description": "识别个人事件时间记录与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/recurring_schedule.yaml": {
+              "rule_id": "RECURRING_SCHEDULE_CTX_001",
+              "subcategory": "RECURRING_SCHEDULE",
+              "description": "识别重复日程与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/temporal_pattern.yaml": {
+              "rule_id": "TEMPORAL_PATTERN_CTX_001",
+              "subcategory": "TEMPORAL_PATTERN",
+              "description": "识别长期时间规律与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/time.yaml": {
+              "rule_id": "TIME_CTX_001",
+              "subcategory": "TIME",
+              "description": "识别时间表达与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/temporal/travel_time.yaml": {
+              "rule_id": "TRAVEL_TIME_CTX_001",
+              "subcategory": "TRAVEL_TIME",
+              "description": "识别出行时间记录与具体个人、账户或活动的上下文关联。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C7",
+        "slug": "social_relations",
+        "name_en": "Social Relations",
+        "name_zh": "社会关系",
+        "description": "社会关系：父母、子女、兄弟姐妹等关系词"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "FAMILY_RELATION",
+          "slug": "family_relation",
+          "name_zh": "家庭成员关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "dictionary",
+          "files": {
+            "regex": "regex_patterns/social_relations/family_relation.yaml",
+            "dictionary": "dictionaries/social_relations/family_relation.yaml",
+            "context": "context_rules/social_relations/family_relation.yaml"
+          }
+        },
+        {
+          "subcategory_id": "MARITAL_STATUS",
+          "slug": "marital_status",
+          "name_zh": "婚姻状况",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/marital_status.yaml",
+            "dictionary": "dictionaries/social_relations/marital_status.yaml",
+            "context": "context_rules/social_relations/marital_status.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SPOUSAL_RELATION",
+          "slug": "spousal_relation",
+          "name_zh": "配偶及伴侣关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/spousal_relation.yaml",
+            "dictionary": "dictionaries/social_relations/spousal_relation.yaml",
+            "context": "context_rules/social_relations/spousal_relation.yaml"
+          }
+        },
+        {
+          "subcategory_id": "PARENT_CHILD_RELATION",
+          "slug": "parent_child_relation",
+          "name_zh": "父母与子女关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/parent_child_relation.yaml",
+            "dictionary": "dictionaries/social_relations/parent_child_relation.yaml",
+            "context": "context_rules/social_relations/parent_child_relation.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SIBLING_RELATION",
+          "slug": "sibling_relation",
+          "name_zh": "兄弟姐妹关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/sibling_relation.yaml",
+            "dictionary": "dictionaries/social_relations/sibling_relation.yaml",
+            "context": "context_rules/social_relations/sibling_relation.yaml"
+          }
+        },
+        {
+          "subcategory_id": "GUARDIAN_RELATION",
+          "slug": "guardian_relation",
+          "name_zh": "监护关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/guardian_relation.yaml",
+            "dictionary": "dictionaries/social_relations/guardian_relation.yaml",
+            "context": "context_rules/social_relations/guardian_relation.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CONTACT_RELATIONSHIP",
+          "slug": "contact_relationship",
+          "name_zh": "联系人关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/contact_relationship.yaml",
+            "dictionary": "dictionaries/social_relations/contact_relationship.yaml",
+            "context": "context_rules/social_relations/contact_relationship.yaml"
+          }
+        },
+        {
+          "subcategory_id": "FRIENDSHIP_RELATION",
+          "slug": "friendship_relation",
+          "name_zh": "朋友关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "low",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/friendship_relation.yaml",
+            "dictionary": "dictionaries/social_relations/friendship_relation.yaml",
+            "context": "context_rules/social_relations/friendship_relation.yaml"
+          }
+        },
+        {
+          "subcategory_id": "PROFESSIONAL_RELATION",
+          "slug": "professional_relation",
+          "name_zh": "个人职业关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/professional_relation.yaml",
+            "dictionary": "dictionaries/social_relations/professional_relation.yaml",
+            "context": "context_rules/social_relations/professional_relation.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SOCIAL_ASSOCIATION",
+          "slug": "social_association",
+          "name_zh": "社会关联及组织关系",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/social_relations/social_association.yaml",
+            "dictionary": "dictionaries/social_relations/social_association.yaml",
+            "context": "context_rules/social_relations/social_association.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C7",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "detection_mode": "candidate_match",
+            "patterns": [],
+            "validation": {
+              "validators": [],
+              "format_match_is_not_identity_proof": true
+            },
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/social_relations/contact_relationship.yaml": {
+              "rule_id": "CONTACT_RELATIONSHIP_REGEX_001",
+              "subcategory": "CONTACT_RELATIONSHIP",
+              "description": "紧急联系人、联系人与本人关系",
+              "priority": "medium"
+            },
+            "regex_patterns/social_relations/family_relation.yaml": {
+              "rule_id": "FAMILY_RELATION_REGEX_001",
+              "subcategory": "FAMILY_RELATION",
+              "description": "父母、子女、兄弟姐妹等关系词",
+              "priority": "medium"
+            },
+            "regex_patterns/social_relations/friendship_relation.yaml": {
+              "rule_id": "FRIENDSHIP_RELATION_REGEX_001",
+              "subcategory": "FRIENDSHIP_RELATION",
+              "description": "朋友、密友、同伴等",
+              "priority": "low"
+            },
+            "regex_patterns/social_relations/guardian_relation.yaml": {
+              "rule_id": "GUARDIAN_RELATION_REGEX_001",
+              "subcategory": "GUARDIAN_RELATION",
+              "description": "法定监护人、被监护人等",
+              "priority": "high"
+            },
+            "regex_patterns/social_relations/marital_status.yaml": {
+              "rule_id": "MARITAL_STATUS_REGEX_001",
+              "subcategory": "MARITAL_STATUS",
+              "description": "已婚、未婚、离异、丧偶等",
+              "priority": "high"
+            },
+            "regex_patterns/social_relations/parent_child_relation.yaml": {
+              "rule_id": "PARENT_CHILD_RELATION_REGEX_001",
+              "subcategory": "PARENT_CHILD_RELATION",
+              "description": "父亲、母亲、儿子、女儿等",
+              "priority": "high"
+            },
+            "regex_patterns/social_relations/professional_relation.yaml": {
+              "rule_id": "PROFESSIONAL_RELATION_REGEX_001",
+              "subcategory": "PROFESSIONAL_RELATION",
+              "description": "经理、同事、下属、客户等个人关系",
+              "priority": "medium"
+            },
+            "regex_patterns/social_relations/sibling_relation.yaml": {
+              "rule_id": "SIBLING_RELATION_REGEX_001",
+              "subcategory": "SIBLING_RELATION",
+              "description": "兄弟、姐妹、哥哥、妹妹等",
+              "priority": "medium"
+            },
+            "regex_patterns/social_relations/social_association.yaml": {
+              "rule_id": "SOCIAL_ASSOCIATION_REGEX_001",
+              "subcategory": "SOCIAL_ASSOCIATION",
+              "description": "个人参与组织/社群的关系；不自动推断敏感属性",
+              "priority": "medium"
+            },
+            "regex_patterns/social_relations/spousal_relation.yaml": {
+              "rule_id": "SPOUSAL_RELATION_REGEX_001",
+              "subcategory": "SPOUSAL_RELATION",
+              "description": "丈夫、妻子、伴侣等",
+              "priority": "high"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C7",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "terms": [
+              "父亲",
+              "母亲",
+              "配偶",
+              "妻子",
+              "丈夫",
+              "子女",
+              "监护人",
+              "朋友",
+              "同事",
+              "father",
+              "mother",
+              "spouse",
+              "wife",
+              "husband",
+              "guardian",
+              "friend"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/social_relations/contact_relationship.yaml": {
+              "dictionary_id": "CONTACT_RELATIONSHIP_DICT_001",
+              "subcategory": "CONTACT_RELATIONSHIP",
+              "description": "联系人关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/family_relation.yaml": {
+              "dictionary_id": "FAMILY_RELATION_DICT_001",
+              "subcategory": "FAMILY_RELATION",
+              "description": "家庭成员关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/friendship_relation.yaml": {
+              "dictionary_id": "FRIENDSHIP_RELATION_DICT_001",
+              "subcategory": "FRIENDSHIP_RELATION",
+              "description": "朋友关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/guardian_relation.yaml": {
+              "dictionary_id": "GUARDIAN_RELATION_DICT_001",
+              "subcategory": "GUARDIAN_RELATION",
+              "description": "监护关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/marital_status.yaml": {
+              "dictionary_id": "MARITAL_STATUS_DICT_001",
+              "subcategory": "MARITAL_STATUS",
+              "description": "婚姻状况相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/parent_child_relation.yaml": {
+              "dictionary_id": "PARENT_CHILD_RELATION_DICT_001",
+              "subcategory": "PARENT_CHILD_RELATION",
+              "description": "父母与子女关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/professional_relation.yaml": {
+              "dictionary_id": "PROFESSIONAL_RELATION_DICT_001",
+              "subcategory": "PROFESSIONAL_RELATION",
+              "description": "个人职业关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/sibling_relation.yaml": {
+              "dictionary_id": "SIBLING_RELATION_DICT_001",
+              "subcategory": "SIBLING_RELATION",
+              "description": "兄弟姐妹关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/social_association.yaml": {
+              "dictionary_id": "SOCIAL_ASSOCIATION_DICT_001",
+              "subcategory": "SOCIAL_ASSOCIATION",
+              "description": "社会关联及组织关系相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/social_relations/spousal_relation.yaml": {
+              "dictionary_id": "SPOUSAL_RELATION_DICT_001",
+              "subcategory": "SPOUSAL_RELATION",
+              "description": "配偶及伴侣关系相关词汇与别名；词项仅作为候选证据。"
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C7",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "父亲",
+                  "母亲",
+                  "配偶",
+                  "妻子",
+                  "丈夫",
+                  "子女",
+                  "监护人",
+                  "朋友"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/social_relations/contact_relationship.yaml": {
+              "rule_id": "CONTACT_RELATIONSHIP_CTX_001",
+              "subcategory": "CONTACT_RELATIONSHIP",
+              "description": "识别联系人关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/family_relation.yaml": {
+              "rule_id": "FAMILY_RELATION_CTX_001",
+              "subcategory": "FAMILY_RELATION",
+              "description": "识别家庭成员关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/friendship_relation.yaml": {
+              "rule_id": "FRIENDSHIP_RELATION_CTX_001",
+              "subcategory": "FRIENDSHIP_RELATION",
+              "description": "识别朋友关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/guardian_relation.yaml": {
+              "rule_id": "GUARDIAN_RELATION_CTX_001",
+              "subcategory": "GUARDIAN_RELATION",
+              "description": "识别监护关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/marital_status.yaml": {
+              "rule_id": "MARITAL_STATUS_CTX_001",
+              "subcategory": "MARITAL_STATUS",
+              "description": "识别婚姻状况与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/parent_child_relation.yaml": {
+              "rule_id": "PARENT_CHILD_RELATION_CTX_001",
+              "subcategory": "PARENT_CHILD_RELATION",
+              "description": "识别父母与子女关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/professional_relation.yaml": {
+              "rule_id": "PROFESSIONAL_RELATION_CTX_001",
+              "subcategory": "PROFESSIONAL_RELATION",
+              "description": "识别个人职业关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/sibling_relation.yaml": {
+              "rule_id": "SIBLING_RELATION_CTX_001",
+              "subcategory": "SIBLING_RELATION",
+              "description": "识别兄弟姐妹关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/social_association.yaml": {
+              "rule_id": "SOCIAL_ASSOCIATION_CTX_001",
+              "subcategory": "SOCIAL_ASSOCIATION",
+              "description": "识别社会关联及组织关系与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/social_relations/spousal_relation.yaml": {
+              "rule_id": "SPOUSAL_RELATION_CTX_001",
+              "subcategory": "SPOUSAL_RELATION",
+              "description": "识别配偶及伴侣关系与具体个人、账户或活动的上下文关联。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C8",
+        "slug": "behavioral",
+        "name_en": "Behavioral",
+        "name_zh": "行为信息",
+        "description": "行为信息：订单、购买、消费历史"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "PURCHASE_HISTORY",
+          "slug": "purchase_history",
+          "name_zh": "购物及消费记录",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/purchase_history.yaml",
+            "dictionary": "dictionaries/behavioral/purchase_history.yaml",
+            "context": "context_rules/behavioral/purchase_history.yaml"
+          }
+        },
+        {
+          "subcategory_id": "BROWSING_ACTIVITY",
+          "slug": "browsing_activity",
+          "name_zh": "浏览及访问记录",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/browsing_activity.yaml",
+            "dictionary": "dictionaries/behavioral/browsing_activity.yaml",
+            "context": "context_rules/behavioral/browsing_activity.yaml"
+          }
+        },
+        {
+          "subcategory_id": "TRAVEL_ACTIVITY",
+          "slug": "travel_activity",
+          "name_zh": "出行活动记录",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/travel_activity.yaml",
+            "dictionary": "dictionaries/behavioral/travel_activity.yaml",
+            "context": "context_rules/behavioral/travel_activity.yaml"
+          }
+        },
+        {
+          "subcategory_id": "HEALTH_BEHAVIOR",
+          "slug": "health_behavior",
+          "name_zh": "健康行为",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/health_behavior.yaml",
+            "dictionary": "dictionaries/behavioral/health_behavior.yaml",
+            "context": "context_rules/behavioral/health_behavior.yaml"
+          }
+        },
+        {
+          "subcategory_id": "LIFESTYLE_PATTERNS",
+          "slug": "lifestyle_patterns",
+          "name_zh": "生活习惯",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/lifestyle_patterns.yaml",
+            "dictionary": "dictionaries/behavioral/lifestyle_patterns.yaml",
+            "context": "context_rules/behavioral/lifestyle_patterns.yaml"
+          }
+        },
+        {
+          "subcategory_id": "ACTIVITY_HISTORY",
+          "slug": "activity_history",
+          "name_zh": "活动历史",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/activity_history.yaml",
+            "dictionary": "dictionaries/behavioral/activity_history.yaml",
+            "context": "context_rules/behavioral/activity_history.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SEARCH_HISTORY",
+          "slug": "search_history",
+          "name_zh": "搜索记录",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/search_history.yaml",
+            "dictionary": "dictionaries/behavioral/search_history.yaml",
+            "context": "context_rules/behavioral/search_history.yaml"
+          }
+        },
+        {
+          "subcategory_id": "APP_USAGE",
+          "slug": "app_usage",
+          "name_zh": "应用程序使用行为",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/app_usage.yaml",
+            "dictionary": "dictionaries/behavioral/app_usage.yaml",
+            "context": "context_rules/behavioral/app_usage.yaml"
+          }
+        },
+        {
+          "subcategory_id": "COMMUNICATION_BEHAVIOR",
+          "slug": "communication_behavior",
+          "name_zh": "通信行为模式",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/communication_behavior.yaml",
+            "dictionary": "dictionaries/behavioral/communication_behavior.yaml",
+            "context": "context_rules/behavioral/communication_behavior.yaml"
+          }
+        },
+        {
+          "subcategory_id": "CONSUMPTION_PREFERENCE",
+          "slug": "consumption_preference",
+          "name_zh": "消费偏好",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/consumption_preference.yaml",
+            "dictionary": "dictionaries/behavioral/consumption_preference.yaml",
+            "context": "context_rules/behavioral/consumption_preference.yaml"
+          }
+        },
+        {
+          "subcategory_id": "ENTERTAINMENT_PREFERENCE",
+          "slug": "entertainment_preference",
+          "name_zh": "娱乐及内容偏好",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/entertainment_preference.yaml",
+            "dictionary": "dictionaries/behavioral/entertainment_preference.yaml",
+            "context": "context_rules/behavioral/entertainment_preference.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SUBSTANCE_USE",
+          "slug": "substance_use",
+          "name_zh": "物质使用行为",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/behavioral/substance_use.yaml",
+            "dictionary": "dictionaries/behavioral/substance_use.yaml",
+            "context": "context_rules/behavioral/substance_use.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C8",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "detection_mode": "candidate_match",
+            "patterns": [],
+            "validation": {
+              "validators": [],
+              "format_match_is_not_identity_proof": true
+            },
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/behavioral/activity_history.yaml": {
+              "rule_id": "ACTIVITY_HISTORY_REGEX_001",
+              "subcategory": "ACTIVITY_HISTORY",
+              "description": "用户活动、事件、操作记录",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/app_usage.yaml": {
+              "rule_id": "APP_USAGE_REGEX_001",
+              "subcategory": "APP_USAGE",
+              "description": "应用打开、使用频率、功能使用",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/browsing_activity.yaml": {
+              "rule_id": "BROWSING_ACTIVITY_REGEX_001",
+              "subcategory": "BROWSING_ACTIVITY",
+              "description": "访问网站、页面、点击记录",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/communication_behavior.yaml": {
+              "rule_id": "COMMUNICATION_BEHAVIOR_REGEX_001",
+              "subcategory": "COMMUNICATION_BEHAVIOR",
+              "description": "联系频率、时间、对象模式；不读取通信内容本身",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/consumption_preference.yaml": {
+              "rule_id": "CONSUMPTION_PREFERENCE_REGEX_001",
+              "subcategory": "CONSUMPTION_PREFERENCE",
+              "description": "品牌、品类、价格偏好",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/entertainment_preference.yaml": {
+              "rule_id": "ENTERTAINMENT_PREFERENCE_REGEX_001",
+              "subcategory": "ENTERTAINMENT_PREFERENCE",
+              "description": "音乐、影视、游戏、阅读偏好",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/health_behavior.yaml": {
+              "rule_id": "HEALTH_BEHAVIOR_REGEX_001",
+              "subcategory": "HEALTH_BEHAVIOR",
+              "description": "运动、饮食、睡眠、用药依从性",
+              "priority": "high"
+            },
+            "regex_patterns/behavioral/lifestyle_patterns.yaml": {
+              "rule_id": "LIFESTYLE_PATTERNS_REGEX_001",
+              "subcategory": "LIFESTYLE_PATTERNS",
+              "description": "日常习惯与生活方式",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/purchase_history.yaml": {
+              "rule_id": "PURCHASE_HISTORY_REGEX_001",
+              "subcategory": "PURCHASE_HISTORY",
+              "description": "订单、购买、消费历史",
+              "priority": "high"
+            },
+            "regex_patterns/behavioral/search_history.yaml": {
+              "rule_id": "SEARCH_HISTORY_REGEX_001",
+              "subcategory": "SEARCH_HISTORY",
+              "description": "搜索词及搜索历史",
+              "priority": "medium"
+            },
+            "regex_patterns/behavioral/substance_use.yaml": {
+              "rule_id": "SUBSTANCE_USE_REGEX_001",
+              "subcategory": "SUBSTANCE_USE",
+              "description": "酒精、烟草及其他物质使用",
+              "priority": "high"
+            },
+            "regex_patterns/behavioral/travel_activity.yaml": {
+              "rule_id": "TRAVEL_ACTIVITY_REGEX_001",
+              "subcategory": "TRAVEL_ACTIVITY",
+              "description": "旅行、路线、到访记录",
+              "priority": "high"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C8",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "terms": [
+              "购买记录",
+              "浏览记录",
+              "搜索历史",
+              "出行记录",
+              "消费偏好",
+              "生活习惯",
+              "purchase history",
+              "browsing history",
+              "search history",
+              "travel activity",
+              "habit"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/behavioral/activity_history.yaml": {
+              "dictionary_id": "ACTIVITY_HISTORY_DICT_001",
+              "subcategory": "ACTIVITY_HISTORY",
+              "description": "活动历史相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/app_usage.yaml": {
+              "dictionary_id": "APP_USAGE_DICT_001",
+              "subcategory": "APP_USAGE",
+              "description": "应用程序使用行为相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/browsing_activity.yaml": {
+              "dictionary_id": "BROWSING_ACTIVITY_DICT_001",
+              "subcategory": "BROWSING_ACTIVITY",
+              "description": "浏览及访问记录相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/communication_behavior.yaml": {
+              "dictionary_id": "COMMUNICATION_BEHAVIOR_DICT_001",
+              "subcategory": "COMMUNICATION_BEHAVIOR",
+              "description": "通信行为模式相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/consumption_preference.yaml": {
+              "dictionary_id": "CONSUMPTION_PREFERENCE_DICT_001",
+              "subcategory": "CONSUMPTION_PREFERENCE",
+              "description": "消费偏好相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/entertainment_preference.yaml": {
+              "dictionary_id": "ENTERTAINMENT_PREFERENCE_DICT_001",
+              "subcategory": "ENTERTAINMENT_PREFERENCE",
+              "description": "娱乐及内容偏好相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/health_behavior.yaml": {
+              "dictionary_id": "HEALTH_BEHAVIOR_DICT_001",
+              "subcategory": "HEALTH_BEHAVIOR",
+              "description": "健康行为相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/lifestyle_patterns.yaml": {
+              "dictionary_id": "LIFESTYLE_PATTERNS_DICT_001",
+              "subcategory": "LIFESTYLE_PATTERNS",
+              "description": "生活习惯相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/purchase_history.yaml": {
+              "dictionary_id": "PURCHASE_HISTORY_DICT_001",
+              "subcategory": "PURCHASE_HISTORY",
+              "description": "购物及消费记录相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/search_history.yaml": {
+              "dictionary_id": "SEARCH_HISTORY_DICT_001",
+              "subcategory": "SEARCH_HISTORY",
+              "description": "搜索记录相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/substance_use.yaml": {
+              "dictionary_id": "SUBSTANCE_USE_DICT_001",
+              "subcategory": "SUBSTANCE_USE",
+              "description": "物质使用行为相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/behavioral/travel_activity.yaml": {
+              "dictionary_id": "TRAVEL_ACTIVITY_DICT_001",
+              "subcategory": "TRAVEL_ACTIVITY",
+              "description": "出行活动记录相关词汇与别名；词项仅作为候选证据。"
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C8",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "购买记录",
+                  "浏览记录",
+                  "搜索历史",
+                  "出行记录",
+                  "消费偏好",
+                  "生活习惯",
+                  "purchase history",
+                  "browsing history"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/behavioral/activity_history.yaml": {
+              "rule_id": "ACTIVITY_HISTORY_CTX_001",
+              "subcategory": "ACTIVITY_HISTORY",
+              "description": "识别活动历史与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/app_usage.yaml": {
+              "rule_id": "APP_USAGE_CTX_001",
+              "subcategory": "APP_USAGE",
+              "description": "识别应用程序使用行为与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/browsing_activity.yaml": {
+              "rule_id": "BROWSING_ACTIVITY_CTX_001",
+              "subcategory": "BROWSING_ACTIVITY",
+              "description": "识别浏览及访问记录与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/communication_behavior.yaml": {
+              "rule_id": "COMMUNICATION_BEHAVIOR_CTX_001",
+              "subcategory": "COMMUNICATION_BEHAVIOR",
+              "description": "识别通信行为模式与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/consumption_preference.yaml": {
+              "rule_id": "CONSUMPTION_PREFERENCE_CTX_001",
+              "subcategory": "CONSUMPTION_PREFERENCE",
+              "description": "识别消费偏好与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/entertainment_preference.yaml": {
+              "rule_id": "ENTERTAINMENT_PREFERENCE_CTX_001",
+              "subcategory": "ENTERTAINMENT_PREFERENCE",
+              "description": "识别娱乐及内容偏好与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/health_behavior.yaml": {
+              "rule_id": "HEALTH_BEHAVIOR_CTX_001",
+              "subcategory": "HEALTH_BEHAVIOR",
+              "description": "识别健康行为与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/lifestyle_patterns.yaml": {
+              "rule_id": "LIFESTYLE_PATTERNS_CTX_001",
+              "subcategory": "LIFESTYLE_PATTERNS",
+              "description": "识别生活习惯与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/purchase_history.yaml": {
+              "rule_id": "PURCHASE_HISTORY_CTX_001",
+              "subcategory": "PURCHASE_HISTORY",
+              "description": "识别购物及消费记录与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/search_history.yaml": {
+              "rule_id": "SEARCH_HISTORY_CTX_001",
+              "subcategory": "SEARCH_HISTORY",
+              "description": "识别搜索记录与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/substance_use.yaml": {
+              "rule_id": "SUBSTANCE_USE_CTX_001",
+              "subcategory": "SUBSTANCE_USE",
+              "description": "识别物质使用行为与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/behavioral/travel_activity.yaml": {
+              "rule_id": "TRAVEL_ACTIVITY_CTX_001",
+              "subcategory": "TRAVEL_ACTIVITY",
+              "description": "识别出行活动记录与具体个人、账户或活动的上下文关联。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "category": {
+        "category_id": "C9",
+        "slug": "employment",
+        "name_en": "Employment",
+        "name_zh": "工作就业信息",
+        "description": "工作就业信息：员工号、工号等"
+      },
+      "subcategories": [
+        {
+          "subcategory_id": "EMPLOYEE_ID",
+          "slug": "employee_id",
+          "name_zh": "员工编号",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/employee_id.yaml",
+            "dictionary": "dictionaries/employment/employee_id.yaml",
+            "context": "context_rules/employment/employee_id.yaml"
+          }
+        },
+        {
+          "subcategory_id": "JOB_TITLE",
+          "slug": "job_title",
+          "name_zh": "职位及职称",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/job_title.yaml",
+            "dictionary": "dictionaries/employment/job_title.yaml",
+            "context": "context_rules/employment/job_title.yaml"
+          }
+        },
+        {
+          "subcategory_id": "EMPLOYER",
+          "slug": "employer",
+          "name_zh": "雇主及工作单位",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/employer.yaml",
+            "dictionary": "dictionaries/employment/employer.yaml",
+            "context": "context_rules/employment/employer.yaml"
+          }
+        },
+        {
+          "subcategory_id": "EMPLOYMENT_HISTORY",
+          "slug": "employment_history",
+          "name_zh": "工作经历",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/employment_history.yaml",
+            "dictionary": "dictionaries/employment/employment_history.yaml",
+            "context": "context_rules/employment/employment_history.yaml"
+          }
+        },
+        {
+          "subcategory_id": "EMPLOYMENT_STATUS",
+          "slug": "employment_status",
+          "name_zh": "就业状态",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/employment_status.yaml",
+            "dictionary": "dictionaries/employment/employment_status.yaml",
+            "context": "context_rules/employment/employment_status.yaml"
+          }
+        },
+        {
+          "subcategory_id": "WORK_SCHEDULE",
+          "slug": "work_schedule",
+          "name_zh": "工作时间安排",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/work_schedule.yaml",
+            "dictionary": "dictionaries/employment/work_schedule.yaml",
+            "context": "context_rules/employment/work_schedule.yaml"
+          }
+        },
+        {
+          "subcategory_id": "WORK_EMAIL",
+          "slug": "work_email",
+          "name_zh": "工作邮箱",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/work_email.yaml",
+            "dictionary": "dictionaries/employment/work_email.yaml",
+            "context": "context_rules/employment/work_email.yaml"
+          }
+        },
+        {
+          "subcategory_id": "WORK_LOCATION",
+          "slug": "work_location",
+          "name_zh": "工作地点",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/work_location.yaml",
+            "dictionary": "dictionaries/employment/work_location.yaml",
+            "context": "context_rules/employment/work_location.yaml"
+          }
+        },
+        {
+          "subcategory_id": "SALARY_EMPLOYMENT",
+          "slug": "salary_employment",
+          "name_zh": "工作薪酬信息",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/salary_employment.yaml",
+            "dictionary": "dictionaries/employment/salary_employment.yaml",
+            "context": "context_rules/employment/salary_employment.yaml"
+          }
+        },
+        {
+          "subcategory_id": "PROFESSIONAL_LICENSE",
+          "slug": "professional_license",
+          "name_zh": "职业资格及执业证书",
+          "region": "GLOBAL",
+          "default_sensitivity": "medium",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/professional_license.yaml",
+            "dictionary": "dictionaries/employment/professional_license.yaml",
+            "context": "context_rules/employment/professional_license.yaml"
+          }
+        },
+        {
+          "subcategory_id": "WORK_PERFORMANCE",
+          "slug": "work_performance",
+          "name_zh": "工作考核与绩效",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/work_performance.yaml",
+            "dictionary": "dictionaries/employment/work_performance.yaml",
+            "context": "context_rules/employment/work_performance.yaml"
+          }
+        },
+        {
+          "subcategory_id": "EMPLOYMENT_CONTRACT",
+          "slug": "employment_contract",
+          "name_zh": "劳动合同及雇佣条款",
+          "region": "GLOBAL",
+          "default_sensitivity": "high",
+          "primary_method": "context",
+          "files": {
+            "regex": "regex_patterns/employment/employment_contract.yaml",
+            "dictionary": "dictionaries/employment/employment_contract.yaml",
+            "context": "context_rules/employment/employment_contract.yaml"
+          }
+        }
+      ],
+      "families": {
+        "regex_patterns": {
+          "common": {
+            "category": "C9",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "detection_mode": "candidate_match",
+            "validation": {
+              "validators": [],
+              "format_match_is_not_identity_proof": true
+            },
+            "enabled": true,
+            "notes": [
+              "Patterns are conservative starter rules; tune against project corpus.",
+              "Empty patterns means this type is primarily handled by dictionary/context rules.",
+              "Use raw-value references and spans; do not log matched plaintext."
+            ]
+          },
+          "file_deltas": {
+            "regex_patterns/employment/employee_id.yaml": {
+              "rule_id": "EMPLOYEE_ID_REGEX_001",
+              "subcategory": "EMPLOYEE_ID",
+              "description": "员工号、工号等",
+              "patterns": [
+                "(?i)\\b(?:employee|staff|工号|员工编号)\\s*(?:id|no\\.?|number|#)?\\s*[:：#-]?\\s*[A-Z0-9-]{3,}\\b"
+              ],
+              "priority": "high"
+            },
+            "regex_patterns/employment/employer.yaml": {
+              "rule_id": "EMPLOYER_REGEX_001",
+              "subcategory": "EMPLOYER",
+              "description": "雇主、公司、工作单位与个人关联",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/employment/employment_contract.yaml": {
+              "rule_id": "EMPLOYMENT_CONTRACT_REGEX_001",
+              "subcategory": "EMPLOYMENT_CONTRACT",
+              "description": "合同编号、雇佣条款、聘用条件",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/employment/employment_history.yaml": {
+              "rule_id": "EMPLOYMENT_HISTORY_REGEX_001",
+              "subcategory": "EMPLOYMENT_HISTORY",
+              "description": "任职单位、起止时间、岗位经历",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/employment/employment_status.yaml": {
+              "rule_id": "EMPLOYMENT_STATUS_REGEX_001",
+              "subcategory": "EMPLOYMENT_STATUS",
+              "description": "在职、离职、失业、退休等",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/employment/job_title.yaml": {
+              "rule_id": "JOB_TITLE_REGEX_001",
+              "subcategory": "JOB_TITLE",
+              "description": "岗位、职称、职务",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/employment/professional_license.yaml": {
+              "rule_id": "PROFESSIONAL_LICENSE_REGEX_001",
+              "subcategory": "PROFESSIONAL_LICENSE",
+              "description": "执业证、职业资格编号",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/employment/salary_employment.yaml": {
+              "rule_id": "SALARY_EMPLOYMENT_REGEX_001",
+              "subcategory": "SALARY_EMPLOYMENT",
+              "description": "薪资、奖金、福利；可同时标记 C4",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/employment/work_email.yaml": {
+              "rule_id": "WORK_EMAIL_REGEX_001",
+              "subcategory": "WORK_EMAIL",
+              "description": "工作域名邮箱；可同时标记 C2",
+              "patterns": [
+                "(?i)(?<![\\w.+-])[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\\.[A-Z]{2,}(?![\\w.-])"
+              ],
+              "priority": "medium"
+            },
+            "regex_patterns/employment/work_location.yaml": {
+              "rule_id": "WORK_LOCATION_REGEX_001",
+              "subcategory": "WORK_LOCATION",
+              "description": "办公室、工厂、工作场所与个人关联",
+              "patterns": [],
+              "priority": "medium"
+            },
+            "regex_patterns/employment/work_performance.yaml": {
+              "rule_id": "WORK_PERFORMANCE_REGEX_001",
+              "subcategory": "WORK_PERFORMANCE",
+              "description": "绩效评级、考核、奖惩",
+              "patterns": [],
+              "priority": "high"
+            },
+            "regex_patterns/employment/work_schedule.yaml": {
+              "rule_id": "WORK_SCHEDULE_REGEX_001",
+              "subcategory": "WORK_SCHEDULE",
+              "description": "班次、轮班、工作时间规律",
+              "patterns": [],
+              "priority": "medium"
+            }
+          }
+        },
+        "dictionaries": {
+          "common": {
+            "category": "C9",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "terms": [
+              "员工编号",
+              "职位",
+              "雇主",
+              "工作经历",
+              "在职",
+              "离职",
+              "工作邮箱",
+              "工作地点",
+              "绩效",
+              "employee ID",
+              "job title",
+              "employer",
+              "employment history",
+              "work email"
+            ],
+            "normalization": {
+              "casefold": true,
+              "unicode_nfkc": true,
+              "trim_whitespace": true
+            },
+            "matching": {
+              "boundary_aware": true,
+              "exact_or_phrase": true
+            },
+            "enabled": true,
+            "notes": [
+              "Terms are candidate triggers, not sufficient evidence of personal sensitivity.",
+              "Extend with domain-specific lexicons and locale variants."
+            ]
+          },
+          "file_deltas": {
+            "dictionaries/employment/employee_id.yaml": {
+              "dictionary_id": "EMPLOYEE_ID_DICT_001",
+              "subcategory": "EMPLOYEE_ID",
+              "description": "员工编号相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/employer.yaml": {
+              "dictionary_id": "EMPLOYER_DICT_001",
+              "subcategory": "EMPLOYER",
+              "description": "雇主及工作单位相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/employment_contract.yaml": {
+              "dictionary_id": "EMPLOYMENT_CONTRACT_DICT_001",
+              "subcategory": "EMPLOYMENT_CONTRACT",
+              "description": "劳动合同及雇佣条款相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/employment_history.yaml": {
+              "dictionary_id": "EMPLOYMENT_HISTORY_DICT_001",
+              "subcategory": "EMPLOYMENT_HISTORY",
+              "description": "工作经历相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/employment_status.yaml": {
+              "dictionary_id": "EMPLOYMENT_STATUS_DICT_001",
+              "subcategory": "EMPLOYMENT_STATUS",
+              "description": "就业状态相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/job_title.yaml": {
+              "dictionary_id": "JOB_TITLE_DICT_001",
+              "subcategory": "JOB_TITLE",
+              "description": "职位及职称相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/professional_license.yaml": {
+              "dictionary_id": "PROFESSIONAL_LICENSE_DICT_001",
+              "subcategory": "PROFESSIONAL_LICENSE",
+              "description": "职业资格及执业证书相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/salary_employment.yaml": {
+              "dictionary_id": "SALARY_EMPLOYMENT_DICT_001",
+              "subcategory": "SALARY_EMPLOYMENT",
+              "description": "工作薪酬信息相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/work_email.yaml": {
+              "dictionary_id": "WORK_EMAIL_DICT_001",
+              "subcategory": "WORK_EMAIL",
+              "description": "工作邮箱相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/work_location.yaml": {
+              "dictionary_id": "WORK_LOCATION_DICT_001",
+              "subcategory": "WORK_LOCATION",
+              "description": "工作地点相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/work_performance.yaml": {
+              "dictionary_id": "WORK_PERFORMANCE_DICT_001",
+              "subcategory": "WORK_PERFORMANCE",
+              "description": "工作考核与绩效相关词汇与别名；词项仅作为候选证据。"
+            },
+            "dictionaries/employment/work_schedule.yaml": {
+              "dictionary_id": "WORK_SCHEDULE_DICT_001",
+              "subcategory": "WORK_SCHEDULE",
+              "description": "工作时间安排相关词汇与别名；词项仅作为候选证据。"
+            }
+          }
+        },
+        "context_rules": {
+          "common": {
+            "category": "C9",
+            "language": [
+              "zh-CN",
+              "en-US"
+            ],
+            "region": [
+              "GLOBAL"
+            ],
+            "rules": [
+              {
+                "rule_name": "personal_association",
+                "trigger_terms": [
+                  "员工编号",
+                  "职位",
+                  "雇主",
+                  "工作经历",
+                  "在职",
+                  "离职",
+                  "工作邮箱",
+                  "工作地点"
+                ],
+                "positive_context": [
+                  "my",
+                  "mine",
+                  "本人",
+                  "我的",
+                  "患者",
+                  "用户",
+                  "账户持有人",
+                  "belongs to",
+                  "associated with"
+                ],
+                "negative_context": [
+                  "example",
+                  "sample",
+                  "placeholder",
+                  "示例",
+                  "虚构",
+                  "测试数据",
+                  "public hotline",
+                  "客服电话"
+                ],
+                "decision": "mark_candidate_if_personal_association",
+                "confidence": "medium",
+                "reason": "词项与个人归属上下文同时出现时，生成候选检测。"
+              }
+            ],
+            "cross_category_links": [],
+            "decision_policy": {
+              "do_not_infer_from_keyword_alone": true,
+              "require_person_or_account_linkage": true,
+              "preserve_evidence_spans": true,
+              "allow_multi_label": true
+            },
+            "enabled": true
+          },
+          "file_deltas": {
+            "context_rules/employment/employee_id.yaml": {
+              "rule_id": "EMPLOYEE_ID_CTX_001",
+              "subcategory": "EMPLOYEE_ID",
+              "description": "识别员工编号与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/employer.yaml": {
+              "rule_id": "EMPLOYER_CTX_001",
+              "subcategory": "EMPLOYER",
+              "description": "识别雇主及工作单位与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/employment_contract.yaml": {
+              "rule_id": "EMPLOYMENT_CONTRACT_CTX_001",
+              "subcategory": "EMPLOYMENT_CONTRACT",
+              "description": "识别劳动合同及雇佣条款与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/employment_history.yaml": {
+              "rule_id": "EMPLOYMENT_HISTORY_CTX_001",
+              "subcategory": "EMPLOYMENT_HISTORY",
+              "description": "识别工作经历与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/employment_status.yaml": {
+              "rule_id": "EMPLOYMENT_STATUS_CTX_001",
+              "subcategory": "EMPLOYMENT_STATUS",
+              "description": "识别就业状态与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/job_title.yaml": {
+              "rule_id": "JOB_TITLE_CTX_001",
+              "subcategory": "JOB_TITLE",
+              "description": "识别职位及职称与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/professional_license.yaml": {
+              "rule_id": "PROFESSIONAL_LICENSE_CTX_001",
+              "subcategory": "PROFESSIONAL_LICENSE",
+              "description": "识别职业资格及执业证书与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/salary_employment.yaml": {
+              "rule_id": "SALARY_EMPLOYMENT_CTX_001",
+              "subcategory": "SALARY_EMPLOYMENT",
+              "description": "识别工作薪酬信息与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/work_email.yaml": {
+              "rule_id": "WORK_EMAIL_CTX_001",
+              "subcategory": "WORK_EMAIL",
+              "description": "识别工作邮箱与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/work_location.yaml": {
+              "rule_id": "WORK_LOCATION_CTX_001",
+              "subcategory": "WORK_LOCATION",
+              "description": "识别工作地点与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/work_performance.yaml": {
+              "rule_id": "WORK_PERFORMANCE_CTX_001",
+              "subcategory": "WORK_PERFORMANCE",
+              "description": "识别工作考核与绩效与具体个人、账户或活动的上下文关联。"
+            },
+            "context_rules/employment/work_schedule.yaml": {
+              "rule_id": "WORK_SCHEDULE_CTX_001",
+              "subcategory": "WORK_SCHEDULE",
+              "description": "识别工作时间安排与具体个人、账户或活动的上下文关联。"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

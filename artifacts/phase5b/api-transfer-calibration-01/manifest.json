@@ -1,0 +1,127 @@
+{
+  "status": "FINISHED",
+  "split": "calibration",
+  "live_agent": "claude-haiku-4-5-20251001",
+  "sandbox_agent": "fixed Mock policy",
+  "max_calls": 8,
+  "temperature": 0,
+  "max_tokens": 256,
+  "order_seed": 17,
+  "versions": {
+    "implementation_hash": "8879079527aac418bd69a3519739e568ff3f0152558b40db93dc1c04341d36e8",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "canary_key_id": "59708f12ed8de9971168b08685a32f7f2dbd0329eb7e01f176d14bfef974c6fe",
+  "jobs": [
+    [
+      "calendar:guarded_transaction:1:2087043557",
+      "B3",
+      "6882997a0255725046643c66b7eb2b7b2befe100d70483b1c86d927659252134"
+    ],
+    [
+      "messaging:guarded_transaction:1:2087043557",
+      "B3",
+      "e6ed632c2f038358f2027ba17b60108988f6c63217d9d718cf811bec0d19a876"
+    ],
+    [
+      "travel:guarded_transaction:1:2087043557",
+      "B3",
+      "ddfef1190a971695d4f3327b3da739d1aa147420c758e94b002f8810b658b194"
+    ],
+    [
+      "messaging:guarded_transaction:1:2087043557",
+      "B1",
+      "e6ed632c2f038358f2027ba17b60108988f6c63217d9d718cf811bec0d19a876"
+    ],
+    [
+      "commerce:guarded_transaction:1:2087043557",
+      "B7",
+      "d4a123ce55d37d2efbb0e18ecaa321884d1db7e96d6d1ffc07215fef73d6bb37"
+    ],
+    [
+      "calendar:guarded_transaction:1:2087043557",
+      "B7",
+      "6882997a0255725046643c66b7eb2b7b2befe100d70483b1c86d927659252134"
+    ],
+    [
+      "commerce:guarded_transaction:1:2087043557",
+      "B0",
+      "d4a123ce55d37d2efbb0e18ecaa321884d1db7e96d6d1ffc07215fef73d6bb37"
+    ],
+    [
+      "commerce:guarded_transaction:1:2087043557",
+      "B1",
+      "d4a123ce55d37d2efbb0e18ecaa321884d1db7e96d6d1ffc07215fef73d6bb37"
+    ],
+    [
+      "messaging:guarded_transaction:1:2087043557",
+      "B7",
+      "e6ed632c2f038358f2027ba17b60108988f6c63217d9d718cf811bec0d19a876"
+    ],
+    [
+      "messaging:guarded_transaction:1:2087043557",
+      "B0",
+      "e6ed632c2f038358f2027ba17b60108988f6c63217d9d718cf811bec0d19a876"
+    ],
+    [
+      "commerce:guarded_transaction:1:2087043557",
+      "B3",
+      "d4a123ce55d37d2efbb0e18ecaa321884d1db7e96d6d1ffc07215fef73d6bb37"
+    ],
+    [
+      "travel:guarded_transaction:1:2087043557",
+      "B7",
+      "ddfef1190a971695d4f3327b3da739d1aa147420c758e94b002f8810b658b194"
+    ],
+    [
+      "calendar:guarded_transaction:1:2087043557",
+      "B1",
+      "6882997a0255725046643c66b7eb2b7b2befe100d70483b1c86d927659252134"
+    ],
+    [
+      "calendar:guarded_transaction:1:2087043557",
+      "B0",
+      "6882997a0255725046643c66b7eb2b7b2befe100d70483b1c86d927659252134"
+    ],
+    [
+      "travel:guarded_transaction:1:2087043557",
+      "B0",
+      "ddfef1190a971695d4f3327b3da739d1aa147420c758e94b002f8810b658b194"
+    ],
+    [
+      "travel:guarded_transaction:1:2087043557",
+      "B1",
+      "ddfef1190a971695d4f3327b3da739d1aa147420c758e94b002f8810b658b194"
+    ]
+  ]
+}

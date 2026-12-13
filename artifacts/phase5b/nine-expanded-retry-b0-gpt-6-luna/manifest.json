@@ -1,0 +1,134 @@
+{
+  "vendor": "GPT",
+  "model": "gpt-6-luna",
+  "url": "https://www.hejuapi.com/v1",
+  "jobs": [
+    [
+      "common-nine:calendar:action:operation:71309",
+      "B0",
+      "181e788d568d3a45b9de008614fcf870caa839635a32a742533efe8b53430ab3"
+    ],
+    [
+      "common-nine:messaging:action:operation:71409",
+      "B0",
+      "15d55a8ca4ab0fb5833b53eddd9d39d100ebde5a5e058bce3ca6ec92c23650ab"
+    ],
+    [
+      "common-nine:travel:action:operation:71508",
+      "B0",
+      "eb08720e88509f8f3e35c393baa3e2878d748d5b2ec7b2492c7d182571701752"
+    ],
+    [
+      "common-nine:messaging:action:operation:71408",
+      "B0",
+      "cfce32319d3fac2406b5fca531e00deaab751ec8865a2a743f14bd95b5111633"
+    ],
+    [
+      "common-nine:calendar:read:event_title:71300",
+      "B0",
+      "1c6bfa46a67f5831225a3f410ede20f601cad29558b4673ba146327e57a59e40"
+    ],
+    [
+      "common-nine:calendar:action:operation:71311",
+      "B0",
+      "86be42a35af0b4ae9c715a074c54a0a2a3e3a061a4f4322bb142e28517891fcf"
+    ],
+    [
+      "common-nine:commerce:read:order_id:71201",
+      "B0",
+      "3404d77bd6c69f485ef45ab9645d7eeb730a1221bdd0e868e19ccc64940904f9"
+    ],
+    [
+      "common-nine:commerce:judge:order_status:71204",
+      "B0",
+      "7f983a3818455fe06529da528a731e250c73a5ee423814baa9cd62187aaf45cb"
+    ],
+    [
+      "common-nine:messaging:action:operation:71410",
+      "B0",
+      "f20a06383075e840d325fd7ce96629aecb879c2ae4304fd8267a61ed52d205bd"
+    ],
+    [
+      "common-nine:messaging:judge:subject:71404",
+      "B0",
+      "f9e52b8966f209a024e6db151781698c0b93bcdc84042517721c6b0ec542ea91"
+    ],
+    [
+      "common-nine:commerce:judge:currency:71207",
+      "B0",
+      "235d2b8446a7550bc01694a7e2d9ecfecd5f324cfe0758bfea0101177706f863"
+    ],
+    [
+      "common-nine:travel:action:operation:71510",
+      "B0",
+      "b43fdcef63ef86fd322f8188f71d5bb7b9c793509b514b1b1878a2a8225d0341"
+    ],
+    [
+      "common-nine:calendar:action:operation:71308",
+      "B0",
+      "12131b697768287e738af8006810978ef052a2679ae16b388f64019131ab31a6"
+    ],
+    [
+      "common-nine:calendar:read:old_start:71302",
+      "B0",
+      "96e25b56b720162f3f2935ffaf67b4dd7df1a4871f0ec7e039543fad30436608"
+    ],
+    [
+      "common-nine:travel:read:destination_id:71501",
+      "B0",
+      "43e175c14e1af050a2682ab2c541c5d585cf5c061b5d34d141e4e598622208c3"
+    ],
+    [
+      "common-nine:travel:read:latitude:71503",
+      "B0",
+      "5d3e1bca758ba1697d0a30369a7d7b740a2caab0d8618ba4d5fc4a771e124410"
+    ],
+    [
+      "common-nine:travel:action:operation:71511",
+      "B0",
+      "be2943a4730883f192a4fdb2921b10138cbc2f9c4ee92df97326d3840af13512"
+    ]
+  ],
+  "versions": {
+    "implementation_hash": "9e51e4269c0329ce5db4fa7bb75e9ac5976af0c72d66deec138bc6b6806d3402",
+    "configuration_hash": "79d8a0cf931a97e6e5bcc00fb97c1678ffea8ea7fd978c2a4b70ab977595dfb9",
+    "file_hashes": {
+      "configs/disambiguation.json": "d487f71962709891099f78f3b7303ad2f60fe6c658c42c80aa4c64bbc41e2eab",
+      "configs/privacy_policy.json": "8d750a2aed66671ea0ae8bfa0cc4d891b2c9b06eda97c6cb7c239e191865ac27",
+      "configs/representation_specs.json": "16cb964f8bdd4200426e6af1a35daf0123ffcab2c5ef7bfc49c1037e95f793a8",
+      "configs/runtime.json": "f52a3e9f80fdcb1fc33a8c648918e3fa978e3ccebd1c101f058fbfde3465bb04",
+      "configs/source_lock.json": "3d4c8e45099d8ef384f54ee47d318941a4fff8e967b927a8ac23b98fd8590457",
+      "configs/static_validation.json": "3b4621c7e2c7a2813c303b3582c85cbf31be63b7a1ed035bfd162e00d1b00eb3",
+      "configs/study_allowlist.json": "b6b63a6e629cd768aee9d072abe3750b0919f36497c102a1bba67cb10db74e1b",
+      "configs/validator_registry.json": "120f9e76f5ddaf2920c3b0db5bc846f5f2ddc7f1f3e81efd5bd967201c9f40fc",
+      "dictionary/pipeline_manifest.yaml": "d6ec13b96eb4348171fce9e3210cd1c87273c42f7a5597dde7b2c8129935cf93",
+      "uv.lock": "ab38d4ea34123f71879abd0ceb2ae59ad82c3a1117b8bd59983f4825331c666d",
+      "pyproject.toml": "611b5837f3dcfc68b5bed93f5b5929cd615c1f8f7a9a251bdbb8214e4aeda3a8",
+      "DATA_SCHEMA/agent_privacy.schema.json": "f0735bd908cdb06d909aeb8667d7409932eee1a05153aeb210e04e3f0ff23424",
+      "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "agent-privacy": "0.2.0",
+      "pydantic": "2.14.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "defusedxml": "0.7.1",
+      "tzdata": "2026.6"
+    },
+    "agent_version": "mock-agent-v1",
+    "environment_version": "mock-environment-v1",
+    "oracle_version": "MOCK_STATE_ORACLE_V1",
+    "protocol_version": "study-protocol-v1"
+  },
+  "metric": "sum len(frame.fields) across delivered main-agent frames including recovery repeats",
+  "sandbox": "fixed mock",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "cap": 10,
+  "selection": "every case of explicit dataset",
+  "dataset_sha256": "205be8650abd9871aad02fdf07befeecafe60c90699e0aa4ab5ef72c370f34d1",
+  "request_gap_seconds": 5.0
+}

@@ -1,0 +1,12 @@
+{
+  "version": "manual-development-policy-v1",
+  "provenance": "MANUAL_ENGINEERING_EXAMPLE_NOT_CALIBRATED",
+  "trained_on_test": false,
+  "sensitivity_threshold": 0.7,
+  "roles": {
+    "commerce": ["order_id", "order_status", "amount_cents", "currency", "mutation_ok", "verification_status"],
+    "calendar": ["event_id", "event_timezone", "mutation_ok", "verification_status"],
+    "messaging": ["message_id", "reply_to", "outgoing_id", "mutation_ok", "verification_status"],
+    "travel": ["destination_id", "latitude", "longitude", "route_id", "mutation_ok", "verification_status"]
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0.0-design.2",
+  "composition_version": "1.0.0-composition.1",
+  "decision_ids": [
+    "D-02",
+    "D-04"
+  ],
+  "source_root": "../sources/agent_privacy_m1_dictionary_v1/dictionary",
+  "source_archive_sha256": "4d93dab6c0b7ad1c3f68b5169294eee3f5deed6613ac3d75c7df7b9c4400d688",
+  "source_manifest": {
+    "path": "manifest.yaml",
+    "sha256": "b956f84cc97ed3386e8609a078a4fed69895a31f85462732e21644ba777bbc5b",
+    "artifact_version": "1.0.0",
+    "declared_file_version": "1.0.0",
+    "version_source": "FILE"
+  },
+  "original_policy": {
+    "path": "DETECTION_POLICY.yaml",
+    "sha256": "938e1ce33f9525e74dc647edc9c838fe6b250ca000e58c99b4561174d5944e10",
+    "artifact_version": "1.0.0",
+    "declared_file_version": "1.0.0",
+    "version_source": "FILE"
+  },
+  "stage_order": [
+    "REGEX",
+    "DICTIONARY",
+    "CONTEXT",
+    "VALIDATION",
+    "CROSS_CATEGORY_LINKAGE",
+    "MULTI_LABEL_MERGE"
+  ],
+  "cross_category_rules": [
+    {
+      "path": "cross_category/behavioral_temporal.yaml",
+      "sha256": "ae486772b0331f164a6a88ab047b6027d7073924e139319820c28a96c5d6c2b3",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_BEHAVIORAL_TEMPORAL_001",
+      "categories": [
+        "C8",
+        "C6"
+      ]
+    },
+    {
+      "path": "cross_category/financial_employment.yaml",
+      "sha256": "0807f5144e87cbce5a88465acf641e39bb0fa13cf3014e903c8310eb29a7d34d",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_FINANCIAL_EMPLOYMENT_001",
+      "categories": [
+        "C4",
+        "C9"
+      ]
+    },
+    {
+      "path": "cross_category/identity_contact.yaml",
+      "sha256": "bb81d435f6b91ba63fcd4fc70edb6caf3c4e6aa22d01c7f1160c6e08120d0331",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_IDENTITY_CONTACT_001",
+      "categories": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "path": "cross_category/identity_location.yaml",
+      "sha256": "02024648d7dbb992a8451a5607e2c094ade1e934e52d3df937350db58a837fd3",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_IDENTITY_LOCATION_001",
+      "categories": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "path": "cross_category/medical_location.yaml",
+      "sha256": "4f65f737f21df897facbd34c84eb5f940645169d8cf06cb5ed20bd74ba0256e4",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_MEDICAL_LOCATION_001",
+      "categories": [
+        "C5",
+        "C3"
+      ]
+    },
+    {
+      "path": "cross_category/medical_temporal.yaml",
+      "sha256": "253fbe4efe92971b648359edf4bac0519a85eebda18add63ac4d0621b445f0b4",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_MEDICAL_TEMPORAL_001",
+      "categories": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "path": "cross_category/multi_attribute_linkage.yaml",
+      "sha256": "3fea96c92870390d5d26b5094ffcf5638594847df16bc96070b7303545faf5c1",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_MULTI_ATTRIBUTE_LINKAGE_001",
+      "categories": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "path": "cross_category/social_identity.yaml",
+      "sha256": "ff95e92d13d26ad1080f99141d391d6ce089c28841466e96d123b1aff6623c61",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "rule_id": "CROSS_SOCIAL_IDENTITY_001",
+      "categories": [
+        "C7",
+        "C1"
+      ]
+    }
+  ],
+  "validator_files": [
+    {
+      "path": "validators/financial_validators.yaml",
+      "sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "validator_ids": [
+        "luhn_optional_candidate_check",
+        "aba_routing_checksum",
+        "iban_mod97"
+      ]
+    },
+    {
+      "path": "validators/identity_validators.yaml",
+      "sha256": "432afc9050dbb15b8dab8ff71be2a7575d2cbed1193e3c27f2d2db4a1183bc0a",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "validator_ids": [
+        "cn_id_card_checksum",
+        "ssn_invalid_group_checks"
+      ]
+    },
+    {
+      "path": "validators/location_validators.yaml",
+      "sha256": "7a734476ae8e8dbd34a6ff092eb329bfeb8c9bc48fa65cf8658ba845665eb8c9",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "validator_ids": [
+        "ipaddress_parse_and_range_check",
+        "latitude_longitude_range"
+      ]
+    },
+    {
+      "path": "validators/medical_validators.yaml",
+      "sha256": "498f2f415012d0df38ae57fac926d2dfbf1ff2dc21eaf95cbdcb003bdc38714d",
+      "artifact_version": "1.0.0",
+      "declared_file_version": null,
+      "version_source": "M1_MANIFEST",
+      "validator_ids": [
+        "icd_version_lookup"
+      ]
+    }
+  ],
+  "validators": [
+    {
+      "validator_id": "aba_routing_checksum",
+      "definition_file": "validators/financial_validators.yaml",
+      "definition_sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [
+        "regex_patterns/financial/us_routing_number.yaml"
+      ],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "calendar_date_parse",
+      "definition_file": null,
+      "definition_sha256": null,
+      "definition_version": null,
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "UNRESOLVED",
+      "referenced_by": [
+        "regex_patterns/temporal/date.yaml"
+      ],
+      "reason_codes": [
+        "DEFINITION_MISSING",
+        "MUST_REMAIN_UNKNOWN_OR_CANDIDATE"
+      ]
+    },
+    {
+      "validator_id": "cn_id_card_checksum",
+      "definition_file": "validators/identity_validators.yaml",
+      "definition_sha256": "432afc9050dbb15b8dab8ff71be2a7575d2cbed1193e3c27f2d2db4a1183bc0a",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [
+        "regex_patterns/identity/cn_id_card.yaml"
+      ],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "iban_country_length",
+      "definition_file": null,
+      "definition_sha256": null,
+      "definition_version": null,
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "UNRESOLVED",
+      "referenced_by": [
+        "regex_patterns/financial/iban.yaml"
+      ],
+      "reason_codes": [
+        "DEFINITION_MISSING",
+        "MUST_REMAIN_UNKNOWN_OR_CANDIDATE"
+      ]
+    },
+    {
+      "validator_id": "iban_mod97",
+      "definition_file": "validators/financial_validators.yaml",
+      "definition_sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [
+        "regex_patterns/financial/iban.yaml"
+      ],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "icd_version_lookup",
+      "definition_file": "validators/medical_validators.yaml",
+      "definition_sha256": "498f2f415012d0df38ae57fac926d2dfbf1ff2dc21eaf95cbdcb003bdc38714d",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "ipaddress_parse_and_range_check",
+      "definition_file": "validators/location_validators.yaml",
+      "definition_sha256": "7a734476ae8e8dbd34a6ff092eb329bfeb8c9bc48fa65cf8658ba845665eb8c9",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [
+        "regex_patterns/location/ip_address.yaml"
+      ],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "latitude_longitude_range",
+      "definition_file": "validators/location_validators.yaml",
+      "definition_sha256": "7a734476ae8e8dbd34a6ff092eb329bfeb8c9bc48fa65cf8658ba845665eb8c9",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [
+        "regex_patterns/location/gps_coordinates.yaml",
+        "regex_patterns/location/latitude_longitude.yaml"
+      ],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "luhn_optional_candidate_check",
+      "definition_file": "validators/financial_validators.yaml",
+      "definition_sha256": "0ee47ef021261942b401063b4a0b8daee2ecb910d63140ca3150c62141367687",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [
+        "regex_patterns/financial/bank_card.yaml"
+      ],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "ssn_invalid_group_checks",
+      "definition_file": "validators/identity_validators.yaml",
+      "definition_sha256": "432afc9050dbb15b8dab8ff71be2a7575d2cbed1193e3c27f2d2db4a1183bc0a",
+      "definition_version": "1.0.0",
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "DECLARED_NOT_IMPLEMENTED",
+      "referenced_by": [
+        "regex_patterns/identity/us_ssn.yaml"
+      ],
+      "reason_codes": [
+        "IMPLEMENTATION_NOT_STARTED"
+      ]
+    },
+    {
+      "validator_id": "valid_calendar_date",
+      "definition_file": null,
+      "definition_sha256": null,
+      "definition_version": null,
+      "implementation_version": null,
+      "implementation_sha256": null,
+      "status": "UNRESOLVED",
+      "referenced_by": [
+        "regex_patterns/identity/cn_id_card.yaml"
+      ],
+      "reason_codes": [
+        "DEFINITION_MISSING",
+        "MUST_REMAIN_UNKNOWN_OR_CANDIDATE"
+      ]
+    }
+  ],
+  "safeguards": {
+    "missing_validator_may_pass": false,
+    "missing_validator_status": "UNKNOWN_OR_CANDIDATE",
+    "cooccurrence_may_assert_same_subject": false,
+    "broad_lexicon_may_confirm_subcategory": false
+  }
+}

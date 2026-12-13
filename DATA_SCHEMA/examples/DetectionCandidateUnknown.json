@@ -1,0 +1,25 @@
+{
+  "detection_id": "bc6e4c6a-a263-59b8-b845-4f39e60f981c",
+  "field_id": "2c9040b6-6e96-53c9-8cfd-044c8ba350d4",
+  "rule_id": "design_example",
+  "category": "C1",
+  "subcategory": "design_example",
+  "detection_method": "REGEX",
+  "validation_status": "CONTEXT_CONFIRMED",
+  "span_start": 0,
+  "span_end": 1,
+  "source_text_ref": "sr_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "confidence": 0.5,
+  "evidence": [],
+  "related_field_ids": [],
+  "validation_results": [],
+  "candidate_status": "CANDIDATE",
+  "confirmation_status": "UNKNOWN",
+  "confirmation_basis": "INSUFFICIENT_EVIDENCE",
+  "subcategory_confirmation_evidence": [],
+  "disambiguation_version": null,
+  "required_validator_ids": [],
+  "confirmation_reason_codes": [
+    "DISAMBIGUATION_PENDING"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "engineering_version": "0.2.0",
+  "scope": "COMPLETE_TO_PRE_EXPERIMENT_BOUNDARY",
+  "gate": "artifacts/workflow/gate.json",
+  "tests": {
+    "tests": 379,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": "artifacts/workflow/all-tests.xml"
+  },
+  "documents": {
+    "docs/DECISIONS_AND_RISKS.md": "0f3c3d5d84aaa5e1433ad20172e754c64abc4f9a267d123dadd461dfd8b9c1c9",
+    "IMPLEMENTATION_PLAN.md": "0c10266eb343a1e08e67aad17002d151ead57b1b9fc7f663438b61339d195b71",
+    "MODULE_INTERFACE_MATRIX.md": "ab2113d6616723a9399b2e0e50725052a881db298a73a9a1b9996779ab3cb9b1",
+    "docs/ARCHITECTURE.md": "e1e857feda0188f0df4d60af5ce3de249736d7153a832dbefa5aab5f21a5bf95",
+    "DATA_SCHEMA/README.md": "15702cd1dad927d53fc1766ee7bf1bf6fac9200886cb0d6b174d8e21da4715d1",
+    "DATA_SCHEMA/experiment.schema.json": "4d816f74214ad14e56b2b38feed98c91e26652947914f1f6ebc7e0b64dea7c39",
+    "TEST_PLAN.md": "8722dcc884bcc37186b9e083fd1548a129bbe466e647ec9e8f9fd5fb3dd1989a",
+    "PROJECT_STATUS.md": "d17856cc4643077b8da6c59261c33b961369592642b7258949b35553a963e5d7",
+    "THREAT_MODEL.md": "a0acd9f8a0bb6a9f6bc64ba8f0939759fe642ac238d130e278924edcb44684b5",
+    "docs/MODULE_STATUS.json": "7167b7f888cf9302983ba45064d1debe12186106c0e9d3b4d34cde421b30b267",
+    "docs/COMPLETION_AUDIT.md": "2027cded66d9fdd4a4da9b9b2ebf847950e9345d8610f0d24313df3297d8e392",
+    "docs/COMPLETION_AUDIT.json": "afec137e7f1096b3b0da5acc21ec2c5e015de47007646f6e6ec6ad78b6af519d",
+    "docs/WORKFLOW_DELIVERY.md": "aaac249f8243aa1a1ca1212e0167ac3c71b99976bce05a2ccb16cbf0a07153ab",
+    "docs/EXPERIMENT_READINESS.md": "bb2290199414cd59d17bc1b47e906465d56b3da9347f3c267254ec92d46e0ec7",
+    "docs/WORKFLOW_CHANGELOG.md": "8c49f30ccf1032efdef601c92ec87520bec7186233931303c0f21575c917b5af"
+  },
+  "formal_experiments_run": false,
+  "runtime_implementation_matches_gate": true
+}

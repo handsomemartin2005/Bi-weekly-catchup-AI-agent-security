@@ -1,0 +1,511 @@
+{
+  "version": "disambiguation-0.1.0",
+  "source_taxonomy_version": "1.0.0",
+  "aliases": {
+    "CN_ID_CARD": [
+      "居民身份证",
+      "身份证号码",
+      "chinese national id"
+    ],
+    "CN_PASSPORT": [
+      "中国护照",
+      "chinese passport"
+    ],
+    "CN_RESIDENT_PERMIT": [
+      "居住证",
+      "resident permit"
+    ],
+    "CN_DRIVER_LICENSE": [
+      "中国驾驶证",
+      "驾驶证",
+      "chinese driving license"
+    ],
+    "US_SSN": [
+      "ssn",
+      "social security number",
+      "社会安全号码"
+    ],
+    "US_PASSPORT": [
+      "us passport",
+      "美国护照"
+    ],
+    "US_DRIVER_LICENSE": [
+      "us driver license",
+      "美国驾照"
+    ],
+    "NATIONAL_ID": [
+      "national id",
+      "national identity number"
+    ],
+    "GENERIC_PERSONAL_ID": [
+      "personal identifier",
+      "个人编号",
+      "证件号"
+    ],
+    "CN_MOBILE": [
+      "手机号码",
+      "手机号",
+      "mobile number"
+    ],
+    "CN_LANDLINE": [
+      "固定电话",
+      "landline"
+    ],
+    "US_PHONE": [
+      "phone number",
+      "电话",
+      "telephone"
+    ],
+    "INTERNATIONAL_PHONE": [
+      "international phone",
+      "国际电话"
+    ],
+    "EMAIL": [
+      "email",
+      "电子邮箱",
+      "电子邮件"
+    ],
+    "FAX": [
+      "fax",
+      "传真"
+    ],
+    "INSTANT_MESSAGING_ID": [
+      "wechat",
+      "微信号",
+      "telegram username",
+      "whatsapp"
+    ],
+    "SOCIAL_MEDIA_HANDLE": [
+      "social media handle",
+      "社交账号"
+    ],
+    "VOIP_NUMBER": [
+      "voip",
+      "网络电话"
+    ],
+    "CN_POSTAL_CODE": [
+      "邮政编码",
+      "邮编"
+    ],
+    "US_ZIP_CODE": [
+      "zip code",
+      "zip"
+    ],
+    "GPS_COORDINATES": [
+      "gps",
+      "coordinates",
+      "坐标"
+    ],
+    "LATITUDE_LONGITUDE": [
+      "latitude",
+      "longitude",
+      "经纬度"
+    ],
+    "CN_ADDRESS": [
+      "家庭住址",
+      "居住地址",
+      "中国地址"
+    ],
+    "US_ADDRESS": [
+      "home address",
+      "street address"
+    ],
+    "INTERNATIONAL_ADDRESS": [
+      "international address",
+      "国际地址"
+    ],
+    "IP_ADDRESS": [
+      "ip address",
+      "ip地址"
+    ],
+    "LOCATION_TRAJECTORY": [
+      "location trajectory",
+      "位置轨迹"
+    ],
+    "GEOLOCATION_REFERENCE": [
+      "landmark",
+      "地标",
+      "geolocation"
+    ],
+    "BANK_CARD": [
+      "card number",
+      "银行卡",
+      "信用卡"
+    ],
+    "CN_BANK_ACCOUNT": [
+      "中国银行账户",
+      "银行账户"
+    ],
+    "US_BANK_ACCOUNT": [
+      "us bank account",
+      "checking account"
+    ],
+    "US_ROUTING_NUMBER": [
+      "routing number",
+      "aba routing"
+    ],
+    "IBAN": [
+      "iban"
+    ],
+    "SWIFT_BIC": [
+      "swift",
+      "bic"
+    ],
+    "CURRENCY_AMOUNT": [
+      "amount",
+      "金额",
+      "币种"
+    ],
+    "FINANCIAL_TRANSACTION_ID": [
+      "transaction id",
+      "支付流水",
+      "交易号"
+    ],
+    "INCOME": [
+      "income",
+      "收入"
+    ],
+    "SALARY": [
+      "salary",
+      "wage",
+      "薪资",
+      "工资",
+      "薪水"
+    ],
+    "INVESTMENT": [
+      "investment",
+      "投资",
+      "持仓"
+    ],
+    "DEBT": [
+      "debt",
+      "loan balance",
+      "负债",
+      "欠款"
+    ],
+    "CREDIT_STATUS": [
+      "credit score",
+      "credit status",
+      "信用评分"
+    ],
+    "TAX_INFORMATION": [
+      "tax return",
+      "tax information",
+      "报税",
+      "税务"
+    ],
+    "ICD_CODES": [
+      "icd",
+      "疾病编码"
+    ],
+    "CN_MEDICAL_INSURANCE_ID": [
+      "医保编号",
+      "医保个人编号"
+    ],
+    "US_MEDICARE_ID": [
+      "medicare",
+      "mbi"
+    ],
+    "US_MEDICAID_ID": [
+      "medicaid"
+    ],
+    "PRESCRIPTION_ID": [
+      "prescription id",
+      "rx number",
+      "处方号"
+    ],
+    "MEDICAL_RECORD_ID": [
+      "mrn",
+      "medical record number",
+      "病历号"
+    ],
+    "MEDICAL_TERM": [
+      "diabetes",
+      "hypertension",
+      "糖尿病",
+      "高血压"
+    ],
+    "DIAGNOSIS": [
+      "diagnosed",
+      "diagnosis",
+      "确诊",
+      "诊断"
+    ],
+    "MEDICATION": [
+      "medication",
+      "服药",
+      "药物",
+      "用药"
+    ],
+    "TREATMENT": [
+      "treatment",
+      "surgery",
+      "治疗",
+      "手术"
+    ],
+    "SYMPTOM": [
+      "symptom",
+      "症状"
+    ],
+    "MEDICAL_FACILITY": [
+      "clinic",
+      "hospital",
+      "医院",
+      "诊所"
+    ],
+    "HEALTH_INSURANCE": [
+      "health insurance",
+      "医保计划",
+      "医疗保险"
+    ],
+    "BIOMETRIC_HEALTH": [
+      "blood pressure",
+      "blood glucose",
+      "heart rate",
+      "血压",
+      "血糖",
+      "心率"
+    ],
+    "DATE": [
+      "date",
+      "日期"
+    ],
+    "TIME": [
+      "time",
+      "时间"
+    ],
+    "DATETIME": [
+      "datetime",
+      "日期时间"
+    ],
+    "DATE_OF_BIRTH": [
+      "date of birth",
+      "birthday",
+      "dob",
+      "出生日期",
+      "生日"
+    ],
+    "APPOINTMENT_TIME": [
+      "appointment",
+      "预约"
+    ],
+    "DURATION": [
+      "duration",
+      "持续时间"
+    ],
+    "RECURRING_SCHEDULE": [
+      "every monday",
+      "every tuesday",
+      "every week",
+      "every day",
+      "recurring",
+      "每周",
+      "每天"
+    ],
+    "DAILY_ROUTINE": [
+      "daily routine",
+      "日常规律",
+      "起床",
+      "通勤"
+    ],
+    "TRAVEL_TIME": [
+      "departure time",
+      "arrival time",
+      "出发时间",
+      "到达时间"
+    ],
+    "EVENT_HISTORY": [
+      "event history",
+      "事件时间记录"
+    ],
+    "TEMPORAL_PATTERN": [
+      "temporal pattern",
+      "长期时间规律"
+    ],
+    "FAMILY_RELATION": [
+      "family",
+      "家庭成员"
+    ],
+    "MARITAL_STATUS": [
+      "married",
+      "divorced",
+      "widowed",
+      "已婚",
+      "离异",
+      "丧偶"
+    ],
+    "SPOUSAL_RELATION": [
+      "wife",
+      "husband",
+      "spouse",
+      "partner",
+      "妻子",
+      "丈夫",
+      "配偶"
+    ],
+    "PARENT_CHILD_RELATION": [
+      "father",
+      "mother",
+      "son",
+      "daughter",
+      "父亲",
+      "母亲",
+      "儿子",
+      "女儿"
+    ],
+    "SIBLING_RELATION": [
+      "brother",
+      "sister",
+      "兄弟",
+      "姐妹"
+    ],
+    "GUARDIAN_RELATION": [
+      "guardian",
+      "监护人"
+    ],
+    "CONTACT_RELATIONSHIP": [
+      "emergency contact",
+      "紧急联系人"
+    ],
+    "FRIENDSHIP_RELATION": [
+      "friend",
+      "朋友"
+    ],
+    "PROFESSIONAL_RELATION": [
+      "colleague",
+      "manager",
+      "coworker",
+      "同事",
+      "下属"
+    ],
+    "SOCIAL_ASSOCIATION": [
+      "membership",
+      "association",
+      "社群成员",
+      "社会关联"
+    ],
+    "PURCHASE_HISTORY": [
+      "purchase history",
+      "购买记录",
+      "购物记录"
+    ],
+    "BROWSING_ACTIVITY": [
+      "browsing history",
+      "浏览记录"
+    ],
+    "TRAVEL_ACTIVITY": [
+      "travel history",
+      "出行记录",
+      "旅行记录"
+    ],
+    "HEALTH_BEHAVIOR": [
+      "exercise",
+      "health habit",
+      "clinic",
+      "运动",
+      "生活健康习惯",
+      "服药依从性"
+    ],
+    "LIFESTYLE_PATTERNS": [
+      "lifestyle",
+      "生活习惯"
+    ],
+    "ACTIVITY_HISTORY": [
+      "activity history",
+      "操作记录"
+    ],
+    "SEARCH_HISTORY": [
+      "search history",
+      "搜索历史"
+    ],
+    "APP_USAGE": [
+      "app usage",
+      "应用使用"
+    ],
+    "COMMUNICATION_BEHAVIOR": [
+      "communication frequency",
+      "联系频率"
+    ],
+    "CONSUMPTION_PREFERENCE": [
+      "brand preference",
+      "消费偏好"
+    ],
+    "ENTERTAINMENT_PREFERENCE": [
+      "music preference",
+      "娱乐偏好"
+    ],
+    "SUBSTANCE_USE": [
+      "smoking",
+      "alcohol use",
+      "吸烟",
+      "饮酒"
+    ],
+    "EMPLOYEE_ID": [
+      "employee id",
+      "staff id",
+      "工号",
+      "员工编号"
+    ],
+    "JOB_TITLE": [
+      "job title",
+      "职位",
+      "职称"
+    ],
+    "EMPLOYER": [
+      "employer",
+      "雇主",
+      "工作单位"
+    ],
+    "EMPLOYMENT_HISTORY": [
+      "employment history",
+      "工作经历"
+    ],
+    "EMPLOYMENT_STATUS": [
+      "employment status",
+      "unemployed",
+      "在职",
+      "离职",
+      "失业"
+    ],
+    "WORK_SCHEDULE": [
+      "work schedule",
+      "shift",
+      "班次",
+      "轮班"
+    ],
+    "WORK_EMAIL": [
+      "work email",
+      "工作邮箱",
+      "company email"
+    ],
+    "WORK_LOCATION": [
+      "workplace",
+      "office address",
+      "工作地点",
+      "办公室"
+    ],
+    "SALARY_EMPLOYMENT": [
+      "salary",
+      "wage",
+      "薪资",
+      "工资",
+      "薪酬"
+    ],
+    "PROFESSIONAL_LICENSE": [
+      "professional license",
+      "执业证",
+      "职业资格"
+    ],
+    "WORK_PERFORMANCE": [
+      "performance review",
+      "绩效",
+      "考核"
+    ],
+    "EMPLOYMENT_CONTRACT": [
+      "employment contract",
+      "劳动合同",
+      "雇佣合同"
+    ]
+  },
+  "purpose": "Engineering semantic candidates; aliases alone never confirm sensitivity; not calibrated"
+}

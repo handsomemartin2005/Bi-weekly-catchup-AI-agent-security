@@ -1,0 +1,26 @@
+{
+  "rule_id": "SOCIAL_ASSOCIATION_REGEX_001",
+  "category": "C7",
+  "subcategory": "SOCIAL_ASSOCIATION",
+  "language": [
+    "zh-CN",
+    "en-US"
+  ],
+  "region": [
+    "GLOBAL"
+  ],
+  "description": "个人参与组织/社群的关系；不自动推断敏感属性",
+  "detection_mode": "candidate_match",
+  "patterns": [],
+  "validation": {
+    "validators": [],
+    "format_match_is_not_identity_proof": true
+  },
+  "priority": "medium",
+  "enabled": true,
+  "notes": [
+    "Patterns are conservative starter rules; tune against project corpus.",
+    "Empty patterns means this type is primarily handled by dictionary/context rules.",
+    "Use raw-value references and spans; do not log matched plaintext."
+  ]
+}
